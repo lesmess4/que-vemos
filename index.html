@@ -538,9 +538,10 @@ function ask(){
 }
 $('aq').addEventListener('input',ask);
 $('kick').textContent='esta noche · '+new Date().toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}).replace(/[.,]/g,'');
-const probe=u=>new Promise(res=>{if(!u)return res(false);const i=new Image(),t=setTimeout(()=>res(false),2500);i.onload=()=>{clearTimeout(t);res(true)};i.onerror=()=>{clearTimeout(t);res(false)};i.src='https://image.tmdb.org/t/p/w92'+u});
+const probe=(u,ms)=>new Promise(res=>{if(!u)return res(false);const i=new Image(),t=setTimeout(()=>res(false),ms);i.onload=()=>{clearTimeout(t);res(true)};i.onerror=()=>{clearTimeout(t);res(false)};i.src='https://image.tmdb.org/t/p/w92'+u});
 fetch('recs.json').then(r=>r.json()).then(async d=>{
-  D=d;EXT=await probe((d.find(r=>r.pp)||{}).pp);
+  D=d;const u0=(d.find(r=>r.pp)||{}).pp;EXT=/github\.io$/.test(location.hostname)||await probe(u0,2500);
+  if(!EXT)probe(u0,20000).then(ok=>{if(ok&&!EXT){EXT=true;render()}});
   const gs=[...new Set(d.flatMap(r=>r.g?r.g.split(', '):[]))].sort((a,b)=>(ES[a]||a).localeCompare(ES[b]||b,'es'));
   const pc={};d.forEach(r=>r.sp.forEach(x=>pc[x]=(pc[x]||0)+1));
   $('pl').innerHTML=Object.entries(pc).sort((a,b)=>b[1]-a[1]).map(e=>e[0]).map(x=>`<label><input type="checkbox" value="${esc(x)}">${esc(pn(x))}</label>`).join('');
