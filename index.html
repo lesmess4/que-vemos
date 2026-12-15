@@ -213,7 +213,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
   <div class="sec" role="group" aria-label="Dónde"><button type="button" data-s="casa" aria-pressed="true">En casa</button><button type="button" data-s="cine" aria-pressed="false">En cines</button><span class="n" id="count">Preparando la sesión…</span></div>
   <div class="time" role="group" aria-label="Cuánto tiempo tenéis"><span>TENEMOS</span><button type="button" class="q" data-q="100" aria-pressed="false">100′</button><button type="button" class="q" data-q="120" aria-pressed="false">2 h</button><button type="button" class="q" data-q="150" aria-pressed="false">2 h 30</button><button type="button" class="q" data-q="" aria-pressed="true" aria-label="Sin límite">∞</button><button type="button" class="go" id="spin">Sortear</button></div>
   <button type="button" class="fsum" id="fbtn" aria-haspopup="dialog"><b>FILTROS</b><span id="fsum"></span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></button>
-  <div class="cctl" id="cctl" hidden><div class="ccs" role="group" aria-label="Ciudad"><button type="button" class="cc" data-c="Salamanca" aria-pressed="true">Salamanca</button><button type="button" class="cc" data-c="Valladolid" aria-pressed="true">Valladolid</button><button type="button" class="cc" id="vo" aria-pressed="false">Solo VOSE</button></div><p class="cinfo">Solo lo que se proyecta cerca: Van Dyck, Ocine y Megarama en Salamanca; Ocine, Yelmo y Broadway en Valladolid.</p></div>
+  <div class="cctl" id="cctl" hidden><div class="ccs" role="group" aria-label="Ciudad"><button type="button" class="cc" data-c="Valladolid" aria-pressed="true">Valladolid</button><button type="button" class="cc" data-c="Salamanca" aria-pressed="false">Salamanca</button><button type="button" class="cc" data-c="Burgos" aria-pressed="false">Burgos</button><button type="button" class="cc" id="vo" aria-pressed="false">Solo VOSE</button></div><p class="cinfo"><span id="cnl"></span></p></div>
 </section>
 <main>
   <article class="hero" id="hero" aria-label="La de esta noche"><div class="hb"><div class="sk"></div><div class="hi"><span class="no">Preparando la sesión…</span></div></div></article>
@@ -294,7 +294,7 @@ const load=m=>{const o=V[m]||{};VALS.forEach(k=>$(k).value=o[k]??(k==='s'?'f':k=
   P=new Set(o.P||[]);document.querySelectorAll('#pl input').forEach(i=>i.checked=P.has(i.value));
   X=new Set(o.X||[]);document.querySelectorAll('#gx input').forEach(i=>i.checked=X.has(i.value));
   G=new Set(o.G||(o.g?[o.g]:[]));document.querySelectorAll('#gi input').forEach(i=>i.checked=G.has(i.value));
-  CS=new Set(o.CS||CDEF[m]);VO=!!o.VO;syncC()};
+  CS=new Set((o.CS||CDEF[m]).slice(0,1));VO=!!o.VO;syncC()};
 const save=()=>{grab();try{localStorage.setItem('qvn',JSON.stringify({mode,sec,v:V}))}catch(e){}};
 const score=r=>mode==='p'?r.p:mode==='a'?r.a:r.b;
 const aff=r=>mode==='p'?r.fp:mode==='a'?r.fa:r.fb;
@@ -317,21 +317,21 @@ function why(r){
   if(ta.length&&tb.length)return `A Adrián le recuerda a ${j(ta.slice(0,1))}; a Raquel, a ${j(tb.slice(0,1))}.`;
   return ta.length?`A Adrián le recuerda a ${j(ta)}.`:tb.length?`A Raquel le recuerda a ${j(tb)}.`:'';
 }
-const CINE={E0606:['Van Dyck','Salamanca',1],E0368:['Ocine Tormes','Salamanca',0],E0299:['Megarama','Salamanca',0],E0796:['Ocine Río Shopping','Valladolid',0],E0297:['Yelmo VallSur','Valladolid',0],E0333:['Broadway','Valladolid',0]};
-const CDEF={p:['Salamanca','Valladolid'],a:['Valladolid'],b:['Salamanca']};
-let CS=new Set(CDEF.p),VO=false;
-const syncC=()=>{document.querySelectorAll('.cc[data-c]').forEach(b=>b.setAttribute('aria-pressed',CS.has(b.dataset.c)));$('vo').setAttribute('aria-pressed',VO)};
+const CINE={E0606:['Van Dyck','Salamanca',1],E0299:['Megarama (estación)','Salamanca',0],E0796:['Ocine Río Shopping','Valladolid',0],E0297:['Yelmo VallSur','Valladolid',0],E0333:['Broadway','Valladolid',0],E0370:['Van Golem','Burgos',0],E0279:['Odeón','Burgos',0]};
+const CDEF={p:['Valladolid'],a:['Valladolid'],b:['Salamanca']};
+let CS=new Set(CDEF.p),VO=false;const city=()=>[...CS][0]||'Valladolid';
+const syncC=()=>{document.querySelectorAll('.cc[data-c]').forEach(b=>b.setAttribute('aria-pressed',CS.has(b.dataset.c)));$('vo').setAttribute('aria-pressed',VO);$('cnl').textContent='Sesiones en '+Object.values(CINE).filter(c=>c[1]===city()).map(c=>c[0]).join(', ').replace(/, ([^,]*)$/,' y $1')+'.'};
 const nowIso=()=>{const d=new Date(Date.now()-15*60000);const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
 const sesOk=r=>{const n=nowIso();return (r.ss||[]).filter(x=>x[1]>=n&&CINE[x[0]]&&CS.has(CINE[x[0]][1])&&(!VO||x[2]==='vose'))};
 const WD=['dom','lun','mar','mié','jue','vie','sáb'];
 const dayLab=d=>{const t=new Date();t.setHours(0,0,0,0);const x=new Date(d+'T00:00');const k=Math.round((x-t)/864e5);return k===0?'Hoy':k===1?'Mañana':WD[x.getDay()]+' '+x.getDate()};
 const sLab=x=>`${esc(CINE[x[0]][0])} · ${dayLab(x[1].slice(0,10))} ${x[1].slice(11)}${x[2]==='vose'?' <span class="v">VOSE</span>':''}`;
 const nextS=r=>{const s=sesOk(r).sort((a,b)=>a[1]<b[1]?-1:1);if(!s.length)return 'Sin sesiones próximas';const v=s.find(x=>x[2]==='vose');return `<span class="nx">${sLab(s[0])}${v&&v!==s[0]?' · VOSE: '+sLab(v):''}</span>`};
-function sesBlock(r){const n=nowIso(),by={};(r.ss||[]).filter(x=>x[1]>=n&&CINE[x[0]]&&(!VO||x[2]==='vose')).forEach(x=>(by[x[0]]=by[x[0]]||[]).push(x));
-  const ks=Object.keys(by).sort((a,b)=>(CS.has(CINE[b][1])-CS.has(CINE[a][1]))||(CINE[b][2]-CINE[a][2])||(CINE[a][1]<CINE[b][1]?-1:1));
-  if(!ks.length)return '<p class="plat" style="font-size:12px">Sin sesiones próximas'+(VO?' en VOSE':'')+'</p>';
+function sesBlock(r){const n=nowIso(),by={};(r.ss||[]).filter(x=>x[1]>=n&&CINE[x[0]]&&CS.has(CINE[x[0]][1])&&(!VO||x[2]==='vose')).forEach(x=>(by[x[0]]=by[x[0]]||[]).push(x));
+  const ks=Object.keys(by).sort((a,b)=>(CINE[b][2]-CINE[a][2])||(CINE[a][0]<CINE[b][0]?-1:1));
+  if(!ks.length)return '<p class="plat" style="font-size:12px">Sin sesiones próximas en '+city()+(VO?' en VOSE':'')+'</p>';
   return '<div class="ses">'+ks.map(k=>{const dd={};by[k].sort((a,b)=>a[1]<b[1]?-1:1).forEach(x=>(dd[x[1].slice(0,10)]=dd[x[1].slice(0,10)]||[]).push(x));
-    return `<div class="sc1${CINE[k][2]?' vd':''}"><h4>${esc(CINE[k][0])}<small>${esc(CINE[k][1])}</small></h4><div class="sd">${Object.keys(dd).map(d=>`<b>${dayLab(d)}</b><div>${dd[d].map(x=>`<span class="${x[2]==='vose'?'v':''}">${x[1].slice(11)}${x[2]==='vose'?'<i>VOSE</i>':''}</span>`).join(' &nbsp;')}</div>`).join('')}</div></div>`}).join('')+'</div>'}
+    return `<div class="sc1${CINE[k][2]?' vd':''}"><h4>${esc(CINE[k][0])}</h4><div class="sd">${Object.keys(dd).map(d=>`<b>${dayLab(d)}</b><div>${dd[d].map(x=>`<span class="${x[2]==='vose'?'v':''}">${x[1].slice(11)}${x[2]==='vose'?'<i>VOSE</i>':''}</span>`).join(' &nbsp;')}</div>`).join('')}</div></div>`}).join('')+'</div>'}
 const plats=r=>r.ss?nextS(r):r.fecha?`En cines desde el ${esc(r.fecha.split('-').reverse().slice(0,2).join('/'))}`:r.sp&&r.sp.length?r.sp.map(x=>P.has(x)?`<b>${esc(pn(x))}</b>`:esc(pn(x))).join(' · '):(r.al?'Solo alquiler o compra':'No disponible en España');
 function tags(r){
   const t=[];
@@ -521,7 +521,7 @@ $('more').addEventListener('click',()=>{shown+=50;render()});
 function setSec(s){sec=s;document.querySelectorAll('.sec button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===s));shown=50;
   if(s==='cine'&&!DC.length){$('count').textContent='Cargando cartelera…';fetch('cines.json').then(r=>r.json()).then(d=>{DC=d.map(r=>({...r,sp:[],al:false,w:''}));render()}).catch(()=>{$('count').textContent='No se pudo cargar la cartelera'})}else render()}
 document.querySelectorAll('.sec button').forEach(b=>b.addEventListener('click',()=>setSec(b.dataset.s)));
-document.querySelectorAll('.cc[data-c]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.c;if(CS.has(c)){if(CS.size>1)CS.delete(c)}else CS.add(c);syncC();shown=50;save();render()}));
+document.querySelectorAll('.cc[data-c]').forEach(b=>b.addEventListener('click',()=>{CS=new Set([b.dataset.c]);syncC();shown=50;save();render()}));
 $('vo').addEventListener('click',()=>{VO=!VO;syncC();shown=50;save();render()});
 let L=null;
 $('sbtn').addEventListener('click',()=>{$('sd').showModal();$('aq').focus()});
