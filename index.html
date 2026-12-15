@@ -107,7 +107,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
 .chips label{position:relative;display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:1px solid var(--line);font:400 12px var(--mono);cursor:pointer;user-select:none}
 .chips input{position:absolute;opacity:0;pointer-events:none}
 .chips label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
-#pl label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#pl label:has(input:checked),#gi label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #gx label:has(input:checked){color:var(--dim);text-decoration:line-through;border-style:dashed}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
 .sw input{appearance:none;width:42px;height:24px;border:1px solid var(--line);border-radius:12px;position:relative;flex:none;background:var(--bg);cursor:pointer;transition:background .15s;margin:0}
@@ -214,9 +214,9 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
     <label class="fl"><span>Ordenar por</span><select id="s"><option value="f" id="of">Vuestros gustos</option><option value="n">Nota prevista</option><option value="l">Media de Letterboxd</option></select></label>
     <label class="fl"><span>Peso de la media de Letterboxd · <output id="wo">30 %</output></span><input type="range" id="w" min="0" max="100" step="10" value="30"></label>
     <div class="fl"><span class="lab" id="lg">Plataformas que compartís</span><div class="chips" id="pl"></div></div>
+    <div class="fl"><span class="lab">Géneros · salen las que tengan al menos uno</span><div class="chips" id="gi"></div></div>
     <div class="fl"><span class="lab">Quitar géneros</span><div class="chips" id="gx"></div></div>
     <label class="fl"><span>Director</span><input type="search" id="q" list="dl" autocomplete="off" placeholder="Lynch, Miyazaki, Varda…"><datalist id="dl"></datalist></label>
-    <label class="fl"><span>Solo un género</span><select id="g"><option value="">Todos</option></select></label>
     <div class="two"><label class="fl"><span>Desde el año</span><input type="number" id="y0" inputmode="numeric" min="1900" max="2030" placeholder="Cualquiera"></label><label class="fl"><span>Hasta el año</span><input type="number" id="y1" inputmode="numeric" min="1900" max="2030" placeholder="Cualquiera"></label></div>
     <label class="fl"><span>Duración máxima (min)</span><input type="number" id="mx" min="40" max="240" step="10" placeholder="Sin límite"></label>
     <div>
@@ -265,14 +265,15 @@ const ES={action:'acción',adventure:'aventura',animation:'animación',comedy:'c
 const SHORT={'Amazon Prime Video':'Prime Video','Movistar Plus+':'Movistar+','Disney Plus':'Disney+'};
 const pn=x=>SHORT[x]||x;
 const NAME={p:'Los dos',a:'Adrián',b:'Raquel'};
-let EXT=false,sec='casa',DC=[],Z=new Set(),LR=[],lastSpin=-1,D=[],mode='p',shown=50,P=new Set(),X=new Set(),cur=null,SIN=null;
+let EXT=false,sec='casa',DC=[],Z=new Set(),LR=[],lastSpin=-1,D=[],mode='p',shown=50,P=new Set(),X=new Set(),G=new Set(),cur=null,SIN=null;
 const st=(()=>{try{return JSON.parse(localStorage.getItem('qvn')||'{}')}catch(e){return{}}})();
 const V=st.v||{};
-const VALS=['q','g','y0','y1','mx','s','w'],CHK=['wl','doc','hate','seq','disc'];
-const grab=()=>{const o={P:[...P],X:[...X],Z:[...Z]};VALS.forEach(k=>o[k]=$(k).value);CHK.forEach(k=>o[k]=$(k).checked);V[mode]=o};
+const VALS=['q','y0','y1','mx','s','w'],CHK=['wl','doc','hate','seq','disc'];
+const grab=()=>{const o={P:[...P],X:[...X],G:[...G],Z:[...Z]};VALS.forEach(k=>o[k]=$(k).value);CHK.forEach(k=>o[k]=$(k).checked);V[mode]=o};
 const load=m=>{const o=V[m]||{};VALS.forEach(k=>$(k).value=o[k]??(k==='s'?'f':k==='w'?'30':''));CHK.forEach(k=>$(k).checked=o[k]??(k!=='wl'&&k!=='disc'));Z=new Set(o.Z||[]);
   P=new Set(o.P||[]);document.querySelectorAll('#pl input').forEach(i=>i.checked=P.has(i.value));
-  X=new Set(o.X||[]);document.querySelectorAll('#gx input').forEach(i=>i.checked=X.has(i.value))};
+  X=new Set(o.X||[]);document.querySelectorAll('#gx input').forEach(i=>i.checked=X.has(i.value));
+  G=new Set(o.G||(o.g?[o.g]:[]));document.querySelectorAll('#gi input').forEach(i=>i.checked=G.has(i.value))};
 const save=()=>{grab();try{localStorage.setItem('qvn',JSON.stringify({mode,sec,v:V}))}catch(e){}};
 const score=r=>mode==='p'?r.p:mode==='a'?r.a:r.b;
 const aff=r=>mode==='p'?r.fp:mode==='a'?r.fa:r.fb;
@@ -327,12 +328,12 @@ function card(r,i){
   return `<li><button type="button" class="card" data-i="${i}" aria-label="${esc(ttl(r))}, ${nf(score(r))}">${poster(r)}<span class="rw"><span>Nº ${String(i+1).padStart(2,'0')}</span><b>${nf(score(r))}</b></span><span class="tt">${esc(ttl(r))}</span><span class="ab">${ab}</span>${tags(r)}</button></li>`;
 }
 function filtered(){
-  const q=norm($('q').value),g=$('g').value,y0=+$('y0').value||0,y1=+$('y1').value||0,mx=+$('mx').value||0,s=$('s').value;
+  const q=norm($('q').value),y0=+$('y0').value||0,y1=+$('y1').value||0,mx=+$('mx').value||0,s=$('s').value;
   const seenOk=r=>mode==='a'?r.va==null:mode==='b'?r.vb==null:(r.va==null&&r.vb==null);
   const dz=r=>$('disc').checked?Z.has(r.u):!Z.has(r.u);
-  const gx=r=>!X.size||!(r.g||'').split(', ').some(x=>X.has(x));
+  const gx=r=>{const gs=(r.g||'').split(', ');return (!X.size||!gs.some(x=>X.has(x)))&&(!G.size||gs.some(x=>G.has(x)))};
   const docOk=r=>!$('doc').checked||!((r.g||'').includes('documentary')||r.g==='music'||/\b(live|concert|tour)\b/i.test(r.t)&&(r.g||'').includes('music'));
-  let R=sec==='cine'?DC.filter(r=>seenOk(r)&&dz(r)&&gx(r)&&docOk(r)&&(!mx||(r.m&&r.m<=mx))):D.filter(r=>dz(r)&&(!q||norm(r.d).includes(q))&&(!g||(r.g||'').split(', ').includes(g))&&(!y0||r.y>=y0)&&(!y1||r.y<=y1)&&(!mx||(r.m&&r.m<=mx))
+  let R=sec==='cine'?DC.filter(r=>seenOk(r)&&dz(r)&&gx(r)&&docOk(r)&&(!mx||(r.m&&r.m<=mx))):D.filter(r=>dz(r)&&(!q||norm(r.d).includes(q))&&(!y0||r.y>=y0)&&(!y1||r.y<=y1)&&(!mx||(r.m&&r.m<=mx))
     &&seenOk(r)&&(!$('wl').checked||r.w)&&(!$('seq').checked||!pre(r))&&(!P.size||r.sp.some(x=>P.has(x)))&&gx(r)&&(!$('doc').checked||!((r.g||'').includes('documentary')||r.g==='music'||/\b(live|concert|tour)\b/i.test(r.t)&&(r.g||'').includes('music')))
     &&(!$('hate').checked||(mode==='p'?Math.min(r.a,r.b)>=3:score(r)>=3)));
   const wt=(+$('w').value)/100;
@@ -343,7 +344,7 @@ function summary(){
   const p=[],mx=$('mx').value;
   if(P.size)p.push([...P].map(pn).slice(0,3).join(', ')+(P.size>3?` +${P.size-3}`:''));
   if($('q').value)p.push($('q').value);
-  if($('g').value)p.push('solo '+(ES[$('g').value]||$('g').value));
+  if(G.size)p.push([...G].map(x=>ES[x]||x).join(' o '));
   if($('y0').value||$('y1').value)p.push(($('y0').value||'…')+'–'+($('y1').value||'…'));
   if(mx&&!['100','120','150'].includes(mx))p.push('≤ '+mx+'′');
   if(X.size)p.push('sin '+[...X].map(x=>ES[x]||x).join(', '));
@@ -464,7 +465,7 @@ $('pickgo').addEventListener('click',()=>{if(cur){$('rd').close();ficha(cur)}});
 $('rdz').addEventListener('click',()=>{if(!cur)return;const b=$('rdz');if(!b.dataset.ok){b.dataset.ok='1';b.style.color='var(--ink)';b.textContent=`¿Seguro? Toca otra vez para descartar «${ttl(cur)}»`;return}discard(cur.u);spin()});
 $('fbtn').addEventListener('click',()=>$('fd').showModal());
 $('undo').addEventListener('click',()=>{if(lastZ){Z.delete(lastZ);lastZ=null;render()}$('toast').hidden=true});
-const reset=()=>{['q','g','y0','y1','mx'].forEach(k=>$(k).value='');$('s').value='f';$('w').value='30';$('wl').checked=false;$('disc').checked=false;$('doc').checked=$('seq').checked=$('hate').checked=true;P.clear();X.clear();document.querySelectorAll('#pl input,#gx input').forEach(i=>i.checked=false);shown=50;render()};
+const reset=()=>{['q','y0','y1','mx'].forEach(k=>$(k).value='');$('s').value='f';$('w').value='30';$('wl').checked=false;$('disc').checked=false;$('doc').checked=$('seq').checked=$('hate').checked=true;P.clear();X.clear();G.clear();document.querySelectorAll('#pl input,#gx input,#gi input').forEach(i=>i.checked=false);shown=50;render()};
 $('freset').addEventListener('click',reset);$('reset').addEventListener('click',reset);
 $('more').addEventListener('click',()=>{shown+=50;render()});
 function setSec(s){sec=s;document.querySelectorAll('.sec button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===s));shown=50;
@@ -489,9 +490,10 @@ const probe=u=>new Promise(res=>{if(!u)return res(false);const i=new Image(),t=s
 fetch('recs.json').then(r=>r.json()).then(async d=>{
   D=d;EXT=await probe((d.find(r=>r.pp)||{}).pp);
   const gs=[...new Set(d.flatMap(r=>r.g?r.g.split(', '):[]))].sort((a,b)=>(ES[a]||a).localeCompare(ES[b]||b,'es'));
-  $('g').insertAdjacentHTML('beforeend',gs.map(g=>`<option value="${esc(g)}">${esc(ES[g]||g.replace(/-/g,' '))}</option>`).join(''));
   const pc={};d.forEach(r=>r.sp.forEach(x=>pc[x]=(pc[x]||0)+1));
   $('pl').innerHTML=Object.entries(pc).sort((a,b)=>b[1]-a[1]).map(e=>e[0]).map(x=>`<label><input type="checkbox" value="${esc(x)}">${esc(pn(x))}</label>`).join('');
+  $('gi').innerHTML=gs.map(g=>`<label><input type="checkbox" value="${esc(g)}">${esc(ES[g]||g.replace(/-/g,' '))}</label>`).join('');
+  $('gi').addEventListener('change',e=>{e.target.checked?G.add(e.target.value):G.delete(e.target.value);shown=50;render()});
   $('gx').innerHTML=gs.map(g=>`<label><input type="checkbox" value="${esc(g)}">${esc(ES[g]||g.replace(/-/g,' '))}</label>`).join('');
   $('gx').addEventListener('change',e=>{e.target.checked?X.add(e.target.value):X.delete(e.target.value);shown=50;render()});
   $('pl').addEventListener('change',e=>{e.target.checked?P.add(e.target.value):P.delete(e.target.value);shown=50;render()});
