@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ca{color:var(--a)}.cb{color:var(--b)}.cl{color:var(--dim)}
 .why{grid-column:1/-1;margin:6px 0 0;font:italic 18px/1.3 var(--serif);color:#cfc6b8}.why i{font-style:normal;color:var(--ink)}
 .plat{font:400 10.5px/1.5 var(--mono);color:var(--mute);letter-spacing:.4px;text-transform:uppercase}.plat b{color:var(--ink);font-weight:500}
-.acts{grid-column:1/-1;display:flex;gap:8px;margin-top:4px}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .btn{min-height:44px;padding:0 16px;white-space:nowrap;border:1px solid var(--line);background:none;font:400 13px var(--mono);display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn.red{background:var(--red);color:#fff;border-color:var(--red)}
@@ -153,6 +153,14 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
 .cf{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}.cf .q2{font:400 11px var(--mono);color:var(--mute);width:100%}
 #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 16px;background:var(--ink);color:var(--bg);font:400 13px var(--mono);max-width:calc(100% - 32px);box-shadow:0 8px 30px rgba(0,0,0,.5)}
 #toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#toast button{border:0;background:var(--bg);color:var(--ink);min-height:40px;padding:0 14px;font:500 13px var(--mono);flex:none}
+.rail{margin-top:40px}
+.rail .rh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.rail h3{margin:0;font:italic 400 26px/1.05 var(--serif)}
+.rail .n{font:400 10px var(--mono);letter-spacing:1.4px;color:var(--mute);text-transform:uppercase;white-space:nowrap}
+.rs{list-style:none;margin:14px calc(-1*var(--pad)) 0;padding:0 var(--pad) 6px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rs::-webkit-scrollbar{display:none}
+.rs li{flex:0 0 118px;scroll-snap-align:start}
+.rs .tt{font-size:16px}.rs .nv{font:500 10px/1.3 var(--mono);color:var(--ink);letter-spacing:.5px;text-transform:uppercase}
 @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:820px){
   :root{--pad:40px}
@@ -168,7 +176,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
   .hero .bd::after{background:linear-gradient(90deg,var(--bg) 0,rgba(18,16,14,.55) 35%,rgba(18,16,14,0) 70%),linear-gradient(0deg,var(--bg) 0,rgba(18,16,14,0) 30%)}
   .hero.has-bd .hb{margin-top:0}.hero.has-bd .hi{padding-top:0}
   .hb{grid-template-columns:250px minmax(0,440px);gap:30px;align-items:end;padding:30px 0}
-  .why,.acts{grid-column:2}
+  .hero .why,.hero .acts{grid-column:2}
   .sheet{inset:0 0 0 auto;width:440px;height:100dvh;max-height:none}
   dialog.sheet[open]{animation:sl .24s cubic-bezier(.2,.8,.2,1)}
   .full.fx{inset:4vh auto auto 50%;transform:translateX(-50%);width:min(820px,92vw);height:92vh;border:1px solid var(--line)}
@@ -198,6 +206,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
 </section>
 <main>
   <article class="hero" id="hero" aria-label="La de esta noche"><div class="hb"><div class="sk"></div><div class="hi"><span class="no">Preparando la sesión…</span></div></div></article>
+  <section class="rail" id="nov" hidden aria-labelledby="novh"><div class="rh"><h3 id="novh">Acaba de llegar</h3><span class="n" id="novn"></span></div><ol class="rs" id="novl"></ol></section>
   <ol class="grid" id="grid"><li class="sk"></li><li class="sk"></li><li class="sk"></li><li class="sk"></li></ol>
   <div class="empty" id="empty" hidden><p>Ninguna película cumple todo esto.</p><button type="button" class="btn" id="reset">Quitar filtros</button></div>
   <button type="button" class="more" id="more" hidden>Ver 50 más</button>
@@ -321,7 +330,7 @@ function hero(r){
     <span class="meta">${esc((r.d||'').split(', ').slice(0,2).join(', '))} · ${esc(r.y||'')}${r.m?' · '+mins(r.m):''}<br>${plats(r)}</span>
     <div class="sc"><span class="big">${nf(score(r))}</span><span class="subs">${subs(r)}</span></div>${tags(r)}</div>
    ${w?`<p class="why">${w}</p>`:''}
-   <div class="acts"><button type="button" class="btn solid" data-i="0">Ver ficha</button><button type="button" class="btn dz" data-u="${esc(r.u)}">${Z.has(r.u)?'Recuperar':'Descartar'}</button></div></div>`;
+   <div class="acts"><button type="button" class="btn solid" data-i="0">Ver ficha</button>${trailer(r)}<button type="button" class="btn dz" data-u="${esc(r.u)}">${Z.has(r.u)?'Recuperar':'Descartar'}</button></div></div>`;
 }
 function card(r,i){
   const ab=mode==='p'?`<span class="ca">A</span> ${nf(r.a)} · <span class="cb">R</span> ${nf(r.b)} · LB ${nf(r.l,2)}`:`público ${nf(r.l,2)}${r.sp&&r.sp.length?' · '+esc(pn(r.sp[0])):''}`;
@@ -366,9 +375,23 @@ function render(){
   $('fsum').textContent=summary();$('fok').textContent=`Ver ${R.length.toLocaleString('es')} películas`;
   $('empty').hidden=R.length>0;$('hero').hidden=!R.length;
   if(R.length)hero(R[0]);
+  rail(R);
   $('grid').innerHTML=R.slice(1,shown).map((r,i)=>card(r,i+1)).join('');
   $('more').hidden=R.length<=shown;
   save();
+}
+const fd=d=>d.split('-').reverse().slice(0,2).join('/');
+const recent=d=>(Date.now()-new Date(d+'T12:00:00'))/864e5<=8;
+const PLAY='<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>';
+const trailer=(r,cls)=>r.tr?`<a class="btn ${cls||''}" href="https://www.youtube.com/watch?v=${encodeURIComponent(r.tr)}" target="_blank" rel="noopener">${PLAY}Tráiler</a>`:'';
+function rail(R){
+  const box=$('nov');
+  if(sec==='cine'){box.hidden=true;return}
+  const N=[];R.forEach((r,i)=>{if(r.nv&&recent(r.nv[0])&&(!P.size||r.nv[1].some(x=>P.has(x))))N.push([r,i])});
+  box.hidden=!N.length;if(!N.length)return;
+  $('novh').textContent=P.size?(mode==='p'?'Acaba de llegar a vuestras plataformas':mode==='a'?'Acaba de llegar a tus plataformas':'Acaba de llegar a sus plataformas'):'Acaba de llegar a las plataformas';
+  $('novn').textContent=`${N.length} esta semana`;
+  $('novl').innerHTML=N.slice(0,20).map(([r,i])=>`<li><button type="button" class="card" data-i="${i}" aria-label="${esc(ttl(r))}, ${nf(score(r))}, llega a ${esc(r.nv[1].map(pn).join(' y '))}">${poster(r)}<span class="rw"><span class="nv">${esc(r.nv[1].map(pn).join(' · '))}</span><b>${nf(score(r))}</b></span><span class="tt">${esc(ttl(r))}</span></button></li>`).join('');
 }
 function ficha(r){
   cur=r;const bd=bdUrl(r,'w1280'),cine=!!r.fecha,h=r.fa!=null;
@@ -382,11 +405,11 @@ function ficha(r){
      <span class="meta">${esc(r.d||'')}<br>${esc(r.y||'')}${r.m?' · '+mins(r.m):''}${r.g?' · '+esc(gES(r.g).join(', ')):''}</span></div></div>
     <div class="bars">${bar('Los dos',r.p,'var(--ink)')}${bar('Adrián',r.a,'var(--a)')}${bar('Raquel',r.b,'var(--b)')}${bar('Público',r.l,'var(--dim)')}</div>
     ${f!=null&&Math.abs(f)>=0.05?`<p class="meta" style="margin:12px 0 0;text-transform:none;font-size:12px">Afinidad ${f>0?'+':''}${nf(f,2)}: ${mode==='p'?'os gustaría':mode==='a'?'te gustaría':'le gustaría'} ${f>0?'más':'menos'} que al público.</p>`:''}
-    <div class="fx-s"><span class="lab">Dónde verla</span><p class="plat" style="font-size:12px">${plats(r)}</p></div>
+    <div class="fx-s"><span class="lab">Dónde verla</span><p class="plat" style="font-size:12px">${plats(r)}</p>${r.nv?`<p class="plat" style="font-size:11px;color:var(--ink)">Llegó a ${esc(r.nv[1].map(pn).join(' y '))} el ${fd(r.nv[0])}</p>`:''}</div>
     ${ra.length||rb.length?`<div class="fx-s"><span class="lab">Os recuerda a</span>${ra.length?`<p class="why" style="font-size:17px"><span class="ca" style="font:400 11px var(--mono)">ADRIÁN</span> ${ra.map(t=>`<i>${esc(t)}</i>`).join(', ')}</p>`:''}${rb.length?`<p class="why" style="font-size:17px"><span class="cb" style="font:400 11px var(--mono)">RAQUEL</span> ${rb.map(t=>`<i>${esc(t)}</i>`).join(', ')}</p>`:''}</div>`:''}
     <div class="fx-s" id="syn"></div>
     <div class="fx-s"><span class="tags">${r.w?`<span class="w">Watchlist ${r.w==='wA'?'Adrián':'Raquel'}</span>`:''}${seen('Adrián',r.va??r.xa)}${seen('Raquel',r.vb??r.xb)}${pre(r)?`<span>Antes: ${esc(pre(r))}</span>`:''}${cine&&(r.l==null||r.n<50)?'<span>Pocas notas aún: predicción menos fiable</span>':''}</span></div>
-    <div class="acts" style="margin-top:26px;flex-wrap:wrap"><a class="btn solid" href="https://letterboxd.com/film/${encodeURIComponent(r.u)}/" target="_blank" rel="noopener">Abrir en Letterboxd</a>${h?`<button type="button" class="btn dz" data-u="${esc(r.u)}">${Z.has(r.u)?'Recuperar':'Descartar'}</button>`:''}</div>
+    <div class="acts" style="margin-top:26px;flex-wrap:wrap">${trailer(r,'solid')}<a class="btn" href="https://letterboxd.com/film/${encodeURIComponent(r.u)}/" target="_blank" rel="noopener">Abrir en Letterboxd</a>${h?`<button type="button" class="btn dz" data-u="${esc(r.u)}">${Z.has(r.u)?'Recuperar':'Descartar'}</button>`:''}</div>
    </div></div>`;
   const fx=$('fx');if(!fx.open)fx.showModal();fx.scrollTop=0;
   const put=()=>{const s=SIN&&SIN[r.u];$('syn').innerHTML=s?`<span class="lab">Sinopsis</span><p class="syn">${esc(s)}</p>`:''};
