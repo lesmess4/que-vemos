@@ -41,7 +41,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .go{margin-left:auto;height:38px;padding:0 12px;white-space:nowrap;border:0;background:var(--red);color:#fff;font:500 13px var(--mono)}
 .fsum{margin-top:12px;width:100%;min-height:40px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:none;padding:0;display:flex;align-items:center;gap:10px;text-align:left;font:400 11px/1.3 var(--mono);color:var(--mute)}
 .fsum b{color:var(--ink);font-weight:500;letter-spacing:1px}.fsum span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cinfo{margin:12px 0 0;font:italic 17px/1.3 var(--serif);color:var(--mute)}
+.cctl{margin:12px 0 0}.ccs{display:flex;gap:6px;flex-wrap:wrap}
+.cc{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 11px;border:1px solid var(--line);background:none;color:var(--mute);border-radius:999px;cursor:pointer}
+.cc[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#vo[aria-pressed=true]{background:var(--b);border-color:var(--b)}
+.nx{font:400 11px/1.4 var(--mono);color:var(--ink)}.nx .v{color:var(--b)}
+.ses{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.sc1 h4{margin:0 0 6px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.sc1 h4 small{color:var(--dim);font-weight:400;margin-left:6px}
+.sc1.vd h4{font:400 24px/1.1 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink)}
+.sd{display:grid;grid-template-columns:88px 1fr;gap:3px 10px;font:400 12px/1.5 var(--mono);color:var(--dim)}
+.sd b{font-weight:500;color:var(--mute)}.sd span{color:var(--mute)}.sd .v{color:var(--ink);font-weight:500}.sd .v i{font-style:normal;font-size:9px;color:var(--b);margin-left:3px;vertical-align:1px}
+.cinfo{margin:10px 0 0;font:italic 17px/1.3 var(--serif);color:var(--mute)}
 .po{position:relative;display:block;aspect-ratio:2/3;width:100%;background:var(--bg3);overflow:hidden}
 .po img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
 .po img.ok{opacity:1}
@@ -167,7 +178,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
   .top{grid-template-columns:auto 1fr auto;align-items:center;padding-top:26px}
   .who{grid-column:auto;margin:0 0 0 40px;border:0;justify-self:start}
   .ctl{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:0 40px;margin-top:10px}
-  .ctl .fsum,.ctl .cinfo{grid-column:1/-1}
+  .ctl .fsum,.ctl .cctl{grid-column:1/-1}
   .time{justify-self:end}
   .grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:34px 22px}
   .card:hover .po{transform:translateY(-3px)}
@@ -202,7 +213,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
   <div class="sec" role="group" aria-label="Dónde"><button type="button" data-s="casa" aria-pressed="true">En casa</button><button type="button" data-s="cine" aria-pressed="false">En cines</button><span class="n" id="count">Preparando la sesión…</span></div>
   <div class="time" role="group" aria-label="Cuánto tiempo tenéis"><span>TENEMOS</span><button type="button" class="q" data-q="100" aria-pressed="false">100′</button><button type="button" class="q" data-q="120" aria-pressed="false">2 h</button><button type="button" class="q" data-q="150" aria-pressed="false">2 h 30</button><button type="button" class="q" data-q="" aria-pressed="true" aria-label="Sin límite">∞</button><button type="button" class="go" id="spin">Sortear</button></div>
   <button type="button" class="fsum" id="fbtn" aria-haspopup="dialog"><b>FILTROS</b><span id="fsum"></span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></button>
-  <p class="cinfo" id="cinfo" hidden>Cartelera de los cines de España esta semana. Los estrenos tienen pocas notas en Letterboxd, así que su predicción es menos fiable.</p>
+  <div class="cctl" id="cctl" hidden><div class="ccs" role="group" aria-label="Ciudad"><button type="button" class="cc" data-c="Salamanca" aria-pressed="true">Salamanca</button><button type="button" class="cc" data-c="Valladolid" aria-pressed="true">Valladolid</button><button type="button" class="cc" id="vo" aria-pressed="false">Solo VOSE</button></div><p class="cinfo">Solo lo que se proyecta cerca: Van Dyck, Ocine y Megarama en Salamanca; Ocine, Yelmo y Broadway en Valladolid.</p></div>
 </section>
 <main>
   <article class="hero" id="hero" aria-label="La de esta noche"><div class="hb"><div class="sk"></div><div class="hi"><span class="no">Preparando la sesión…</span></div></div></article>
@@ -278,11 +289,12 @@ let EXT=false,sec='casa',DC=[],Z=new Set(),LR=[],lastSpin=-1,D=[],mode='p',shown
 const st=(()=>{try{return JSON.parse(localStorage.getItem('qvn')||'{}')}catch(e){return{}}})();
 const V=st.v||{};
 const VALS=['q','y0','y1','mx','s','w'],CHK=['wl','doc','hate','seq','disc'];
-const grab=()=>{const o={P:[...P],X:[...X],G:[...G],Z:[...Z]};VALS.forEach(k=>o[k]=$(k).value);CHK.forEach(k=>o[k]=$(k).checked);V[mode]=o};
+const grab=()=>{const o={P:[...P],X:[...X],G:[...G],Z:[...Z],CS:[...CS],VO};VALS.forEach(k=>o[k]=$(k).value);CHK.forEach(k=>o[k]=$(k).checked);V[mode]=o};
 const load=m=>{const o=V[m]||{};VALS.forEach(k=>$(k).value=o[k]??(k==='s'?'f':k==='w'?'30':''));CHK.forEach(k=>$(k).checked=o[k]??(k!=='wl'&&k!=='disc'));Z=new Set(o.Z||[]);
   P=new Set(o.P||[]);document.querySelectorAll('#pl input').forEach(i=>i.checked=P.has(i.value));
   X=new Set(o.X||[]);document.querySelectorAll('#gx input').forEach(i=>i.checked=X.has(i.value));
-  G=new Set(o.G||(o.g?[o.g]:[]));document.querySelectorAll('#gi input').forEach(i=>i.checked=G.has(i.value))};
+  G=new Set(o.G||(o.g?[o.g]:[]));document.querySelectorAll('#gi input').forEach(i=>i.checked=G.has(i.value));
+  CS=new Set(o.CS||CDEF[m]);VO=!!o.VO;syncC()};
 const save=()=>{grab();try{localStorage.setItem('qvn',JSON.stringify({mode,sec,v:V}))}catch(e){}};
 const score=r=>mode==='p'?r.p:mode==='a'?r.a:r.b;
 const aff=r=>mode==='p'?r.fp:mode==='a'?r.fa:r.fb;
@@ -305,7 +317,22 @@ function why(r){
   if(ta.length&&tb.length)return `A Adrián le recuerda a ${j(ta.slice(0,1))}; a Raquel, a ${j(tb.slice(0,1))}.`;
   return ta.length?`A Adrián le recuerda a ${j(ta)}.`:tb.length?`A Raquel le recuerda a ${j(tb)}.`:'';
 }
-const plats=r=>r.fecha?`En cines desde el ${esc(r.fecha.split('-').reverse().slice(0,2).join('/'))}`:r.sp&&r.sp.length?r.sp.map(x=>P.has(x)?`<b>${esc(pn(x))}</b>`:esc(pn(x))).join(' · '):(r.al?'Solo alquiler o compra':'No disponible en España');
+const CINE={E0606:['Van Dyck','Salamanca',1],E0368:['Ocine Tormes','Salamanca',0],E0299:['Megarama','Salamanca',0],E0796:['Ocine Río Shopping','Valladolid',0],E0297:['Yelmo VallSur','Valladolid',0],E0333:['Broadway','Valladolid',0]};
+const CDEF={p:['Salamanca','Valladolid'],a:['Valladolid'],b:['Salamanca']};
+let CS=new Set(CDEF.p),VO=false;
+const syncC=()=>{document.querySelectorAll('.cc[data-c]').forEach(b=>b.setAttribute('aria-pressed',CS.has(b.dataset.c)));$('vo').setAttribute('aria-pressed',VO)};
+const nowIso=()=>{const d=new Date(Date.now()-15*60000);const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
+const sesOk=r=>{const n=nowIso();return (r.ss||[]).filter(x=>x[1]>=n&&CINE[x[0]]&&CS.has(CINE[x[0]][1])&&(!VO||x[2]==='vose'))};
+const WD=['dom','lun','mar','mié','jue','vie','sáb'];
+const dayLab=d=>{const t=new Date();t.setHours(0,0,0,0);const x=new Date(d+'T00:00');const k=Math.round((x-t)/864e5);return k===0?'Hoy':k===1?'Mañana':WD[x.getDay()]+' '+x.getDate()};
+const sLab=x=>`${esc(CINE[x[0]][0])} · ${dayLab(x[1].slice(0,10))} ${x[1].slice(11)}${x[2]==='vose'?' <span class="v">VOSE</span>':''}`;
+const nextS=r=>{const s=sesOk(r).sort((a,b)=>a[1]<b[1]?-1:1);if(!s.length)return 'Sin sesiones próximas';const v=s.find(x=>x[2]==='vose');return `<span class="nx">${sLab(s[0])}${v&&v!==s[0]?' · VOSE: '+sLab(v):''}</span>`};
+function sesBlock(r){const n=nowIso(),by={};(r.ss||[]).filter(x=>x[1]>=n&&CINE[x[0]]&&(!VO||x[2]==='vose')).forEach(x=>(by[x[0]]=by[x[0]]||[]).push(x));
+  const ks=Object.keys(by).sort((a,b)=>(CS.has(CINE[b][1])-CS.has(CINE[a][1]))||(CINE[b][2]-CINE[a][2])||(CINE[a][1]<CINE[b][1]?-1:1));
+  if(!ks.length)return '<p class="plat" style="font-size:12px">Sin sesiones próximas'+(VO?' en VOSE':'')+'</p>';
+  return '<div class="ses">'+ks.map(k=>{const dd={};by[k].sort((a,b)=>a[1]<b[1]?-1:1).forEach(x=>(dd[x[1].slice(0,10)]=dd[x[1].slice(0,10)]||[]).push(x));
+    return `<div class="sc1${CINE[k][2]?' vd':''}"><h4>${esc(CINE[k][0])}<small>${esc(CINE[k][1])}</small></h4><div class="sd">${Object.keys(dd).map(d=>`<b>${dayLab(d)}</b><div>${dd[d].map(x=>`<span class="${x[2]==='vose'?'v':''}">${x[1].slice(11)}${x[2]==='vose'?'<i>VOSE</i>':''}</span>`).join(' &nbsp;')}</div>`).join('')}</div></div>`}).join('')+'</div>'}
+const plats=r=>r.ss?nextS(r):r.fecha?`En cines desde el ${esc(r.fecha.split('-').reverse().slice(0,2).join('/'))}`:r.sp&&r.sp.length?r.sp.map(x=>P.has(x)?`<b>${esc(pn(x))}</b>`:esc(pn(x))).join(' · '):(r.al?'Solo alquiler o compra':'No disponible en España');
 function tags(r){
   const t=[];
   if(r.w)t.push(`<span class="w">Watchlist ${r.w==='wA'?'Adrián':'Raquel'}</span>`);
@@ -342,7 +369,7 @@ function filtered(){
   const dz=r=>$('disc').checked?Z.has(r.u):!Z.has(r.u);
   const gx=r=>{const gs=(r.g||'').split(', ');return (!X.size||!gs.some(x=>X.has(x)))&&(!G.size||gs.some(x=>G.has(x)))};
   const docOk=r=>!$('doc').checked||!((r.g||'').includes('documentary')||r.g==='music'||/\b(live|concert|tour)\b/i.test(r.t)&&(r.g||'').includes('music'));
-  let R=sec==='cine'?DC.filter(r=>seenOk(r)&&dz(r)&&gx(r)&&docOk(r)&&(!mx||(r.m&&r.m<=mx))):D.filter(r=>dz(r)&&(!q||norm(r.d).includes(q))&&(!y0||r.y>=y0)&&(!y1||r.y<=y1)&&(!mx||(r.m&&r.m<=mx))
+  let R=sec==='cine'?DC.filter(r=>seenOk(r)&&(!r.ss||sesOk(r).length)&&dz(r)&&gx(r)&&docOk(r)&&(!mx||(r.m&&r.m<=mx))):D.filter(r=>dz(r)&&(!q||norm(r.d).includes(q))&&(!y0||r.y>=y0)&&(!y1||r.y<=y1)&&(!mx||(r.m&&r.m<=mx))
     &&seenOk(r)&&(!$('wl').checked||r.w)&&(!$('seq').checked||!pre(r))&&(!P.size||r.sp.some(x=>P.has(x)))&&gx(r)&&(!$('doc').checked||!((r.g||'').includes('documentary')||r.g==='music'||/\b(live|concert|tour)\b/i.test(r.t)&&(r.g||'').includes('music')))
     &&(!$('hate').checked||(mode==='p'?Math.min(r.a,r.b)>=3:score(r)>=3)));
   const wt=(+$('w').value)/100;
@@ -367,7 +394,7 @@ function summary(){
 }
 function render(){
   const cine=sec==='cine';
-  $('fbtn').hidden=cine;$('cinfo').hidden=!cine;
+  $('fbtn').hidden=cine;$('cctl').hidden=!cine;
   const mx=$('mx').value;document.querySelectorAll('.q').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===mx));
   $('wo').textContent=$('w').value+' %';
   const R=filtered();LR=R;
@@ -405,7 +432,7 @@ function ficha(r){
      <span class="meta">${esc(r.d||'')}<br>${esc(r.y||'')}${r.m?' · '+mins(r.m):''}${r.g?' · '+esc(gES(r.g).join(', ')):''}</span></div></div>
     <div class="bars">${bar('Los dos',r.p,'var(--ink)')}${bar('Adrián',r.a,'var(--a)')}${bar('Raquel',r.b,'var(--b)')}${bar('Público',r.l,'var(--dim)')}</div>
     ${f!=null&&Math.abs(f)>=0.05?`<p class="meta" style="margin:12px 0 0;text-transform:none;font-size:12px">Afinidad ${f>0?'+':''}${nf(f,2)}: ${mode==='p'?'os gustaría':mode==='a'?'te gustaría':'le gustaría'} ${f>0?'más':'menos'} que al público.</p>`:''}
-    <div class="fx-s"><span class="lab">Dónde verla</span><p class="plat" style="font-size:12px">${plats(r)}</p>${r.nv?`<p class="plat" style="font-size:11px;color:var(--ink)">Llegó a ${esc(r.nv[1].map(pn).join(' y '))} el ${fd(r.nv[0])}</p>`:''}</div>
+    <div class="fx-s"><span class="lab">${r.ss?'Sesiones':'Dónde verla'}</span>${r.ss?sesBlock(r):`<p class="plat" style="font-size:12px">${plats(r)}</p>`}${r.nv?`<p class="plat" style="font-size:11px;color:var(--ink)">Llegó a ${esc(r.nv[1].map(pn).join(' y '))} el ${fd(r.nv[0])}</p>`:''}</div>
     ${ra.length||rb.length?`<div class="fx-s"><span class="lab">Os recuerda a</span>${ra.length?`<p class="why" style="font-size:17px"><span class="ca" style="font:400 11px var(--mono)">ADRIÁN</span> ${ra.map(t=>`<i>${esc(t)}</i>`).join(', ')}</p>`:''}${rb.length?`<p class="why" style="font-size:17px"><span class="cb" style="font:400 11px var(--mono)">RAQUEL</span> ${rb.map(t=>`<i>${esc(t)}</i>`).join(', ')}</p>`:''}</div>`:''}
     <div class="fx-s" id="syn"></div>
     <div class="fx-s"><span class="tags">${r.w?`<span class="w">Watchlist ${r.w==='wA'?'Adrián':'Raquel'}</span>`:''}${seen('Adrián',r.va??r.xa)}${seen('Raquel',r.vb??r.xb)}${pre(r)?`<span>Antes: ${esc(pre(r))}</span>`:''}${cine&&(r.l==null||r.n<50)?'<span>Pocas notas aún: predicción menos fiable</span>':''}</span></div>
@@ -494,6 +521,8 @@ $('more').addEventListener('click',()=>{shown+=50;render()});
 function setSec(s){sec=s;document.querySelectorAll('.sec button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===s));shown=50;
   if(s==='cine'&&!DC.length){$('count').textContent='Cargando cartelera…';fetch('cines.json').then(r=>r.json()).then(d=>{DC=d.map(r=>({...r,sp:[],al:false,w:''}));render()}).catch(()=>{$('count').textContent='No se pudo cargar la cartelera'})}else render()}
 document.querySelectorAll('.sec button').forEach(b=>b.addEventListener('click',()=>setSec(b.dataset.s)));
+document.querySelectorAll('.cc[data-c]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.c;if(CS.has(c)){if(CS.size>1)CS.delete(c)}else CS.add(c);syncC();shown=50;save();render()}));
+$('vo').addEventListener('click',()=>{VO=!VO;syncC();shown=50;save();render()});
 let L=null;
 $('sbtn').addEventListener('click',()=>{$('sd').showModal();$('aq').focus()});
 function ask(){
