@@ -68,7 +68,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .why{grid-column:1/-1;margin:6px 0 0;font:italic 18px/1.3 var(--serif);color:#cfc6b8}.why i{font-style:normal;color:var(--ink)}
 .plat{font:400 10.5px/1.5 var(--mono);color:var(--mute);letter-spacing:.4px;text-transform:uppercase}.plat b{color:var(--ink);font-weight:500}
 .acts{grid-column:1/-1;display:flex;gap:8px;margin-top:4px}
-.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;font:400 13px var(--mono);display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn{min-height:44px;padding:0 16px;white-space:nowrap;border:1px solid var(--line);background:none;font:400 13px var(--mono);display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn.red{background:var(--red);color:#fff;border-color:var(--red)}
 .tags{display:flex;flex-wrap:wrap;gap:4px 10px;font:400 10px/1.4 var(--mono);color:var(--mute);letter-spacing:.5px;text-transform:uppercase}
@@ -150,6 +150,9 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
 .sr li button:focus-visible{outline:2px solid var(--ink)}
 .sr .tt{font:400 21px/1.05 var(--serif)}
 .hint{font:italic 18px/1.3 var(--serif);color:var(--mute);margin:18px 0}
+.cf{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}.cf .q2{font:400 11px var(--mono);color:var(--mute);width:100%}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 16px;background:var(--ink);color:var(--bg);font:400 13px var(--mono);max-width:calc(100% - 32px);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#toast button{border:0;background:var(--bg);color:var(--ink);min-height:40px;padding:0 14px;font:500 13px var(--mono);flex:none}
 @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:820px){
   :root{--pad:40px}
@@ -251,6 +254,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
   </div>
 </dialog>
 
+<div id="toast" role="status" hidden><span id="tt"></span><button type="button" id="undo">Deshacer</button></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -427,7 +431,13 @@ function spin(){
   const r=top[j];cur=r;
   const w=why(r);
   $('pick').innerHTML=`${poster(r)}<div style="display:flex;flex-direction:column;gap:10px"><div class="sc" style="margin:0"><span class="big">${nf(score(r))}</span><span class="subs">${subs(r)}</span></div><span class="plat">${plats(r)}</span>${w?`<p class="why" style="margin:0;font-size:16px">${w}</p>`:''}</div>`;
+  const b=$('rdz');delete b.dataset.ok;b.style.color='';b.textContent='Descartar esta y sortear otra';
   flaps(r);
+}
+let toastT=null,lastZ=null;
+function discard(u){
+  Z.add(u);lastZ=u;const r=(LR.find(x=>x.u===u)||DC.find(x=>x.u===u)||D.find(x=>x.u===u)||{});render();if($('fx').open&&cur&&cur.u===u)$('fx').close();
+  $('tt').textContent='Descartada: '+ttl(r);$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,7000);
 }
 function setMode(m,first){if(!first)grab();mode=m;load(m);$('of').textContent=m==='p'?'Vuestros gustos':m==='a'?'Gustos de Adrián':'Gustos de Raquel';$('lg').textContent=m==='p'?'Plataformas que compartís':m==='a'?'Plataformas de Adrián':'Plataformas de Raquel';document.querySelectorAll('.who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));shown=50;render()}
 document.querySelectorAll('.who button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
@@ -435,8 +445,15 @@ $('f').addEventListener('input',()=>{shown=50;render()});
 $('spin').addEventListener('click',spin);$('again').addEventListener('click',spin);
 document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',()=>{$('mx').value=b.dataset.q;shown=50;render()}));
 document.addEventListener('click',e=>{
+  const n=e.target.closest('.dzn');
+  if(n){n.closest('.cf').outerHTML=n.closest('.cf').dataset.orig;return}
+  const y=e.target.closest('.dzy');
+  if(y){discard(y.dataset.u);return}
   const z=e.target.closest('.dz');
-  if(z){const u=z.dataset.u;Z.has(u)?Z.delete(u):Z.add(u);render();if($('fx').open&&cur)ficha(cur);return}
+  if(z){const u=z.dataset.u;
+    if(Z.has(u)){Z.delete(u);render();if($('fx').open&&cur)ficha(cur);return}
+    const orig=z.outerHTML;z.outerHTML=`<span class="cf" data-orig="${esc(orig)}"><button type="button" class="btn red dzy" data-u="${esc(u)}">Sí, descartar</button><button type="button" class="btn dzn">Cancelar</button><span class="q2">No volverá a salir en esta vista (podrás recuperarla en Filtros).</span></span>`;
+    document.querySelector('.dzy')?.focus();return}
   const c=e.target.closest('[data-i]');
   if(c&&!c.closest('dialog')){const r=LR[+c.dataset.i];if(r)ficha(r);return}
   const x=e.target.closest('[data-close]');if(x)x.closest('dialog').close();
@@ -444,8 +461,9 @@ document.addEventListener('click',e=>{
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&d.classList.contains('sheet'))d.close()}));
 $('rd').addEventListener('close',()=>{flapT.forEach(t=>{clearTimeout(t);clearInterval(t)});flapT=[]});
 $('pickgo').addEventListener('click',()=>{if(cur){$('rd').close();ficha(cur)}});
-$('rdz').addEventListener('click',()=>{if(cur){Z.add(cur.u);render();spin()}});
+$('rdz').addEventListener('click',()=>{if(!cur)return;const b=$('rdz');if(!b.dataset.ok){b.dataset.ok='1';b.style.color='var(--ink)';b.textContent=`¿Seguro? Toca otra vez para descartar «${ttl(cur)}»`;return}discard(cur.u);spin()});
 $('fbtn').addEventListener('click',()=>$('fd').showModal());
+$('undo').addEventListener('click',()=>{if(lastZ){Z.delete(lastZ);lastZ=null;render()}$('toast').hidden=true});
 const reset=()=>{['q','g','y0','y1','mx'].forEach(k=>$(k).value='');$('s').value='f';$('w').value='30';$('wl').checked=false;$('disc').checked=false;$('doc').checked=$('seq').checked=$('hate').checked=true;P.clear();X.clear();document.querySelectorAll('#pl input,#gx input').forEach(i=>i.checked=false);shown=50;render()};
 $('freset').addEventListener('click',reset);$('reset').addEventListener('click',reset);
 $('more').addEventListener('click',()=>{shown+=50;render()});
