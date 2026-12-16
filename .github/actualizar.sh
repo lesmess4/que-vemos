@@ -9,7 +9,7 @@ echo "== $MODO $(date -u '+%F %T') UTC"
 # Restaura lo generado que vive en la web (mosaicos y JSON) para que los pasos incrementales partan de ahí
 cp -r $W/p $M/web/ 2>/dev/null; for f in recs lookup cines sinopsis; do [ -f $W/$f.json ] && cp $W/$f.json $M/web/; done
 echo "-- acceso desde este servidor:"
-for u in https://letterboxd.com/dave/list/official-top-250-narrative-feature-films/ https://letterboxd.com/director/bong-joon-ho/ https://letterboxd.com/film/parasite-2019/ https://letterboxd.com/lesmess4/rss/ https://letterboxd.com/lesmess4/films/ https://www.sensacine.com/_/showtimes/theater-E0606/d-$(date +%F)/; do
+for u in https://letterboxd.com/official/list/top-100-spanish-films/ https://letterboxd.com/director/bong-joon-ho/ https://letterboxd.com/film/parasite-2019/ https://letterboxd.com/lesmess4/rss/ https://letterboxd.com/lesmess4/films/ https://www.sensacine.com/_/showtimes/theater-E0606/d-$(date +%F)/; do
   echo "   $(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36' "$u") $u"; done
 [ -n "${TMDB_KEY:-}" ] || { echo "FALTA el secreto TMDB_KEY"; cd $M; git add registro; git commit -qm "Registro $MODO"; { git pull -q --rebase origin motor; git push -q origin HEAD:motor; }; exit 1; }
 printf %s "$TMDB_KEY" > $M/data/.tmdb_key
