@@ -1,0 +1,26 @@
+#!/bin/bash
+# Actualización completa. Uso: bash refresh.sh   (luego publicar web/index.html, recs.json y lookup.json en el artifact)
+set -e
+D=$(cd "$(dirname "$0")" && pwd)
+cd /tmp
+pip install -q scikit-learn pandas tabulate pillow 2>/dev/null || true
+A=lesmess4; B=raquelalonso22
+python3 -I $D/sync.py $A $B
+python3 -I $D/pool.py $A $B 2>&1 | grep -v '^[0-9]*/' || true
+python3 -I $D/validate.py $A >/dev/null; python3 -I $D/validate.py $B >/dev/null
+python3 -I $D/estrenos_plat.py
+python3 -I $D/recommend.py $A $B --top 1 >/dev/null
+python3 -I $D/streaming.py $([ -z "$QUICK" ] && echo --refresh)
+python3 -I $D/novedades.py
+python3 -I $D/sagas.py
+python3 -I $D/sesiones.py
+python3 -I $D/cines.py
+python3 -I $D/titles_es.py
+python3 -I $D/posters.py
+python3 -I $D/build_web.py
+python3 -I $D/build_lookup.py
+python3 -I $D/build_cines.py
+python3 -I $D/details_es.py
+python3 -I $D/trailers.py
+python3 -I $D/enrich_web.py
+echo "OK $(date -u +%F)"

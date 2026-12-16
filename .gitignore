@@ -1,0 +1,6 @@
+data/.tmdb_key
+__pycache__/
+site/
+web/p/
+web/*.json
+recomendaciones.csv
