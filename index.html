@@ -141,8 +141,9 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
 .fx-s{margin-top:24px;display:grid;gap:6px}
 .fx-s p{margin:0}
 .cast{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.pq{font:400 13px/1 var(--sans);color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 11px;cursor:pointer}.pq:hover{border-color:var(--ink)}.pq small{font:400 9px var(--mono);color:var(--dim);margin-left:5px;text-transform:uppercase}
-.lens{display:flex;gap:4px 18px;flex-wrap:wrap;margin:16px 0 0;border-bottom:1px solid var(--line)}
-.lens button{border:0;background:none;padding:0 0 9px;margin-bottom:-1px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.lens::-webkit-scrollbar{display:none}
+.lens{display:flex;gap:18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--pad));padding-right:var(--pad);margin:16px 0 0;border-bottom:1px solid var(--line)}
+.lens button{flex:0 0 auto;border:0;background:none;padding:0 0 9px;margin-bottom:-1px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
 .lens button[aria-pressed=true]{color:var(--ink);border-color:var(--red)}
 .lnote{margin:0 0 18px;font:italic 17px/1.3 var(--serif);color:var(--mute)}
 .dirs{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
@@ -224,7 +225,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
 <section class="ctl" aria-label="Qué y cuánto">
   <div class="sec" role="group" aria-label="Dónde"><button type="button" data-s="casa" aria-pressed="true">En casa</button><button type="button" data-s="cine" aria-pressed="false">En cines</button><button type="button" data-s="nov" aria-pressed="false">Novedades</button><span class="n" id="count">Preparando la sesión…</span></div>
   <div class="time" role="group" aria-label="Cuánto tiempo tenéis"><span>TENEMOS</span><button type="button" class="q" data-q="100" aria-pressed="false">100′</button><button type="button" class="q" data-q="120" aria-pressed="false">2 h</button><button type="button" class="q" data-q="150" aria-pressed="false">2 h 30</button><button type="button" class="q" data-q="" aria-pressed="true" aria-label="Sin límite">∞</button><button type="button" class="go" id="spin">Sortear</button></div>
-  <div class="lens" id="lens" role="group" aria-label="Qué buscar"><button type="button" data-l="" id="l0">Para vosotros</button><button type="button" data-l="joya">Joyas</button><button type="button" data-l="wl">Watchlist</button><button type="button" data-l="dir">Directores</button></div>
+  <div class="lens" id="lens" role="group" aria-label="Qué buscar"><button type="button" data-l="" id="l0">Para vosotros</button><button type="button" data-l="joya">Joyas ocultas</button><button type="button" data-l="wl">Watchlist</button><button type="button" data-l="dir">Directores por descubrir</button></div>
   <button type="button" class="fsum" id="fbtn" aria-haspopup="dialog"><b>FILTROS</b><span id="fsum"></span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></button>
   <div class="cctl" id="nctl" hidden><div class="ccs" id="npl" role="group" aria-label="Plataformas"></div><p class="cinfo" id="ninfo"></p></div><div class="cctl" id="cctl" hidden><div class="ccs" role="group" aria-label="Ciudad"><button type="button" class="cc" data-c="Valladolid" aria-pressed="true">Valladolid</button><button type="button" class="cc" data-c="Salamanca" aria-pressed="false">Salamanca</button><button type="button" class="cc" data-c="Burgos" aria-pressed="false">Burgos</button><button type="button" class="cc" id="vo" aria-pressed="false">Solo VOSE</button></div><p class="cinfo"><span id="cnl"></span></p></div>
 </section>
@@ -369,7 +370,7 @@ function hero(r){
   const w=why(r);
   h.innerHTML=`${bd?`<div class="bd" style="background-image:url('${esc(bd)}')"></div>`:''}<div class="hb">
    <button type="button" class="pbtn" data-i="0" aria-label="Ver ficha de ${esc(ttl(r))}">${poster(r,'w500')}</button>
-   <div class="hi"><span class="no">Nº 01 · ${sec==='cine'?'LA MEJOR DE LA CARTELERA':sec==='nov'?'LA MEJOR NOVEDAD':LENS==='joya'?'LA JOYA ESCONDIDA':LENS==='wl'?'LA MEJOR DE LA WATCHLIST':'LA DE ESTA NOCHE'}</span>
+   <div class="hi"><span class="no">Nº 01 · ${sec==='cine'?'LA MEJOR DE LA CARTELERA':sec==='nov'?'LA MEJOR NOVEDAD':LENS==='joya'?'LA MEJOR JOYA OCULTA':LENS==='wl'?'LA MEJOR DE LA WATCHLIST':'LA DE ESTA NOCHE'}</span>
     <h2><button type="button" data-i="0">${esc(ttl(r))}</button></h2>${r.te&&norm(r.te)!==norm(r.t)?`<span class="orig">${esc(r.t)}</span>`:''}
     <span class="meta">${esc((r.d||'').split(', ').slice(0,2).join(', '))} · ${esc(r.y||'')}${r.m?' · '+mins(r.m):''}<br>${plats(r)}</span>
     <div class="sc"><span class="big">${nf(score(r))}</span><span class="subs">${subs(r)}</span></div>${tags(r)}</div>
@@ -422,7 +423,7 @@ function render(){
   $('fsum').textContent=summary();$('fok').textContent=`Ver ${R.length.toLocaleString('es')} películas`;
   $('empty').hidden=R.length>0;$('hero').hidden=!R.length;
   if(R.length)hero(R[0]);
-  if(sec==='casa'&&LENS){const t=LENS==='joya'?'Joyas escondidas: poco conocidas (menos de 10.000 notas en Letterboxd) y con nota prevista alta.':(mode==='a'?'Tu watchlist':mode==='b'?'La watchlist de Raquel':'Vuestras watchlists')+', ordenada por cuánto '+(mode==='p'?'os':mode==='a'?'te':'le')+' gustaría cada una.';$('hero').insertAdjacentHTML('beforebegin',`<p class="lnote" id="lnote">${t}</p>`)}
+  if(sec==='casa'&&LENS){const t=LENS==='joya'?'Joyas ocultas: poco conocidas (menos de 10.000 notas en Letterboxd) y con nota prevista alta.':(mode==='a'?'Tu watchlist':mode==='b'?'La watchlist de Raquel':'Vuestras watchlists')+', ordenada por cuánto '+(mode==='p'?'os':mode==='a'?'te':'le')+' gustaría cada una.';$('hero').insertAdjacentHTML('beforebegin',`<p class="lnote" id="lnote">${t}</p>`)}
   $('nov').hidden=true;
   $('grid').innerHTML=R.slice(1,shown).map((r,i)=>card(r,i+1)).join('');
   $('more').hidden=R.length<=shown;
@@ -558,13 +559,13 @@ function renderDirs(){
   const seenOk=r=>mode==='a'?r.va==null:mode==='b'?r.vb==null:(r.va==null&&r.vb==null);
   const by={};D.forEach(r=>{if(!r.d||!seenOk(r)||Z.has(r.u))return;r.d.split(', ').forEach(x=>{if(!vistos.has(x))(by[x]=by[x]||[]).push(r)})});
   const L=Object.entries(by).filter(e=>e[1].length>=2).map(([n,fs])=>{fs.sort((a,b)=>score(b)-score(a));const t=fs.slice(0,3);return [n,fs,t.reduce((s,r)=>s+score(r),0)/t.length]}).sort((a,b)=>b[2]-a[2]).slice(0,40);
-  $('count').textContent=`${L.length} directores`;
+  $('count').textContent=`${L.length} directores por descubrir`;
   $('hero').insertAdjacentHTML('beforebegin',`<p class="lnote" id="lnote">Directores de los que ${mode==='p'?'ninguno de los dos ha':mode==='a'?'no has':'Raquel no ha'} visto nada, ordenados por la nota prevista de sus mejores películas.</p>`);
   $('dirs').hidden=false;
   $('dirs').innerHTML=L.map(([n,fs,m])=>`<li><button type="button" data-q="${esc(n)}">${poster(fs[0],'w154')}<span><h4>${esc(n)}</h4><span class="dm">${fs.length} películas · media prevista <b>${nf(m)}</b><br>Empieza por <b>${esc(ttl(fs[0]))}</b> (${nf(score(fs[0]))})</span></span></button></li>`).join('');
 }
 $('dirs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;LENS='';syncL();$('q').value=b.dataset.q;shown=50;render();window.scrollTo({top:0,behavior:'smooth'})});
-$('lens').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;LENS=b.dataset.l;syncL();shown=50;render()});
+$('lens').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;b.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'});LENS=b.dataset.l;syncL();shown=50;render()});
 $('pickgo').addEventListener('click',()=>{if(cur){$('rd').close();ficha(cur)}});
 $('rdz').addEventListener('click',()=>{if(!cur)return;const b=$('rdz');if(!b.dataset.ok){b.dataset.ok='1';b.style.color='var(--ink)';b.textContent=`¿Seguro? Toca otra vez para descartar «${ttl(cur)}»`;return}discard(cur.u);spin()});
 $('fbtn').addEventListener('click',()=>$('fd').showModal());
