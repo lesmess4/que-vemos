@@ -141,6 +141,15 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
 .fx-s{margin-top:24px;display:grid;gap:6px}
 .fx-s p{margin:0}
 .cast{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.pq{font:400 13px/1 var(--sans);color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 11px;cursor:pointer}.pq:hover{border-color:var(--ink)}.pq small{font:400 9px var(--mono);color:var(--dim);margin-left:5px;text-transform:uppercase}
+.lens{display:flex;gap:4px 18px;flex-wrap:wrap;margin:16px 0 0;border-bottom:1px solid var(--line)}
+.lens button{border:0;background:none;padding:0 0 9px;margin-bottom:-1px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.lens button[aria-pressed=true]{color:var(--ink);border-color:var(--red)}
+.lnote{margin:0 0 18px;font:italic 17px/1.3 var(--serif);color:var(--mute)}
+.dirs{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:820px){.dirs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}}
+.dirs button{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:0 0 12px;color:var(--ink);cursor:pointer}
+.dirs .po{width:76px}.dirs h4{margin:0;font:400 26px/1.05 var(--serif)}
+.dirs .dm{display:block;margin-top:6px;font:400 11px/1.5 var(--mono);color:var(--mute)}.dirs .dm b{color:var(--ink);font-weight:500}
 .syn{font-size:15px;line-height:1.6;color:#d8d0c3}
 .rd-in{max-width:520px;margin:0 auto;padding:16px var(--pad) calc(24px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
 .rd-in h2{margin:4px 0 0;font:italic 400 42px/1 var(--serif)}
@@ -181,7 +190,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
   .top{grid-template-columns:auto 1fr auto;align-items:center;padding-top:26px}
   .who{grid-column:auto;margin:0 0 0 40px;border:0;justify-self:start}
   .ctl{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:0 40px;margin-top:10px}
-  .ctl .fsum,.ctl .cctl,.ctl #nctl{grid-column:1/-1}
+  .ctl .fsum,.ctl .cctl,.ctl #nctl,.ctl .lens{grid-column:1/-1}
   .time{justify-self:end}
   .grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:34px 22px}
   .card:hover .po{transform:translateY(-3px)}
@@ -215,12 +224,14 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
 <section class="ctl" aria-label="Qué y cuánto">
   <div class="sec" role="group" aria-label="Dónde"><button type="button" data-s="casa" aria-pressed="true">En casa</button><button type="button" data-s="cine" aria-pressed="false">En cines</button><button type="button" data-s="nov" aria-pressed="false">Novedades</button><span class="n" id="count">Preparando la sesión…</span></div>
   <div class="time" role="group" aria-label="Cuánto tiempo tenéis"><span>TENEMOS</span><button type="button" class="q" data-q="100" aria-pressed="false">100′</button><button type="button" class="q" data-q="120" aria-pressed="false">2 h</button><button type="button" class="q" data-q="150" aria-pressed="false">2 h 30</button><button type="button" class="q" data-q="" aria-pressed="true" aria-label="Sin límite">∞</button><button type="button" class="go" id="spin">Sortear</button></div>
+  <div class="lens" id="lens" role="group" aria-label="Qué buscar"><button type="button" data-l="" id="l0">Para vosotros</button><button type="button" data-l="joya">Joyas</button><button type="button" data-l="wl">Watchlist</button><button type="button" data-l="dir">Directores</button></div>
   <button type="button" class="fsum" id="fbtn" aria-haspopup="dialog"><b>FILTROS</b><span id="fsum"></span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></button>
   <div class="cctl" id="nctl" hidden><div class="ccs" id="npl" role="group" aria-label="Plataformas"></div><p class="cinfo" id="ninfo"></p></div><div class="cctl" id="cctl" hidden><div class="ccs" role="group" aria-label="Ciudad"><button type="button" class="cc" data-c="Valladolid" aria-pressed="true">Valladolid</button><button type="button" class="cc" data-c="Salamanca" aria-pressed="false">Salamanca</button><button type="button" class="cc" data-c="Burgos" aria-pressed="false">Burgos</button><button type="button" class="cc" id="vo" aria-pressed="false">Solo VOSE</button></div><p class="cinfo"><span id="cnl"></span></p></div>
 </section>
 <main>
   <article class="hero" id="hero" aria-label="La de esta noche"><div class="hb"><div class="sk"></div><div class="hi"><span class="no">Preparando la sesión…</span></div></div></article>
   <section class="rail" id="nov" hidden aria-labelledby="novh"><div class="rh"><h3 id="novh">Acaba de llegar</h3><span class="n" id="novn"></span></div><ol class="rs" id="novl"></ol></section>
+  <ol class="dirs" id="dirs" hidden></ol>
   <ol class="grid" id="grid"><li class="sk"></li><li class="sk"></li><li class="sk"></li><li class="sk"></li></ol>
   <div class="empty" id="empty" hidden><p>Ninguna película cumple todo esto.</p><button type="button" class="btn" id="reset">Quitar filtros</button></div>
   <button type="button" class="more" id="more" hidden>Ver 50 más</button>
@@ -243,7 +254,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
     <div class="two"><label class="fl"><span>Desde el año</span><input type="number" id="y0" inputmode="numeric" min="1900" max="2030" placeholder="Cualquiera"></label><label class="fl"><span>Hasta el año</span><input type="number" id="y1" inputmode="numeric" min="1900" max="2030" placeholder="Cualquiera"></label></div>
     <label class="fl"><span>Duración máxima (min)</span><input type="number" id="mx" min="40" max="240" step="10" placeholder="Sin límite"></label>
     <div>
-      <label class="sw">Solo de vuestras watchlists<input type="checkbox" id="wl"></label>
+      <label class="sw" hidden>Solo de vuestras watchlists<input type="checkbox" id="wl"></label>
       <label class="sw">Ocultar documentales y conciertos<input type="checkbox" id="doc" checked></label>
       <label class="sw">Ocultar secuelas si falta una parte anterior<input type="checkbox" id="seq" checked></label>
       <label class="sw">Ocultar si a alguno le daría menos de 3<input type="checkbox" id="hate" checked></label>
@@ -292,12 +303,12 @@ let EXT=false,sec='casa',DC=[],Z=new Set(),LR=[],lastSpin=-1,D=[],mode='p',shown
 const st=(()=>{try{return JSON.parse(localStorage.getItem('qvn')||'{}')}catch(e){return{}}})();
 const V=st.v||{};
 const VALS=['q','y0','y1','mx','s','w'],CHK=['wl','doc','hate','seq','disc'];
-const grab=()=>{const o={P:[...P],X:[...X],G:[...G],Z:[...Z],CS:[...CS],VO,NP:[...NP]};VALS.forEach(k=>o[k]=$(k).value);CHK.forEach(k=>o[k]=$(k).checked);V[mode]=o};
+const grab=()=>{const o={P:[...P],X:[...X],G:[...G],Z:[...Z],CS:[...CS],VO,NP:[...NP],LENS};VALS.forEach(k=>o[k]=$(k).value);CHK.forEach(k=>o[k]=$(k).checked);V[mode]=o};
 const load=m=>{const o=V[m]||{};VALS.forEach(k=>$(k).value=o[k]??(k==='s'?'f':k==='w'?'30':''));CHK.forEach(k=>$(k).checked=o[k]??(k!=='wl'&&k!=='disc'));Z=new Set(o.Z||[]);
   P=new Set(o.P||[]);document.querySelectorAll('#pl input').forEach(i=>i.checked=P.has(i.value));
   X=new Set(o.X||[]);document.querySelectorAll('#gx input').forEach(i=>i.checked=X.has(i.value));
   G=new Set(o.G||(o.g?[o.g]:[]));document.querySelectorAll('#gi input').forEach(i=>i.checked=G.has(i.value));
-  CS=new Set((o.CS||CDEF[m]).slice(0,1));VO=!!o.VO;NP=new Set(o.NP||[]);syncC();syncN()};
+  CS=new Set((o.CS||CDEF[m]).slice(0,1));VO=!!o.VO;NP=new Set(o.NP||[]);LENS=o.LENS||'';syncL();syncC();syncN()};
 const save=()=>{grab();try{localStorage.setItem('qvn',JSON.stringify({mode,sec,v:V}))}catch(e){}};
 const score=r=>mode==='p'?r.p:mode==='a'?r.a:r.b;
 const aff=r=>mode==='p'?r.fp:mode==='a'?r.fa:r.fb;
@@ -322,7 +333,8 @@ function why(r){
 }
 const CINE={E0606:['Van Dyck','Salamanca',1],E0299:['Megarama (estación)','Salamanca',0],E0796:['Ocine Río Shopping','Valladolid',0],E0297:['Yelmo VallSur','Valladolid',0],E0333:['Broadway','Valladolid',0],E0370:['Van Golem','Burgos',0],E0279:['Odeón','Burgos',0]};
 const CDEF={p:['Valladolid'],a:['Valladolid'],b:['Salamanca']};
-let CS=new Set(CDEF.p),VO=false,NP=new Set();
+let CS=new Set(CDEF.p),VO=false,NP=new Set(),LENS='',LK=null;
+const syncL=()=>{document.querySelectorAll('#lens button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LENS));$('l0').textContent=mode==='p'?'Para vosotros':mode==='a'?'Para ti':'Para Raquel'};
 let NOV0='';const isNew=r=>r.nv&&NOV0&&(new Date(NOV0)-new Date(r.nv[0]))/864e5<6;
 const syncN=()=>document.querySelectorAll('#npl .cc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===''?!NP.size:NP.has(b.dataset.p)));const city=()=>[...CS][0]||'Valladolid';
 const syncC=()=>{document.querySelectorAll('.cc[data-c]').forEach(b=>b.setAttribute('aria-pressed',CS.has(b.dataset.c)));$('vo').setAttribute('aria-pressed',VO);$('cnl').textContent='Sesiones en '+Object.values(CINE).filter(c=>c[1]===city()).map(c=>c[0]).join(', ').replace(/, ([^,]*)$/,' y $1')+'.'};
@@ -357,7 +369,7 @@ function hero(r){
   const w=why(r);
   h.innerHTML=`${bd?`<div class="bd" style="background-image:url('${esc(bd)}')"></div>`:''}<div class="hb">
    <button type="button" class="pbtn" data-i="0" aria-label="Ver ficha de ${esc(ttl(r))}">${poster(r,'w500')}</button>
-   <div class="hi"><span class="no">Nº 01 · ${sec==='cine'?'LA MEJOR DE LA CARTELERA':sec==='nov'?'LA MEJOR NOVEDAD':'LA DE ESTA NOCHE'}</span>
+   <div class="hi"><span class="no">Nº 01 · ${sec==='cine'?'LA MEJOR DE LA CARTELERA':sec==='nov'?'LA MEJOR NOVEDAD':LENS==='joya'?'LA JOYA ESCONDIDA':LENS==='wl'?'LA MEJOR DE LA WATCHLIST':'LA DE ESTA NOCHE'}</span>
     <h2><button type="button" data-i="0">${esc(ttl(r))}</button></h2>${r.te&&norm(r.te)!==norm(r.t)?`<span class="orig">${esc(r.t)}</span>`:''}
     <span class="meta">${esc((r.d||'').split(', ').slice(0,2).join(', '))} · ${esc(r.y||'')}${r.m?' · '+mins(r.m):''}<br>${plats(r)}</span>
     <div class="sc"><span class="big">${nf(score(r))}</span><span class="subs">${subs(r)}</span></div>${tags(r)}</div>
@@ -375,10 +387,10 @@ function filtered(){
   const gx=r=>{const gs=(r.g||'').split(', ');return (!X.size||!gs.some(x=>X.has(x)))&&(!G.size||gs.some(x=>G.has(x)))};
   const docOk=r=>!$('doc').checked||!((r.g||'').includes('documentary')||r.g==='music'||/\b(live|concert|tour)\b/i.test(r.t)&&(r.g||'').includes('music'));
   let R=sec==='nov'?D.filter(r=>isNew(r)&&seenOk(r)&&dz(r)&&gx(r)&&docOk(r)&&(!mx||(r.m&&r.m<=mx))&&(!NP.size||r.nv[1].some(x=>NP.has(x)))):sec==='cine'?DC.filter(r=>seenOk(r)&&(!r.ss||sesOk(r).length)&&dz(r)&&gx(r)&&docOk(r)&&(!mx||(r.m&&r.m<=mx))):D.filter(r=>dz(r)&&(!q||norm((r.d||'')+'|'+(r.ac||'')).includes(q))&&(!y0||r.y>=y0)&&(!y1||r.y<=y1)&&(!mx||(r.m&&r.m<=mx))
-    &&seenOk(r)&&(!$('wl').checked||r.w)&&(!$('seq').checked||!pre(r))&&(!P.size||r.sp.some(x=>P.has(x)))&&gx(r)&&(!$('doc').checked||!((r.g||'').includes('documentary')||r.g==='music'||/\b(live|concert|tour)\b/i.test(r.t)&&(r.g||'').includes('music')))
+    &&seenOk(r)&&(LENS!=='wl'||(mode==='a'?r.w==='wA':mode==='b'?r.w==='wB':r.w))&&(LENS!=='joya'||(r.n&&r.n<10000))&&(!$('seq').checked||!pre(r))&&(!P.size||r.sp.some(x=>P.has(x)))&&gx(r)&&(!$('doc').checked||!((r.g||'').includes('documentary')||r.g==='music'||/\b(live|concert|tour)\b/i.test(r.t)&&(r.g||'').includes('music')))
     &&(!$('hate').checked||(mode==='p'?Math.min(r.a,r.b)>=3:score(r)>=3)));
   const wt=(+$('w').value)/100;
-  const k=sec!=='casa'?score:s==='f'?(r=>aff(r)+wt*(base(r)-3.5)):s==='l'?(r=>r.l||0):score;
+  const k=sec!=='casa'||LENS==='joya'||LENS==='wl'?score:s==='f'?(r=>aff(r)+wt*(base(r)-3.5)):s==='l'?(r=>r.l||0):score;
   return R.sort((x,y)=>k(y)-k(x));
 }
 function summary(){
@@ -402,11 +414,15 @@ function render(){
   $('fbtn').hidden=sec!=='casa';$('cctl').hidden=!cine;$('nctl').hidden=sec!=='nov';
   const mx=$('mx').value;document.querySelectorAll('.q').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===mx));
   $('wo').textContent=$('w').value+' %';
+  $('lens').hidden=sec!=='casa';
+  if(sec==='casa'&&LENS==='dir'){renderDirs();save();return}
+  $('dirs').hidden=true;$('grid').hidden=false;$('lnote')&&$('lnote').remove();
   const R=filtered();LR=R;
   $('count').textContent=`${R.length.toLocaleString('es')} ${R.length===1?'título':'títulos'}`;
   $('fsum').textContent=summary();$('fok').textContent=`Ver ${R.length.toLocaleString('es')} películas`;
   $('empty').hidden=R.length>0;$('hero').hidden=!R.length;
   if(R.length)hero(R[0]);
+  if(sec==='casa'&&LENS){const t=LENS==='joya'?'Joyas escondidas: poco conocidas (menos de 10.000 notas en Letterboxd) y con nota prevista alta.':(mode==='a'?'Tu watchlist':mode==='b'?'La watchlist de Raquel':'Vuestras watchlists')+', ordenada por cuánto '+(mode==='p'?'os':mode==='a'?'te':'le')+' gustaría cada una.';$('hero').insertAdjacentHTML('beforebegin',`<p class="lnote" id="lnote">${t}</p>`)}
   $('nov').hidden=true;
   $('grid').innerHTML=R.slice(1,shown).map((r,i)=>card(r,i+1)).join('');
   $('more').hidden=R.length<=shown;
@@ -534,6 +550,21 @@ async function share(r){
 }
 $('pickshare').addEventListener('click',()=>{if(cur)share(cur)});
 $('fxc').addEventListener('click',e=>{if(e.target.closest('#fxshare')&&cur)share(cur)});
+function renderDirs(){
+  $('hero').hidden=true;$('grid').hidden=true;$('more').hidden=true;$('empty').hidden=true;$('lnote')&&$('lnote').remove();
+  if(!LK){$('count').textContent='Buscando directores…';fetch('lookup.json').then(x=>x.json()).then(d=>{LK=d;render()});return}
+  const seenBy=r=>mode==='a'?r.xa!=null:mode==='b'?r.xb!=null:(r.xa!=null||r.xb!=null);
+  const vistos=new Set();LK.forEach(r=>{if(seenBy(r)&&r.d)r.d.split(', ').forEach(x=>vistos.add(x))});
+  const seenOk=r=>mode==='a'?r.va==null:mode==='b'?r.vb==null:(r.va==null&&r.vb==null);
+  const by={};D.forEach(r=>{if(!r.d||!seenOk(r)||Z.has(r.u))return;r.d.split(', ').forEach(x=>{if(!vistos.has(x))(by[x]=by[x]||[]).push(r)})});
+  const L=Object.entries(by).filter(e=>e[1].length>=2).map(([n,fs])=>{fs.sort((a,b)=>score(b)-score(a));const t=fs.slice(0,3);return [n,fs,t.reduce((s,r)=>s+score(r),0)/t.length]}).sort((a,b)=>b[2]-a[2]).slice(0,40);
+  $('count').textContent=`${L.length} directores`;
+  $('hero').insertAdjacentHTML('beforebegin',`<p class="lnote" id="lnote">Directores de los que ${mode==='p'?'ninguno de los dos ha':mode==='a'?'no has':'Raquel no ha'} visto nada, ordenados por la nota prevista de sus mejores películas.</p>`);
+  $('dirs').hidden=false;
+  $('dirs').innerHTML=L.map(([n,fs,m])=>`<li><button type="button" data-q="${esc(n)}">${poster(fs[0],'w154')}<span><h4>${esc(n)}</h4><span class="dm">${fs.length} películas · media prevista <b>${nf(m)}</b><br>Empieza por <b>${esc(ttl(fs[0]))}</b> (${nf(score(fs[0]))})</span></span></button></li>`).join('');
+}
+$('dirs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;LENS='';syncL();$('q').value=b.dataset.q;shown=50;render();window.scrollTo({top:0,behavior:'smooth'})});
+$('lens').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;LENS=b.dataset.l;syncL();shown=50;render()});
 $('pickgo').addEventListener('click',()=>{if(cur){$('rd').close();ficha(cur)}});
 $('rdz').addEventListener('click',()=>{if(!cur)return;const b=$('rdz');if(!b.dataset.ok){b.dataset.ok='1';b.style.color='var(--ink)';b.textContent=`¿Seguro? Toca otra vez para descartar «${ttl(cur)}»`;return}discard(cur.u);spin()});
 $('fbtn').addEventListener('click',()=>$('fd').showModal());
