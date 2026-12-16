@@ -154,6 +154,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
 .pick{margin-top:24px;display:grid;grid-template-columns:120px 1fr;gap:16px;transition:opacity .3s}
 .pick.wait{opacity:0}
 .rd-act{margin-top:auto;padding-top:24px;display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+#pickshare{grid-column:1/-1}
 .rd-act .btn{justify-content:center;min-height:52px}
 .lnk{border:0;background:none;padding:12px 0 0;font:400 11px var(--mono);color:var(--mute);text-decoration:underline;text-underline-offset:3px;align-self:center;min-height:44px}
 .sq{width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:italic 30px/1.2 var(--serif);padding:10px 0;border-radius:0;min-height:56px}
@@ -261,7 +262,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
     <p class="meta" id="rdn" style="margin:8px 0 0;text-transform:none;font-size:12px"></p>
     <div class="board" id="board" role="img" aria-label=""><div id="flaps"></div><div class="bsub"><span id="bs1"></span><span id="bs2"></span></div></div>
     <div class="pick wait" id="pick" aria-live="polite"></div>
-    <div class="rd-act"><button type="button" class="btn" id="again">Otra</button><button type="button" class="btn red" id="pickgo">Vemos esta</button></div>
+    <div class="rd-act"><button type="button" class="btn" id="again">Otra</button><button type="button" class="btn red" id="pickgo">Vemos esta</button><button type="button" class="btn" id="pickshare"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13M7 8l5-5 5 5M5 13v7h14v-7"/></svg>Compartir</button></div>
     <button type="button" class="lnk" id="rdz">Descartar esta y sortear otra</button>
   </div>
 </dialog>
@@ -441,7 +442,7 @@ function ficha(r){
     ${ra.length||rb.length?`<div class="fx-s"><span class="lab">Os recuerda a</span>${ra.length?`<p class="why" style="font-size:17px"><span class="ca" style="font:400 11px var(--mono)">ADRIÁN</span> ${ra.map(t=>`<i>${esc(t)}</i>`).join(', ')}</p>`:''}${rb.length?`<p class="why" style="font-size:17px"><span class="cb" style="font:400 11px var(--mono)">RAQUEL</span> ${rb.map(t=>`<i>${esc(t)}</i>`).join(', ')}</p>`:''}</div>`:''}
     <div class="fx-s" id="syn"></div>
     <div class="fx-s"><span class="tags">${r.w?`<span class="w">Watchlist ${r.w==='wA'?'Adrián':'Raquel'}</span>`:''}${seen('Adrián',r.va??r.xa)}${seen('Raquel',r.vb??r.xb)}${pre(r)?`<span>Antes: ${esc(pre(r))}</span>`:''}${cine&&(r.l==null||r.n<50)?'<span>Pocas notas aún: predicción menos fiable</span>':''}</span></div>
-    <div class="acts" style="margin-top:26px;flex-wrap:wrap">${trailer(r,'solid')}<a class="btn" href="https://letterboxd.com/film/${encodeURIComponent(r.u)}/" target="_blank" rel="noopener">Abrir en Letterboxd</a>${h?`<button type="button" class="btn dz" data-u="${esc(r.u)}">${Z.has(r.u)?'Recuperar':'Descartar'}</button>`:''}</div>
+    <div class="acts" style="margin-top:26px;flex-wrap:wrap">${trailer(r,'solid')}<button type="button" class="btn" id="fxshare"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13M7 8l5-5 5 5M5 13v7h14v-7"/></svg>Compartir</button><a class="btn" href="https://letterboxd.com/film/${encodeURIComponent(r.u)}/" target="_blank" rel="noopener">Abrir en Letterboxd</a>${h?`<button type="button" class="btn dz" data-u="${esc(r.u)}">${Z.has(r.u)?'Recuperar':'Descartar'}</button>`:''}</div>
    </div></div>`;
   const fx=$('fx');if(!fx.open)fx.showModal();fx.scrollTop=0;
   const put=()=>{const s=SIN&&SIN[r.u];$('syn').innerHTML=s?`<span class="lab">Sinopsis</span><p class="syn">${esc(s)}</p>`:''};
@@ -516,6 +517,23 @@ document.addEventListener('click',e=>{
 });
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&d.classList.contains('sheet'))d.close()}));
 $('rd').addEventListener('close',()=>{flapT.forEach(t=>{clearTimeout(t);clearInterval(t)});flapT=[]});
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()};
+function shareText(r){
+  const sc=[mode!=='b'&&r.a!=null?'Adrián '+nf(r.a):'',mode!=='a'&&r.b!=null?'Raquel '+nf(r.b):'',mode==='p'&&r.p!=null?'los dos '+nf(r.p):''].filter(Boolean).join(' · ');
+  const donde=r.ss?'🎟 '+strip(nextS(r)):r.sp&&r.sp.length?'📺 '+r.sp.map(pn).join(', '):'';
+  return [`🎬 ${ttl(r)} (${r.y||''})`+(r.d?` · ${r.d.split(', ')[0]}`:''),sc?'⭐ Nota prevista: '+sc:'',donde,`https://letterboxd.com/film/${r.u}/`].filter(Boolean).join('\n');
+}
+async function share(r){
+  const text=shareText(r);
+  if(navigator.share){
+    let files;
+    if(EXT&&r.pp&&navigator.canShare){try{const b=await (await fetch('https://image.tmdb.org/t/p/w500'+r.pp)).blob();const f=new File([b],'cartel.jpg',{type:b.type||'image/jpeg'});if(navigator.canShare({files:[f]}))files=[f]}catch(e){}}
+    try{await navigator.share(files?{text,files}:{text});return}catch(e){if(e.name==='AbortError')return}
+  }
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+}
+$('pickshare').addEventListener('click',()=>{if(cur)share(cur)});
+$('fxc').addEventListener('click',e=>{if(e.target.closest('#fxshare')&&cur)share(cur)});
 $('pickgo').addEventListener('click',()=>{if(cur){$('rd').close();ficha(cur)}});
 $('rdz').addEventListener('click',()=>{if(!cur)return;const b=$('rdz');if(!b.dataset.ok){b.dataset.ok='1';b.style.color='var(--ink)';b.textContent=`¿Seguro? Toca otra vez para descartar «${ttl(cur)}»`;return}discard(cur.u);spin()});
 $('fbtn').addEventListener('click',()=>$('fd').showModal());
