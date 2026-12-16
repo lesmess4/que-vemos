@@ -11,7 +11,7 @@ cp -r $W/p $M/web/ 2>/dev/null; for f in recs lookup cines sinopsis; do [ -f $W/
 echo "-- acceso desde este servidor:"
 for u in https://letterboxd.com/film/parasite-2019/ https://letterboxd.com/lesmess4/rss/ https://letterboxd.com/lesmess4/films/ https://www.sensacine.com/_/showtimes/theater-E0606/d-$(date +%F)/; do
   echo "   $(curl -s -o /dev/null -w '%{http_code}' -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36' "$u") $u"; done
-[ -n "${TMDB_KEY:-}" ] || { echo "FALTA el secreto TMDB_KEY"; cd $M; git add registro; git commit -qm "Registro $MODO"; git push -q origin HEAD:motor; exit 1; }
+[ -n "${TMDB_KEY:-}" ] || { echo "FALTA el secreto TMDB_KEY"; cd $M; git add registro; git commit -qm "Registro $MODO"; { git pull -q --rebase origin motor; git push -q origin HEAD:motor; }; exit 1; }
 printf %s "$TMDB_KEY" > $M/data/.tmdb_key
 if [ $MODO = semanal ]; then S=refresh.sh; else S=refresh_cines.sh; fi
 bash $M/$S; RC=$?
@@ -23,9 +23,9 @@ if [ $RC -eq 0 ]; then
   rsync -a --delete --exclude .git --exclude .github $M/site/ $W/
   cd $W; git add -A
   if git diff --cached --quiet; then echo "web sin cambios"; else
-    git commit -qm "Actualización $MODO $(date -u +%F)" && git push -q origin HEAD:main && echo "web publicada" || RC=1; fi
+    git commit -qm "Actualización $MODO $(date -u +%F)" && { git pull -q --rebase origin main; git push -q origin HEAD:main; } && echo "web publicada" || RC=1; fi
 fi
 echo "== fin $(date -u '+%T') código $RC"
-cd $M; rm -rf site web/p web/*.json recomendaciones.csv __pycache__; git add -A
-git diff --cached --quiet || { git commit -qm "Datos $MODO $(date -u +%F)" && git push -q origin HEAD:motor; }
+cd $M && rm -rf site web/p web/*.json recomendaciones.csv __pycache__; git add -A
+git diff --cached --quiet || { git commit -qm "Datos $MODO $(date -u +%F)" && { git pull -q --rebase origin motor; git push -q origin HEAD:motor; }; }
 exit $RC
