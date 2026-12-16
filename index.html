@@ -140,6 +140,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
 .bar span:last-child{text-align:right;color:var(--ink)}
 .fx-s{margin-top:24px;display:grid;gap:6px}
 .fx-s p{margin:0}
+.cast{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.pq{font:400 13px/1 var(--sans);color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 11px;cursor:pointer}.pq:hover{border-color:var(--ink)}.pq small{font:400 9px var(--mono);color:var(--dim);margin-left:5px;text-transform:uppercase}
 .syn{font-size:15px;line-height:1.6;color:#d8d0c3}
 .rd-in{max-width:520px;margin:0 auto;padding:16px var(--pad) calc(24px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
 .rd-in h2{margin:4px 0 0;font:italic 400 42px/1 var(--serif)}
@@ -237,7 +238,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
     <div class="fl"><span class="lab" id="lg">Plataformas que compartís</span><div class="chips" id="pl"></div></div>
     <div class="fl"><span class="lab">Géneros · salen las que tengan al menos uno</span><div class="chips" id="gi"></div></div>
     <div class="fl"><span class="lab">Quitar géneros</span><div class="chips" id="gx"></div></div>
-    <label class="fl"><span>Director</span><input type="search" id="q" list="dl" autocomplete="off" placeholder="Lynch, Miyazaki, Varda…"><datalist id="dl"></datalist></label>
+    <label class="fl"><span>Director o actor</span><input type="search" id="q" list="dl" autocomplete="off" placeholder="Lynch, Varda, Tilda Swinton…"><datalist id="dl"></datalist></label>
     <div class="two"><label class="fl"><span>Desde el año</span><input type="number" id="y0" inputmode="numeric" min="1900" max="2030" placeholder="Cualquiera"></label><label class="fl"><span>Hasta el año</span><input type="number" id="y1" inputmode="numeric" min="1900" max="2030" placeholder="Cualquiera"></label></div>
     <label class="fl"><span>Duración máxima (min)</span><input type="number" id="mx" min="40" max="240" step="10" placeholder="Sin límite"></label>
     <div>
@@ -372,7 +373,7 @@ function filtered(){
   const dz=r=>$('disc').checked?Z.has(r.u):!Z.has(r.u);
   const gx=r=>{const gs=(r.g||'').split(', ');return (!X.size||!gs.some(x=>X.has(x)))&&(!G.size||gs.some(x=>G.has(x)))};
   const docOk=r=>!$('doc').checked||!((r.g||'').includes('documentary')||r.g==='music'||/\b(live|concert|tour)\b/i.test(r.t)&&(r.g||'').includes('music'));
-  let R=sec==='nov'?D.filter(r=>isNew(r)&&seenOk(r)&&dz(r)&&gx(r)&&docOk(r)&&(!mx||(r.m&&r.m<=mx))&&(!NP.size||r.nv[1].some(x=>NP.has(x)))):sec==='cine'?DC.filter(r=>seenOk(r)&&(!r.ss||sesOk(r).length)&&dz(r)&&gx(r)&&docOk(r)&&(!mx||(r.m&&r.m<=mx))):D.filter(r=>dz(r)&&(!q||norm(r.d).includes(q))&&(!y0||r.y>=y0)&&(!y1||r.y<=y1)&&(!mx||(r.m&&r.m<=mx))
+  let R=sec==='nov'?D.filter(r=>isNew(r)&&seenOk(r)&&dz(r)&&gx(r)&&docOk(r)&&(!mx||(r.m&&r.m<=mx))&&(!NP.size||r.nv[1].some(x=>NP.has(x)))):sec==='cine'?DC.filter(r=>seenOk(r)&&(!r.ss||sesOk(r).length)&&dz(r)&&gx(r)&&docOk(r)&&(!mx||(r.m&&r.m<=mx))):D.filter(r=>dz(r)&&(!q||norm((r.d||'')+'|'+(r.ac||'')).includes(q))&&(!y0||r.y>=y0)&&(!y1||r.y<=y1)&&(!mx||(r.m&&r.m<=mx))
     &&seenOk(r)&&(!$('wl').checked||r.w)&&(!$('seq').checked||!pre(r))&&(!P.size||r.sp.some(x=>P.has(x)))&&gx(r)&&(!$('doc').checked||!((r.g||'').includes('documentary')||r.g==='music'||/\b(live|concert|tour)\b/i.test(r.t)&&(r.g||'').includes('music')))
     &&(!$('hate').checked||(mode==='p'?Math.min(r.a,r.b)>=3:score(r)>=3)));
   const wt=(+$('w').value)/100;
@@ -436,6 +437,7 @@ function ficha(r){
     <div class="bars">${bar('Los dos',r.p,'var(--ink)')}${bar('Adrián',r.a,'var(--a)')}${bar('Raquel',r.b,'var(--b)')}${bar('Público',r.l,'var(--dim)')}</div>
     ${f!=null&&Math.abs(f)>=0.05?`<p class="meta" style="margin:12px 0 0;text-transform:none;font-size:12px">Afinidad ${f>0?'+':''}${nf(f,2)}: ${mode==='p'?'os gustaría':mode==='a'?'te gustaría':'le gustaría'} ${f>0?'más':'menos'} que al público.</p>`:''}
     <div class="fx-s"><span class="lab">${r.ss?'Sesiones':'Dónde verla'}</span>${r.ss?sesBlock(r):`<p class="plat" style="font-size:12px">${plats(r)}</p>`}${r.nv?`<p class="plat" style="font-size:11px;color:var(--ink)">Llegó a ${esc(r.nv[1].map(pn).join(' y '))} el ${fd(r.nv[0])}</p>`:''}</div>
+    ${r.ac||r.d?`<div class="fx-s"><span class="lab">Reparto y dirección</span><p class="cast">${[...(r.d?r.d.split(', ').map(x=>[x,'dir.']):[]),...(r.ac?r.ac.split(', ').map(x=>[x,'']):[])].map(([x,k])=>`<button type="button" class="pq" data-q="${esc(x)}">${esc(x)}${k?`<small>${k}</small>`:''}</button>`).join('')}</p><p class="meta" style="text-transform:none;margin:6px 0 0">Pulsa un nombre para ver sus películas.</p></div>`:''}
     ${ra.length||rb.length?`<div class="fx-s"><span class="lab">Os recuerda a</span>${ra.length?`<p class="why" style="font-size:17px"><span class="ca" style="font:400 11px var(--mono)">ADRIÁN</span> ${ra.map(t=>`<i>${esc(t)}</i>`).join(', ')}</p>`:''}${rb.length?`<p class="why" style="font-size:17px"><span class="cb" style="font:400 11px var(--mono)">RAQUEL</span> ${rb.map(t=>`<i>${esc(t)}</i>`).join(', ')}</p>`:''}</div>`:''}
     <div class="fx-s" id="syn"></div>
     <div class="fx-s"><span class="tags">${r.w?`<span class="w">Watchlist ${r.w==='wA'?'Adrián':'Raquel'}</span>`:''}${seen('Adrián',r.va??r.xa)}${seen('Raquel',r.vb??r.xb)}${pre(r)?`<span>Antes: ${esc(pre(r))}</span>`:''}${cine&&(r.l==null||r.n<50)?'<span>Pocas notas aún: predicción menos fiable</span>':''}</span></div>
@@ -530,6 +532,7 @@ function buildN(){if($('npl').dataset.ok)return;$('npl').dataset.ok=1;const c={}
   $('npl').innerHTML=`<button type="button" class="cc" data-p="">Todas</button>`+ks.map(x=>`<button type="button" class="cc" data-p="${esc(x)}">${esc(pn(x))}<small>${c[x]}</small></button>`).join('');
   $('ninfo').textContent=ks.length?`Lo que llegó a las plataformas en la actualización del ${fd(NOV0)}. Se renueva cada domingo.`:'Aún no hay novedades esta semana. Se renueva cada domingo.';syncN()}
 $('npl').addEventListener('click',e=>{const b=e.target.closest('.cc');if(!b)return;const p=b.dataset.p;if(p==='')NP.clear();else NP.has(p)?NP.delete(p):NP.add(p);syncN();shown=50;save();render()});
+$('fxc').addEventListener('click',e=>{const b=e.target.closest('.pq');if(!b)return;$('fx').close();$('sd').open&&$('sd').close();$('q').value=b.dataset.q;$('disc').checked=false;if(sec!=='casa')setSec('casa');else{shown=50;render()}window.scrollTo({top:0,behavior:'smooth'})});
 $('vo').addEventListener('click',()=>{VO=!VO;syncC();shown=50;save();render()});
 let L=null;
 $('sbtn').addEventListener('click',()=>{$('sd').showModal();$('aq').focus()});
@@ -559,7 +562,8 @@ fetch('recs.json').then(r=>r.json()).then(async d=>{
   $('gx').addEventListener('change',e=>{e.target.checked?X.add(e.target.value):X.delete(e.target.value);shown=50;render()});
   $('pl').addEventListener('change',e=>{e.target.checked?P.add(e.target.value):P.delete(e.target.value);shown=50;render()});
   const dc={};d.forEach(r=>r.d&&r.d.split(', ').forEach(x=>dc[x]=(dc[x]||0)+1));
-  $('dl').innerHTML=Object.entries(dc).sort((a,b)=>b[1]-a[1]).map(([x,n])=>`<option value="${esc(x)}">${n} películas</option>`).join('');
+  const acn={};d.forEach(r=>r.ac&&r.ac.split(', ').forEach(x=>acn[x]=(acn[x]||0)+1));
+  $('dl').innerHTML=[...Object.entries(dc).map(([x,n])=>[x,n,'dirige']),...Object.entries(acn).filter(e=>e[1]>=3&&!dc[e[0]]).map(([x,n])=>[x,n,'actúa en'])].sort((a,b)=>b[1]-a[1]).map(([x,n,k])=>`<option value="${esc(x)}">${k} ${n}</option>`).join('');
   setMode(st.mode||'p',true);
   if(st.sec==='cine'||st.sec==='nov')setSec(st.sec);
 }).catch(()=>{$('count').textContent='';$('hero').innerHTML='<div class="empty"><p>No se pudo cargar la cartelera.</p><button type="button" class="btn" onclick="location.reload()">Reintentar</button></div>';$('grid').innerHTML=''});
