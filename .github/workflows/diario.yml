@@ -1,0 +1,32 @@
+name: Horarios de cine (lun-sáb ~8:47 Madrid)
+on:
+  schedule:
+    - cron: "47 7 * * 1-6"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/ejecutar-diario"]
+permissions:
+  contents: write
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, path: web-repo }
+      - uses: actions/checkout@v4
+        with: { ref: motor, path: motor }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q scikit-learn pandas tabulate pillow
+      - name: Actualizar y publicar
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          bash web-repo/.github/actualizar.sh diario
