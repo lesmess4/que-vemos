@@ -8,6 +8,7 @@ D = lambda f: os.path.join(model.BASE, 'data', f)
 films = model.load_films()
 tm = {f['slug']: str(f['tmdb']) for f in films.values() if f.get('tmdb')}
 ac = {f['slug']: ', '.join((f.get('actors') or [])[:6]) for f in films.values()}
+nr = {f['slug']: f.get('n_ratings') or 0 for f in films.values()}
 pp = json.load(open(D('poster_paths.json'))) if os.path.exists(D('poster_paths.json')) else {}
 de = json.load(open(D('details_es.json'))) if os.path.exists(D('details_es.json')) else {}
 tr = json.load(open(D('trailers.json'))) if os.path.exists(D('trailers.json')) else {}
@@ -25,6 +26,7 @@ for fn in ('recs.json', 'lookup.json', 'cines.json'):
         if d and d[1]: sin[r['u']] = d[1]
         r['tr'] = (tr.get(t) or '') if t else ''
         r['ac'] = ac.get(r['u'], '')
+        r['n'] = nr.get(r['u'], 0)
         r.pop('nv', None)
         if t and t in nov and fn != 'cines.json':
             last = max(nov[t].values())
