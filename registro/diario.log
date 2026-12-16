@@ -1,4 +1,4 @@
-== diario 2026-12-16 11:34:08 UTC
+== diario 2026-12-16 18:24:21 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
@@ -6,18 +6,18 @@
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
    200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-16/
-36 películas en 7 cines; 35 enlazadas con TMDB; 13 con sesiones en VOSE; 1 sin enlazar: ['Dos + dos']
-161 en cartelera; 157 enlazadas con Letterboxd
-35 pelis en cartelera; 4 sin media fiable
-pendientes 20
-10125
-pendientes 0
-10125 7707 con tráiler
+39 películas en 7 cines; 38 enlazadas con TMDB; 14 con sesiones en VOSE; 1 sin enlazar: ['Dos + dos']
+164 en cartelera; 160 enlazadas con Letterboxd
+38 pelis en cartelera; 5 sin media fiable
+pendientes 22
+10127
+pendientes 2
+10127 7709 con tráiler
 recs.json 7643 7414 carteles 7538 fotogramas 6607 tráileres 21 novedades
 lookup.json 10137 9521 carteles 9346 fotogramas 7662 tráileres 64 novedades
-cines.json 35 35 carteles 34 fotogramas 32 tráileres 0 novedades
-sinopsis 9898
+cines.json 38 36 carteles 37 fotogramas 34 tráileres 0 novedades
+sinopsis 9900
 OK
 site OK
 web publicada
-== fin 11:34:23 código 0
+== fin 18:24:46 código 0
