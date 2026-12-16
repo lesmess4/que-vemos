@@ -1,0 +1,7 @@
+== diario 2026-12-16 07:12:29 UTC
+-- acceso desde este servidor:
+   200 https://letterboxd.com/film/parasite-2019/
+   200 https://letterboxd.com/lesmess4/rss/
+   403 https://letterboxd.com/lesmess4/films/
+   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-16/
+FALTA el secreto TMDB_KEY
