@@ -116,6 +116,16 @@ def build(users, films):
         if base in CAPS: fl = fl[:CAPS[base]]
         src = 'director' if '/director/' in u else re.sub(r'/page/\d+/$', '', u.split('letterboxd.com/')[1])
         for f in fl: pool.setdefault(f, src)
+    # Si Letterboxd bloquea una página (p. ej. 403 desde GitHub Actions), conserva lo que esa fuente aportaba antes
+    ok = {}
+    for u, fl in zip(urls, out):
+        src = 'director' if '/director/' in u else re.sub(r'/page/\d+/$', '', u.split('letterboxd.com/')[1])
+        ok[src] = ok.get(src, True) and bool(fl)
+    old = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+    kept = 0
+    for f, s in old.items():
+        if f not in pool and not ok.get(s, True): pool[f] = s; kept += 1
+    if kept: print('conservadas', kept, 'pelis de páginas fallidas', file=sys.stderr)
     for u in users:
         p = os.path.join(model.USERS, u, 'watchlist.csv')
         if os.path.exists(p):
