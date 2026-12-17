@@ -680,12 +680,19 @@
  ],
  "fotos": [
   {
+   "foto": "2026-12-17-semanal",
    "fecha": "2026-12-17T08:44",
    "modo": "semanal",
    "version": "v2-knn20",
    "hash_modelo": "cf6bd0ea7f",
-   "lesmess4": 9776,
-   "raquelalonso22": 9870
+   "n_entreno": {
+    "lesmess4": 383,
+    "raquelalonso22": 284
+   },
+   "n_pred": {
+    "lesmess4": 9776,
+    "raquelalonso22": 9870
+   }
   }
  ]
 }

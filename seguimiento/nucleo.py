@@ -1,24 +1,58 @@
-"""Lógica del seguimiento del rendimiento del modelo (sin E/S de Letterboxd ni entrenamiento).
-Funciones puras sobre DataFrames para poder probarlas con datos de juguete (test_seguimiento.py)."""
-import os, json, datetime, tempfile
-import numpy as np, pandas as pd
+"""Lógica del seguimiento del rendimiento del modelo (sin red ni entrenamiento): funciones puras sobre DataFrames,
+probadas con datos de juguete en test_seguimiento.py.
 
-PEND_COLS = ['usuario', 'clave', 'tmdb', 'slug', 'fecha_pred', 'version', 'hash_modelo', 'pred', 'pred_base',
-             'media_lb', 'n_notas_lb', 'n_entreno', 'origen', 'vista_sin_nota']
-HIST_COLS = ['usuario', 'clave', 'tmdb', 'slug', 'titulo', 'anio', 'fecha_pred', 'version', 'hash_modelo', 'pred', 'pred_base',
-             'media_lb', 'n_notas_lb', 'n_entreno', 'origen', 'nota_real', 'fecha_vista', 'fecha_vista_fiable', 'fecha_detectada',
-             'err', 'err_abs', 'err_base', 'err_abs_base', 'semanas_desde_pred', 'valida', 'motivo_exclusion',
-             'nota_actual', 'fecha_cambio_nota']
-POR_PELI = 2                 # predicciones que se guardan por película y persona: la actual y la anterior
-CADUCA_SIN_NOTA = 183        # días que se espera la nota de una peli vista sin puntuar
-MIN_FOTO = 0.7               # una foto con menos del 70 % de filas que la anterior no se guarda
-TXT = {c: str for c in ('usuario', 'clave', 'tmdb', 'slug', 'fecha_pred', 'version', 'hash_modelo', 'origen', 'vista_sin_nota',
-                        'titulo', 'fecha_vista', 'fecha_detectada', 'valida', 'motivo_exclusion', 'fecha_cambio_nota')}
+Conjuntos de evaluación de cada nota nueva (columna `conjunto` del historial):
+- estricta: hay una predicción guardada en un día (hora de Madrid) ANTERIOR al día del visionado, con fecha de
+  visionado fiable y sin ser revisionado. Es la base de las métricas principales.
+- ampliada: la predicción es anterior a la detección de la nota, pero no se puede garantizar que sea anterior al
+  visionado (fecha desconocida o predicción del mismo día). Solo para métricas de referencia. Se reclasifica sola
+  si más tarde llega una fecha fiable o se sabe que fue un revisionado.
+- excluida: no hay predicción válida (motivo en `motivo`).
+En ningún caso el modelo conocía la nota: las fotos solo predicen películas que esa persona no tenía vistas ni puntuadas."""
+import os, json, gzip, tempfile, datetime
+import numpy as np, pandas as pd
+try:
+    from zoneinfo import ZoneInfo
+    MADRID = ZoneInfo('Europe/Madrid')
+except Exception:  # sin base de datos de zonas: hora central europea aproximada (UTC+1)
+    MADRID = datetime.timezone(datetime.timedelta(hours=1))
+
+FOTO_COLS = ['usuario', 'clave', 'tmdb', 'slug', 'fecha_pred', 'foto', 'version', 'hash_modelo', 'n_entreno',
+             'pred', 'pred_base', 'media_lb', 'n_notas_lb', 'origen']
+RET_COLS = FOTO_COLS + ['retener_hasta', 'motivo_retencion']
+PRED_CAMPOS = ['fecha_pred', 'foto', 'version', 'hash_modelo', 'n_entreno', 'pred', 'pred_base', 'media_lb', 'n_notas_lb', 'origen']
+HIST_COLS = ['usuario', 'clave', 'tmdb', 'slug', 'titulo', 'anio', *PRED_CAMPOS,
+             'nota_real', 'fecha_vista', 'fecha_vista_fiable', 'revisionado', 'fecha_detectada',
+             'err', 'err_abs', 'err_base', 'err_abs_base', 'dias_pred_a_vista', 'conjunto', 'motivo',
+             'reclasificada', 'conjunto_anterior', 'fecha_pred_anterior', 'nota_actual', 'fecha_cambio_nota']
+VENTANA_DIAS = 56        # las fotos (archivos) se conservan 8 semanas
+RET_AMPLIADA = 84        # predicciones de observaciones ampliadas: 12 semanas para poder reclasificarlas
+RET_SIN_NOTA = 183       # predicciones de pelis vistas sin nota: 6 meses
+MIN_FOTO = 0.7           # una foto semanal con menos del 70 % de películas que la anterior no se guarda
+TXT = {c: str for c in ('usuario', 'clave', 'tmdb', 'slug', 'fecha_pred', 'foto', 'version', 'hash_modelo', 'origen', 'titulo',
+                        'fecha_vista', 'fecha_vista_fiable', 'revisionado', 'fecha_detectada', 'conjunto', 'motivo', 'reclasificada',
+                        'conjunto_anterior', 'fecha_pred_anterior', 'fecha_cambio_nota', 'retener_hasta', 'motivo_retencion')}
 
 def clave(f):
     """Identificador estable: id de TMDB; si no hay, el slug de Letterboxd."""
     return str(f['tmdb']) if f.get('tmdb') else 'lb:' + f['slug']
 
+def dia_local(fecha_pred):
+    """'AAAA-MM-DDTHH:MM' en UTC -> 'AAAA-MM-DD' en Madrid."""
+    t = datetime.datetime.strptime(fecha_pred[:16], '%Y-%m-%dT%H:%M').replace(tzinfo=datetime.timezone.utc)
+    return t.astimezone(MADRID).strftime('%Y-%m-%d')
+
+def nulo(x):
+    return x is None or (isinstance(x, float) and np.isnan(x)) or x == ''
+
+def filtra(df, cond):
+    return df[np.array(list(cond), dtype=bool)] if len(df) else df
+
+def unir(dfs, cols):
+    dfs = [d for d in dfs if len(d)]
+    return pd.concat(dfs, ignore_index=True).reindex(columns=cols) if dfs else pd.DataFrame(columns=cols)
+
+# ---------------------------------------------------------------- E/S
 def leer(path, cols):
     if not os.path.exists(path): return pd.DataFrame(columns=cols)
     d = pd.read_csv(path, dtype={c: t for c, t in TXT.items() if c in cols}, keep_default_na=False, na_values=[''])
@@ -26,102 +60,146 @@ def leer(path, cols):
         if c not in d: d[c] = np.nan
     return d[cols]
 
-def escribir(df, path, cols):
-    """Escritura atómica: archivo temporal en la misma carpeta y renombrado."""
+def _tmp(path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), suffix='.tmp'); os.close(fd)
-    df[cols].to_csv(tmp, index=False, compression='gzip' if path.endswith('.gz') else None, float_format='%.4g')
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), suffix='.tmp'); os.close(fd); return tmp
+
+def escribir(df, path, cols):
+    """Escritura atómica (temporal + renombrado). gzip sin fecha interna: mismo contenido = mismos bytes."""
+    tmp = _tmp(path)
+    txt = df.reindex(columns=cols).to_csv(index=False, float_format='%.4g').encode()
+    with open(tmp, 'wb') as f: f.write(gzip.compress(txt, mtime=0) if path.endswith('.gz') else txt)
     os.chmod(tmp, 0o644); os.replace(tmp, path)
 
 def leer_json(path, defecto):
     return json.load(open(path)) if os.path.exists(path) else defecto
 
 def escribir_json(obj, path):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), suffix='.tmp'); os.close(fd)
+    tmp = _tmp(path)
     with open(tmp, 'w') as f: json.dump(obj, f, ensure_ascii=False, indent=1)
     os.chmod(tmp, 0o644); os.replace(tmp, path)
 
-def filtra(df, cond):
-    """df filtrado por una lista de booleanos (seguro también con df vacío)."""
-    return df[np.array(list(cond), dtype=bool)] if len(df) else df
+# ---------------------------------------------------------------- clasificación
+def clasificar(cands, hoy, fv, fiable, revisado, inicio_sistema, inicio_ventana, hay_caducadas):
+    """cands: predicciones de (usuario, película) disponibles (DataFrame FOTO_COLS). Devuelve (conjunto, motivo, fila elegida o None).
+    inicio_sistema: día de la primera foto que existió. inicio_ventana: día de la foto más antigua que aún se conserva.
+    hay_caducadas: si existieron fotos anteriores a inicio_ventana que ya se han borrado."""
+    if len(cands):
+        cands = cands.assign(_d=[dia_local(x) for x in cands.fecha_pred]).sort_values('fecha_pred')
+        antes = cands[cands._d < hoy]   # anteriores a la detección
+    else:
+        antes = cands
+    ult = antes.iloc[-1] if len(antes) else None
+    if revisado:
+        return 'excluida', 'revisionado', ult
+    if ult is None:
+        return 'excluida', 'sin_prediccion', None
+    if not fiable:
+        return 'ampliada', 'fecha_vista_desconocida', ult
+    previas = antes[antes._d < fv]
+    if len(previas): return 'estricta', '', previas.iloc[-1]
+    mismo = antes[antes._d == fv]
+    if len(mismo): return 'ampliada', 'mismo_dia', mismo.iloc[-1]
+    primera = antes.iloc[0]
+    if inicio_sistema and fv <= inicio_sistema:
+        return 'excluida', 'visionado_anterior_al_sistema', primera
+    if hay_caducadas and inicio_ventana and primera._d <= inicio_ventana:
+        return 'excluida', 'prediccion_previa_caducada', primera  # pudo existir una anterior, ya borrada
+    return 'excluida', 'prediccion_posterior_al_visionado', primera
 
-def nulo(x):
-    return x is None or (isinstance(x, float) and np.isnan(x)) or x == ''
-
-# ---------------------------------------------------------------- foto
-def fusionar_foto(old, nuevas, evaluadas, vistas, hoy):
-    """old/nuevas: DataFrames PEND_COLS. evaluadas: set de (usuario, clave) ya en el historial.
-    vistas: {usuario: set de claves vistas o puntuadas}. Devuelve las pendientes nuevas.
-    - Quita lo ya evaluado y lo visto sin nota que lleva más de CADUCA_SIN_NOTA días esperando.
-    - Lo visto (aún sin evaluar) conserva sus predicciones antiguas tal cual: nunca se predice después de verla.
-    - Para lo no visto guarda las POR_PELI predicciones más recientes (una por fecha; repetir el mismo día sustituye)."""
-    lim = (pd.Timestamp(hoy) - pd.Timedelta(days=CADUCA_SIN_NOTA)).strftime('%Y-%m-%d')
-    old = filtra(old, ((u, k) not in evaluadas for u, k in zip(old.usuario, old.clave)))
-    old = filtra(old, (nulo(v) or v >= lim for v in old.vista_sin_nota))
-    vista = np.array([k in vistas.get(u, ()) for u, k in zip(old.usuario, old.clave)], bool)
-    congeladas, resto = old[vista], old[~vista]
-    nuevas = filtra(nuevas, (k not in vistas.get(u, ()) for u, k in zip(nuevas.usuario, nuevas.clave)))
-    todo = pd.concat([x for x in (resto, nuevas) if len(x)] or [resto], ignore_index=True)
-    todo = todo.drop_duplicates(['usuario', 'clave', 'fecha_pred'], keep='last')
-    todo = todo.sort_values('fecha_pred', ascending=False).groupby(['usuario', 'clave'], sort=False).head(POR_PELI)
-    out = pd.concat([x for x in (congeladas, todo) if len(x)] or [todo], ignore_index=True)
-    return out.sort_values(['usuario', 'clave', 'fecha_pred']).reset_index(drop=True)[PEND_COLS]
+def _poner_pred(r, p, nota):
+    for c in PRED_CAMPOS: r[c] = p[c] if p is not None else np.nan
+    if p is None:
+        for c in ('err', 'err_abs', 'err_base', 'err_abs_base', 'dias_pred_a_vista'): r[c] = np.nan
+        return
+    r['err'] = round(float(p['pred']) - nota, 3); r['err_abs'] = abs(r['err'])
+    r['err_base'] = round(float(p['pred_base']) - nota, 3); r['err_abs_base'] = abs(r['err_base'])
+    fv = r.get('fecha_vista')
+    r['dias_pred_a_vista'] = (pd.Timestamp(fv) - pd.Timestamp(dia_local(p['fecha_pred']))).days if not nulo(fv) else np.nan
 
 # ---------------------------------------------------------------- evaluación
-def evaluar(pend, hist, notas, vistas, conocidas, hoy, meta):
-    """pend/hist: DataFrames. notas: {usuario: {clave: (nota, fecha_vista o '')}} (estado actual de ratings.csv).
-    vistas: {usuario: set de claves vistas (con o sin nota)}. conocidas: {usuario: set de claves puntuadas en la
-    ejecución anterior} o None si es la primera. meta: {clave: (titulo, anio, slug, tmdb)}. hoy: 'AAAA-MM-DD'.
-    Devuelve (hist, pend, conocidas_nuevas, resumen). No toca nada si conocidas es None (primera ejecución)."""
-    resumen = {u: {'nuevas': 0, 'validas': 0, 'excluidas': 0, 'cambios_nota': 0, 'vistas_sin_nota': 0} for u in notas}
-    nuevas_con = {u: sorted(n) for u, n in notas.items()}
+def evaluar(cands, hist, notas, vistas, conocidas, hoy, meta, inicio_sistema, inicio_ventana, hay_caducadas):
+    """cands: predicciones disponibles (fotos de la ventana + retenidas), FOTO_COLS.
+    notas: {usuario: {clave: (nota, fecha_vista o '', revisionado bool)}}. vistas: {usuario: set de claves vistas}.
+    conocidas: {usuario: [claves puntuadas en la ejecución anterior]} o None (primera ejecución: solo fija la línea de partida).
+    meta: {clave: (titulo, anio, slug, tmdb)}. hoy: día de detección (Madrid).
+    Devuelve (hist, conocidas_nuevas, retener, resumen); retener = [(usuario, clave, hasta, motivo)]."""
+    cono_n = {u: sorted(n) for u, n in notas.items()}
     if conocidas is None:
-        return hist, pend, nuevas_con, {'primera_ejecucion': True}
+        return hist.reindex(columns=HIST_COLS), cono_n, [], {'primera_ejecucion': True}
+    res = {u: {'nuevas': 0, 'estricta': 0, 'ampliada': 0, 'excluida': 0, 'reclasificadas': 0, 'cambios_nota': 0, 'vistas_sin_nota_pendientes': 0} for u in notas}
+    por = {k: g for k, g in cands.groupby(['usuario', 'clave'])} if len(cands) else {}
+    vacio = pd.DataFrame(columns=FOTO_COLS)
+    ctx = dict(inicio_sistema=inicio_sistema, inicio_ventana=inicio_ventana, hay_caducadas=hay_caducadas)
+    hist = hist.reindex(columns=HIST_COLS).reset_index(drop=True)
+    hist = hist.astype({c: object for c in TXT if c in HIST_COLS})
     ya = set(zip(hist.usuario, hist.clave))
-    filas = []
+    retener, filas = [], []
+    # 1) notas nuevas
     for u, nu in notas.items():
-        cono = set(conocidas.get(u, []))
-        if u not in conocidas: cono = set(nu)  # persona nueva: su pasado no se evalúa
+        cono = set(conocidas.get(u, nu.keys()))   # persona nueva: su pasado no se evalúa
         for k in sorted(set(nu) - cono):
             if (u, k) in ya: continue
-            nota, fv = nu[k]
-            fiable = bool(fv)
-            cand = pend[(pend.usuario == u) & (pend.clave == k) & (pend.fecha_pred.str[:10] < hoy)].sort_values('fecha_pred', ascending=False)
-            ok = cand[cand.fecha_pred.str[:10] <= fv] if fiable else cand
+            nota, fv, rev = nu[k]
             t, y, sl, tm = meta.get(k, ('', '', '', ''))
+            c, m, p = clasificar(por.get((u, k), vacio), hoy, fv, bool(fv), rev, **ctx)
             r = {'usuario': u, 'clave': k, 'tmdb': tm, 'slug': sl, 'titulo': t, 'anio': y, 'nota_real': nota, 'nota_actual': nota,
-                 'fecha_vista': fv if fiable else '', 'fecha_vista_fiable': 'si' if fiable else 'no', 'fecha_detectada': hoy}
-            if len(ok):
-                p = ok.iloc[0]
-                for c in ('fecha_pred', 'version', 'hash_modelo', 'pred', 'pred_base', 'media_lb', 'n_notas_lb', 'n_entreno', 'origen'):
-                    r[c] = p[c]
-                r.update(err=round(p.pred - nota, 3), err_abs=round(abs(p.pred - nota), 3),
-                         err_base=round(p.pred_base - nota, 3), err_abs_base=round(abs(p.pred_base - nota), 3),
-                         semanas_desde_pred=round((pd.Timestamp(fv or hoy) - pd.Timestamp(p.fecha_pred[:10])).days / 7, 1),
-                         valida='si', motivo_exclusion='')
-                resumen[u]['validas'] += 1
-            else:
-                r.update(valida='no', motivo_exclusion='prediccion_posterior_al_visionado' if len(cand) else 'sin_prediccion')
-                resumen[u]['excluidas'] += 1
-            resumen[u]['nuevas'] += 1
-            filas.append(r); ya.add((u, k))
-    if filas:
-        hist = pd.concat([hist, pd.DataFrame(filas)], ignore_index=True)
-    # cambios posteriores de nota: se apuntan, pero las métricas usan la primera
-    hist = hist.copy()
-    for i, (u, k) in enumerate(zip(hist.usuario, hist.clave)):
+                 'fecha_vista': fv, 'fecha_vista_fiable': 'si' if fv else 'no', 'revisionado': 'si' if rev else 'no',
+                 'fecha_detectada': hoy, 'conjunto': c, 'motivo': m}
+            _poner_pred(r, p, nota)
+            filas.append(r); ya.add((u, k)); res[u]['nuevas'] += 1; res[u][c] += 1
+            if c == 'ampliada':
+                retener.append((u, k, (pd.Timestamp(hoy) + pd.Timedelta(days=RET_AMPLIADA)).strftime('%Y-%m-%d'), 'ampliada'))
+    # 2) reclasificación de lo ya registrado si cambia lo que sabemos (fecha fiable que llega tarde, revisionado)
+    for i in hist.index:
+        u, k = hist.at[i, 'usuario'], hist.at[i, 'clave']
         n = notas.get(u, {}).get(k)
-        if n and not nulo(hist.at[i, 'nota_actual']) and float(n[0]) != float(hist.at[i, 'nota_actual']):
-            hist.at[i, 'nota_actual'] = n[0]; hist.at[i, 'fecha_cambio_nota'] = hoy; resumen[u]['cambios_nota'] += 1
-    # fuera de pendientes lo evaluado; lo visto sin nota se congela (conserva su predicción previa)
-    hecho = set(zip(hist.usuario, hist.clave))
-    pend = filtra(pend, ((u, k) not in hecho for u, k in zip(pend.usuario, pend.clave))).copy()
-    for i in pend.index:
-        u, k = pend.at[i, 'usuario'], pend.at[i, 'clave']
-        if nulo(pend.at[i, 'vista_sin_nota']) and k in vistas.get(u, ()) and k not in notas.get(u, {}):
-            pend.at[i, 'vista_sin_nota'] = hoy; resumen[u]['vistas_sin_nota'] += 1
-    return hist[HIST_COLS], pend[PEND_COLS], nuevas_con, resumen
+        if not n: continue
+        nota, fv, rev = n
+        nueva_fecha = hist.at[i, 'fecha_vista_fiable'] != 'si' and bool(fv)
+        nuevo_rev = rev and hist.at[i, 'revisionado'] != 'si'
+        if nueva_fecha or nuevo_rev:
+            propia = hist.loc[[i], FOTO_COLS] if not nulo(hist.at[i, 'fecha_pred']) else vacio
+            cs = unir([por.get((u, k), vacio), propia], FOTO_COLS).drop_duplicates('fecha_pred')
+            c, m, p = clasificar(cs, hist.at[i, 'fecha_detectada'], fv, bool(fv), rev, **ctx)
+            antes = (hist.at[i, 'conjunto'], hist.at[i, 'fecha_pred'])
+            r = hist.loc[i].to_dict()
+            r.update(fecha_vista=fv, fecha_vista_fiable='si' if fv else 'no', revisionado='si' if rev else 'no', conjunto=c, motivo=m,
+                     reclasificada=hoy, conjunto_anterior=antes[0], fecha_pred_anterior=antes[1])
+            _poner_pred(r, p, float(hist.at[i, 'nota_real']))
+            for col, v in r.items(): hist.at[i, col] = v
+            res[u]['reclasificadas'] += 1
+        # cambio de nota: se apunta; las métricas usan la primera
+        if not nulo(hist.at[i, 'nota_actual']) and float(nota) != float(hist.at[i, 'nota_actual']):
+            hist.at[i, 'nota_actual'] = nota; hist.at[i, 'fecha_cambio_nota'] = hoy; res[u]['cambios_nota'] += 1
+    # 3) vistas sin nota: se retienen sus predicciones (anteriores a verla) hasta que la puntúe
+    for u, vs in vistas.items():
+        for k in vs - set(notas.get(u, {})):
+            if (u, k) not in ya and (u, k) in por:
+                retener.append((u, k, (pd.Timestamp(hoy) + pd.Timedelta(days=RET_SIN_NOTA)).strftime('%Y-%m-%d'), 'vista_sin_nota'))
+                res[u]['vistas_sin_nota_pendientes'] += 1
+    if filas: hist = unir([hist, pd.DataFrame(filas)], HIST_COLS)
+    return hist[HIST_COLS], cono_n, retener, res
+
+def actualizar_retenidas(ret, cands, retener, hist, hoy):
+    """Copia a `retenidas` las predicciones de cada (usuario, clave, hasta, motivo) pedido, alarga la fecha si ya estaban,
+    y quita lo caducado y lo que ya no puede cambiar (estricta/excluida definitivas)."""
+    ret = ret.copy()
+    nuevas = []
+    for u, k, hasta, mot in retener:
+        g = filtra(cands, ((a == u and b == k) for a, b in zip(cands.usuario, cands.clave)))
+        if len(g): nuevas.append(g.assign(retener_hasta=hasta, motivo_retencion=mot))
+    ret = unir([ret] + nuevas, RET_COLS)
+    if len(ret):
+        ret = ret.sort_values('retener_hasta').drop_duplicates(['usuario', 'clave', 'fecha_pred'], keep='last')
+    estado = {(u, k): c for u, k, c in zip(hist.usuario, hist.clave, hist.conjunto)}
+    def sigue(u, k, hasta, mot):
+        if hasta < hoy: return False
+        c = estado.get((u, k))
+        if c is None: return True                     # vista sin nota aún sin puntuar
+        return c == 'ampliada'                         # solo lo ampliado puede reclasificarse
+    ret = filtra(ret, (sigue(*x) for x in zip(ret.usuario, ret.clave, ret.retener_hasta, ret.motivo_retencion)))
+    return ret.sort_values(['usuario', 'clave', 'fecha_pred']).reset_index(drop=True)[RET_COLS]
 
 # ---------------------------------------------------------------- métricas
 def _m(e):
@@ -133,32 +211,65 @@ def _m(e):
 def bloque(d, semilla=0):
     n = len(d)
     if n == 0: return {'n': 0}
+    d = d.astype({c: float for c in ('err', 'err_base', 'err_abs', 'err_abs_base')})
     out = {'n': n, 'modelo': _m(d.err), 'base': _m(d.err_base)}
-    dif = (d.err_abs_base - d.err_abs).to_numpy(float)  # >0: el modelo personalizado acierta más
-    out['comparacion'] = {'mejora_mae': round(float(dif.mean()), 3), 'gana_modelo': int((dif > 1e-9).sum()),
-                          'gana_base': int((dif < -1e-9).sum()), 'empates': int((np.abs(dif) <= 1e-9).sum())}
+    dif = (d.err_abs_base - d.err_abs).to_numpy(float)  # > 0: el modelo personalizado acierta más (mismas películas)
+    cmp = {'mejora_mae': round(float(dif.mean()), 3), 'gana_modelo': int((dif > 1e-9).sum()), 'gana_base': int((dif < -1e-9).sum()),
+           'empates': int((np.abs(dif) <= 1e-9).sum()), 'conclusion': 'no concluyente'}
     if n >= 2:
-        rng = np.random.default_rng(semilla)
-        bs = dif[rng.integers(0, n, (2000, n))].mean(1)
+        bs = dif[np.random.default_rng(semilla).integers(0, n, (2000, n))].mean(1)
         lo, hi = np.percentile(bs, [2.5, 97.5])
-        out['comparacion']['ic95_mejora_mae'] = [round(float(lo), 3), round(float(hi), 3)]
-        concl = n >= 30 and (lo > 0 or hi < 0)
-        out['comparacion']['conclusion'] = ('el modelo personalizado acierta más' if lo > 0 else 'el modelo base acierta más') if concl else 'no concluyente'
+        cmp['ic95_mejora_mae'] = [round(float(lo), 3), round(float(hi), 3)]
+        if n >= 30 and (lo > 0 or hi < 0):
+            cmp['conclusion'] = 'el modelo personalizado acierta más' if lo > 0 else 'el modelo base acierta más'
+    out['comparacion'] = cmp
     out['aviso'] = 'muestra pequeña (menos de 30): no sacar conclusiones' if n < 30 else ''
     return out
 
+def _serie(v):
+    mes = v.fecha_detectada.str[:7]
+    return {'por_version': {ver: bloque(g) for ver, g in v.groupby('version')},
+            'mensual': [{'mes': m, **bloque(g)} for m, g in v.groupby(mes)],
+            'acumulado': [{'hasta': m, **bloque(v[mes <= m])} for m in sorted(set(mes))]}
+
 def metricas(hist, hoy, nombres=None):
     nombres = nombres or {}
-    res = {'generado': hoy, 'descripcion': 'Errores = predicción − nota real (estrellas). Solo predicciones guardadas antes de conocer la nota. '
-           'Modelo y base se comparan sobre las mismas películas. mejora_mae > 0 = el personalizado acierta más.', 'usuarios': {}}
+    res = {'generado': hoy,
+           'descripcion': 'Error = predicción − nota real (estrellas). principal = solo conjunto estricto (predicción de un día anterior al '
+                          'visionado, fecha fiable, no revisionado). referencia = estricto + ampliado (anterior a la detección, sin garantía '
+                          'respecto al visionado). Modelo y base se comparan sobre las mismas películas; mejora_mae > 0 = el personalizado acierta más.',
+           'usuarios': {}}
     for u in sorted(set(hist.usuario)):
-        h = hist[hist.usuario == u]; v = h[h.valida == 'si']
-        v = v.assign(err=v.err.astype(float), err_base=v.err_base.astype(float), err_abs=v.err_abs.astype(float), err_abs_base=v.err_abs_base.astype(float))
-        mes = v.fecha_detectada.str[:7]
-        r = {'nombre': nombres.get(u, u), 'total': bloque(v),
-             'cobertura': {'notas_nuevas': len(h), 'evaluadas': len(v), **{m: int(c) for m, c in h[h.valida != 'si'].motivo_exclusion.value_counts().items()}},
-             'por_version': {ver: bloque(g) for ver, g in v.groupby('version')},
-             'mensual': [{'mes': m, **bloque(g)} for m, g in v.groupby(mes)],
-             'acumulado': [{'hasta': m, **bloque(v[mes <= m])} for m in sorted(set(mes))]}
-        res['usuarios'][u] = r
+        h = hist[hist.usuario == u]
+        est, amp = h[h.conjunto == 'estricta'], h[h.conjunto.isin(['estricta', 'ampliada'])]
+        tot = len(h)
+        cob = {'notas_nuevas': tot}
+        for c in ('estricta', 'ampliada', 'excluida'):
+            n = int((h.conjunto == c).sum()); cob[c] = {'n': n, 'pct': round(n / tot, 3) if tot else 0.0}
+        cob['motivos'] = {m: int(x) for m, x in h[h.conjunto != 'estricta'].motivo.value_counts().items()}
+        res['usuarios'][u] = {'nombre': nombres.get(u, u), 'cobertura': cob,
+                              'principal': {'total': bloque(est), **_serie(est)},
+                              'referencia': {'total': bloque(amp), **_serie(amp)}}
     return res
+
+def integridad(fotos, ret, hist, catalogo):
+    """Errores de integridad referencial: toda predicción (en fotos, retenidas o historial) debe llevar sus metadatos y
+    corresponder a una foto del catálogo con la misma versión y hash. Devuelve una lista de problemas (vacía = bien)."""
+    cat = {c['foto']: c for c in catalogo}
+    mal = []
+    for nombre, d in (('fotos', fotos), ('retenidas', ret), ('historial', hist[hist.fecha_pred.notna()] if len(hist) else hist)):
+        for c in ('foto', 'version', 'hash_modelo', 'n_entreno'):
+            n = int(d[c].isna().sum()) if len(d) else 0
+            if n: mal.append(f'{nombre}: {n} filas sin {c}')
+        if len(d):
+            for (f, v, h), g in d.groupby(['foto', 'version', 'hash_modelo']):
+                x = cat.get(f)
+                if not x: mal.append(f'{nombre}: foto {f} no está en el catálogo ({len(g)} filas)')
+                elif (x['version'], x['hash_modelo']) != (v, h): mal.append(f'{nombre}: foto {f} con versión/hash distintos al catálogo')
+    return mal
+
+def migrar_pendientes(old):
+    """Formato v1 (pendientes.csv.gz, una tabla) -> filas de foto v2 (FOTO_COLS) con el id de foto de cada fecha."""
+    d = old.copy()
+    d['foto'] = [dia_local(f) + '-semanal' for f in d.fecha_pred]
+    return d[FOTO_COLS]

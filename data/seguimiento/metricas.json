@@ -1,5 +1,5 @@
 {
  "generado": "2026-12-17",
- "descripcion": "Errores = predicción − nota real (estrellas). Solo predicciones guardadas antes de conocer la nota. Modelo y base se comparan sobre las mismas películas. mejora_mae > 0 = el personalizado acierta más.",
+ "descripcion": "Error = predicción − nota real (estrellas). principal = solo conjunto estricto (predicción de un día anterior al visionado, fecha fiable, no revisionado). referencia = estricto + ampliado (anterior a la detección, sin garantía respecto al visionado). Modelo y base se comparan sobre las mismas películas; mejora_mae > 0 = el personalizado acierta más.",
  "usuarios": {}
 }

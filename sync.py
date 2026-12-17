@@ -31,7 +31,7 @@ def rss(user):
         link = re.search(r'<link>https://letterboxd.com/[^/]+/film/([^/]+)/', it)
         if not link or not g('filmTitle'): continue
         r = g('memberRating')
-        out.append({'slug': link.group(1), 'name': html.unescape(g('filmTitle')), 'year': g('filmYear') or '', 'rating': float(r) if r else None, 'date': g('watchedDate') or ''})
+        out.append({'slug': link.group(1), 'name': html.unescape(g('filmTitle')), 'year': g('filmYear') or '', 'rating': float(r) if r else None, 'date': g('watchedDate') or '', 'rewatch': g('rewatch') or ''})
     return out[::-1]  # de más antigua a más reciente
 
 def sync(user, films):
@@ -41,21 +41,40 @@ def sync(user, films):
     for u, f in films.items(): by_slug.setdefault(f['slug'], u)
     uri = lambda s: by_slug.get(s, f'https://letterboxd.com/film/{s}/')
     R = pd.read_csv(os.path.join(d, 'ratings.csv')); Wt = pd.read_csv(os.path.join(d, 'watched.csv')); L = pd.read_csv(os.path.join(d, 'watchlist.csv'))
+    for df in (R, Wt):
+        if 'Rewatch' not in df: df['Rewatch'] = ''
+        df['Date'] = df['Date'].astype(object); df['Rewatch'] = df['Rewatch'].astype(object)
+    # referencia a la fila: entero = fila ya existente del CSV; dict = fila nueva de esta sincronización
     rated = {slug_of.get(u, u): i for i, u in enumerate(R['Letterboxd URI'])}
-    seen = {slug_of.get(u, u) for u in Wt['Letterboxd URI']}
+    seen = {slug_of.get(u, u): i for i, u in enumerate(Wt['Letterboxd URI'])}
     inwl = {slug_of.get(u, u) for u in L['Letterboxd URI']}
+    vacio = lambda x: x is None or (isinstance(x, float) and pd.isna(x)) or x == ''
+    get = lambda df, ref, c: ref.get(c) if isinstance(ref, dict) else df.at[ref, c]
+    def put(df, ref, c, v):
+        if isinstance(ref, dict): ref[c] = v
+        else: df.at[ref, c] = v
+    def completar(df, ref, e):
+        """/films/ no trae fecha ni revisionado; el RSS sí. La fecha de un revisionado no es la del primer visionado."""
+        rw = e.get('rewatch')
+        if rw == 'Yes': put(df, ref, 'Rewatch', 'Yes')
+        elif rw == 'No' and vacio(get(df, ref, 'Rewatch')): put(df, ref, 'Rewatch', 'No')
+        if e['date'] and rw != 'Yes' and vacio(get(df, ref, 'Date')): put(df, ref, 'Date', e['date'])
     newW, newR, upd, newL = [], [], 0, []
     for e in grid(user, 'films') + rss(user):
-        row = {'Date': e['date'], 'Name': e['name'], 'Year': e['year'], 'Letterboxd URI': uri(e['slug'])}
+        row = {'Date': e['date'], 'Name': e['name'], 'Year': e['year'], 'Letterboxd URI': uri(e['slug']), 'Rewatch': e.get('rewatch', '')}
         if e['slug'] not in seen:
-            seen.add(e['slug']); newW.append(row)
+            ref = dict(row); seen[e['slug']] = ref; newW.append(ref)
+        else:
+            completar(Wt, seen[e['slug']], e)
         if e['rating']:
             if e['slug'] in rated:
-                i = rated[e['slug']]
-                if R.at[i, 'Rating'] != e['rating']: R.at[i, 'Rating'] = e['rating']; upd += 1
-                if e['date'] and (pd.isna(R.at[i, 'Date']) or R.at[i, 'Date'] == ''): R.at[i, 'Date'] = e['date']  # /films/ no trae fecha; el RSS sí
+                ref = rated[e['slug']]
+                if get(R, ref, 'Rating') != e['rating']:
+                    put(R, ref, 'Rating', e['rating'])
+                    if not isinstance(ref, dict): upd += 1
+                completar(R, ref, e)
             else:
-                rated[e['slug']] = len(R) + len(newR); newR.append({**row, 'Rating': e['rating']})
+                ref = {**row, 'Rating': e['rating']}; rated[e['slug']] = ref; newR.append(ref)
     for e in grid(user, 'watchlist'):
         if e['slug'] not in inwl:
             inwl.add(e['slug']); newL.append({'Date': '', 'Name': e['name'], 'Year': e['year'], 'Letterboxd URI': uri(e['slug'])})
