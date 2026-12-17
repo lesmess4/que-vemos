@@ -1,4 +1,4 @@
-== diario 2026-12-17 13:11:07 UTC
+== diario 2026-12-17 14:37:52 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
@@ -6,10 +6,6 @@
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
    200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-17/
-firma de modelos distinta de la actual {"activo": {"lesmess4": "v2-knn20+sc", "raquelalonso22": "v2-knn20+e1i182+sc"}, "model_py": "fedaf1d657", "sombra": {"raquelalonso22": ["v2-knn20+e1i182", "v2-knn20"]}} en web publicada: {"activo": {"lesmess4": "v2-knn20", "raquelalonso22": "v2-knn20+e1i182"}, "model_py": "2818c457d3", "sombra": {"raquelalonso22": ["v2-knn20"]}}; motor (foto): {"activo": {"lesmess4": "v2-knn20", "raquelalonso22": "v2-knn20+e1i182"}, "model_py": "2818c457d3", "sombra": {"raquelalonso22": ["v2-knn20"]}}
-== cambio de modelo: se regeneran todas las predicciones (fecha de referencia 2026-12-17)
-7625 vistas por A/B: 285 196 secuelas pendientes A/B: 415 422
-10155
 37 películas en 7 cines; 36 enlazadas con TMDB; 14 con sesiones en VOSE; 1 sin enlazar: ['Dos + dos']
 160 en cartelera; 155 enlazadas con Letterboxd
 36 pelis en cartelera; 5 sin media fiable
@@ -22,9 +18,8 @@ lookup.json 10155 9535 carteles 9364 fotogramas 7677 tráileres 65 novedades
 cines.json 36 34 carteles 35 fotogramas 32 tráileres 0 novedades
 sinopsis 9915
 firma marcada en la web {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-17'}
-seguimiento/foto: despliegue {'lesmess4': 9777, 'raquelalonso22': 9871}
-firma registrada en motor {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-17'}
+seguimiento/foto: diaria {'lesmess4': 0, 'raquelalonso22': 0}
 OK
 site OK
-web publicada
-== fin 13:11:41 código 0
+web sin cambios
+== fin 14:38:10 código 0
