@@ -693,6 +693,32 @@
     "lesmess4": 9776,
     "raquelalonso22": 9870
    }
+  },
+  {
+   "foto": "2026-12-17-despliegue",
+   "fecha": "2026-12-17T11:10",
+   "modo": "despliegue",
+   "version": {
+    "lesmess4": "v2-knn20",
+    "raquelalonso22": "v2-knn20+e1i182"
+   },
+   "hash_modelo": {
+    "lesmess4": "aa5c66d400",
+    "raquelalonso22": "7945d0db8a"
+   },
+   "n_entreno": {
+    "lesmess4": 383,
+    "raquelalonso22": 284
+   },
+   "n_pred": {
+    "lesmess4": 9777,
+    "raquelalonso22": 9871
+   },
+   "sombras": {
+    "raquelalonso22": [
+     "v2-knn20"
+    ]
+   }
   }
  ]
 }

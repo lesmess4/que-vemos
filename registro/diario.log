@@ -1,23 +1,30 @@
-== diario 2026-12-16 18:24:21 UTC
+== diario 2026-12-17 11:09:55 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
    200 https://letterboxd.com/film/parasite-2019/
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
-   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-16/
-39 películas en 7 cines; 38 enlazadas con TMDB; 14 con sesiones en VOSE; 1 sin enlazar: ['Dos + dos']
-164 en cartelera; 160 enlazadas con Letterboxd
-38 pelis en cartelera; 5 sin media fiable
-pendientes 22
-10127
-pendientes 2
-10127 7709 con tráiler
-recs.json 7643 7414 carteles 7538 fotogramas 6607 tráileres 21 novedades
-lookup.json 10137 9521 carteles 9346 fotogramas 7662 tráileres 64 novedades
-cines.json 38 36 carteles 37 fotogramas 34 tráileres 0 novedades
-sinopsis 9900
+   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-17/
+firma de modelos distinta de la actual {"activo": {"lesmess4": "v2-knn20", "raquelalonso22": "v2-knn20+e1i182"}, "model_py": "2818c457d3", "sombra": {"raquelalonso22": ["v2-knn20"]}} en web publicada: {"activo": null, "model_py": null, "sombra": null}; motor (foto): {"activo": null, "model_py": null, "sombra": null}
+== cambio de modelo: se regeneran todas las predicciones (fecha de referencia 2026-12-17)
+7625 vistas por A/B: 285 196 secuelas pendientes A/B: 415 422
+10154
+37 películas en 7 cines; 36 enlazadas con TMDB; 14 con sesiones en VOSE; 1 sin enlazar: ['Dos + dos']
+162 en cartelera; 157 enlazadas con Letterboxd
+36 pelis en cartelera; 5 sin media fiable
+pendientes 21
+10128
+pendientes 1
+10128 7709 con tráiler
+recs.json 7625 7396 carteles 7520 fotogramas 6590 tráileres 21 novedades
+lookup.json 10154 9535 carteles 9363 fotogramas 7677 tráileres 65 novedades
+cines.json 36 34 carteles 35 fotogramas 32 tráileres 0 novedades
+sinopsis 9914
+firma marcada en la web {'model_py': '2818c457d3', 'activo': {'lesmess4': 'v2-knn20', 'raquelalonso22': 'v2-knn20+e1i182'}, 'sombra': {'raquelalonso22': ['v2-knn20']}, 'fecha_referencia': '2026-12-17'}
+seguimiento/foto: despliegue {'lesmess4': 9777, 'raquelalonso22': 9871}
+firma registrada en motor {'model_py': '2818c457d3', 'activo': {'lesmess4': 'v2-knn20', 'raquelalonso22': 'v2-knn20+e1i182'}, 'sombra': {'raquelalonso22': ['v2-knn20']}, 'fecha_referencia': '2026-12-17'}
 OK
 site OK
 web publicada
-== fin 18:24:46 código 0
+== fin 11:10:30 código 0
