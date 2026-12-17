@@ -6,6 +6,7 @@ cd /tmp
 pip install -q scikit-learn pandas tabulate pillow 2>/dev/null || true
 A=lesmess4; B=raquelalonso22
 python3 -I $D/sync.py $A $B
+python3 -I $D/seguimiento/evaluar.py || echo "aviso: falló seguimiento/evaluar.py (no afecta a la app)"
 python3 -I $D/pool.py $A $B 2>&1 | grep -v '^[0-9]*/' || true
 python3 -I $D/validate.py $A >/dev/null; python3 -I $D/validate.py $B >/dev/null
 python3 -I $D/estrenos_plat.py
@@ -23,4 +24,5 @@ python3 -I $D/build_cines.py
 python3 -I $D/details_es.py
 python3 -I $D/trailers.py
 python3 -I $D/enrich_web.py
+python3 -I $D/seguimiento/foto.py || echo "aviso: falló seguimiento/foto.py (no afecta a la app)"
 echo "OK $(date -u +%F)"

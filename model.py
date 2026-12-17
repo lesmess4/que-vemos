@@ -17,6 +17,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 FILMS = os.path.join(BASE, 'data', 'films.json')
 USERS = os.path.join(BASE, 'data', 'users')
 GROUPS = {'genres': ('género', 3), 'countries': ('país', 3), 'directors': ('director', 2), 'actors': ('actor', 3)}
+MODEL_VERSION = 'v2-knn20'  # súbela si cambia el algoritmo (lo usa seguimiento/ para separar métricas)
 ALPHA = 20.0
 PRIOR = 3.3  # media usada si la peli no tiene nota media fiable
 

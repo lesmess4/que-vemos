@@ -1,0 +1,1 @@
+usuario,clave,tmdb,slug,titulo,anio,fecha_pred,version,hash_modelo,pred,pred_base,media_lb,n_notas_lb,n_entreno,origen,nota_real,fecha_vista,fecha_vista_fiable,fecha_detectada,err,err_abs,err_base,err_abs_base,semanas_desde_pred,valida,motivo_exclusion,nota_actual,fecha_cambio_nota

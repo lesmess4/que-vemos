@@ -53,6 +53,7 @@ def sync(user, films):
             if e['slug'] in rated:
                 i = rated[e['slug']]
                 if R.at[i, 'Rating'] != e['rating']: R.at[i, 'Rating'] = e['rating']; upd += 1
+                if e['date'] and (pd.isna(R.at[i, 'Date']) or R.at[i, 'Date'] == ''): R.at[i, 'Date'] = e['date']  # /films/ no trae fecha; el RSS sí
             else:
                 rated[e['slug']] = len(R) + len(newR); newR.append({**row, 'Rating': e['rating']})
     for e in grid(user, 'watchlist'):

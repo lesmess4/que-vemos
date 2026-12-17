@@ -9,4 +9,5 @@ python3 -I $D/build_cines.py
 python3 -I $D/details_es.py
 python3 -I $D/trailers.py
 python3 -I $D/enrich_web.py
+python3 -I $D/seguimiento/foto.py --solo-nuevas || echo "aviso: falló seguimiento/foto.py (no afecta a la app)"
 echo OK
