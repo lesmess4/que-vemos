@@ -256,7 +256,8 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}
     <label class="fl"><span>Duración máxima (min)</span><input type="number" id="mx" min="40" max="240" step="10" placeholder="Sin límite"></label>
     <div>
       <label class="sw" hidden>Solo de vuestras watchlists<input type="checkbox" id="wl"></label>
-      <label class="sw">Ocultar documentales y conciertos<input type="checkbox" id="doc" checked></label>
+      <label class="sw">Ocultar documentales<input type="checkbox" id="doc" checked></label>
+      <label class="sw">Incluir conciertos y especiales musicales<input type="checkbox" id="cc"></label>
       <label class="sw">Ocultar secuelas si falta una parte anterior<input type="checkbox" id="seq" checked></label>
       <label class="sw">Ocultar si a alguno le daría menos de 3<input type="checkbox" id="hate" checked></label>
       <label class="sw">Ver solo las descartadas<input type="checkbox" id="disc"></label>
@@ -303,9 +304,9 @@ const NAME={p:'Los dos',a:'Adrián',b:'Raquel'};
 let EXT=false,sec='casa',DC=[],Z=new Set(),LR=[],lastSpin=-1,D=[],mode='p',shown=50,P=new Set(),X=new Set(),G=new Set(),cur=null,SIN=null;
 const st=(()=>{try{return JSON.parse(localStorage.getItem('qvn')||'{}')}catch(e){return{}}})();
 const V=st.v||{};
-const VALS=['q','y0','y1','mx','s','w'],CHK=['wl','doc','hate','seq','disc'];
+const VALS=['q','y0','y1','mx','s','w'],CHK=['wl','doc','hate','seq','disc','cc'];
 const grab=()=>{const o={P:[...P],X:[...X],G:[...G],Z:[...Z],CS:[...CS],VO,NP:[...NP],LENS};VALS.forEach(k=>o[k]=$(k).value);CHK.forEach(k=>o[k]=$(k).checked);V[mode]=o};
-const load=m=>{const o=V[m]||{};VALS.forEach(k=>$(k).value=o[k]??(k==='s'?'f':k==='w'?'30':''));CHK.forEach(k=>$(k).checked=o[k]??(k!=='wl'&&k!=='disc'));Z=new Set(o.Z||[]);
+const load=m=>{const o=V[m]||{};VALS.forEach(k=>$(k).value=o[k]??(k==='s'?'f':k==='w'?'30':''));CHK.forEach(k=>$(k).checked=o[k]??(k!=='wl'&&k!=='disc'&&k!=='cc'));Z=new Set(o.Z||[]);
   P=new Set(o.P||[]);document.querySelectorAll('#pl input').forEach(i=>i.checked=P.has(i.value));
   X=new Set(o.X||[]);document.querySelectorAll('#gx input').forEach(i=>i.checked=X.has(i.value));
   G=new Set(o.G||(o.g?[o.g]:[]));document.querySelectorAll('#gi input').forEach(i=>i.checked=G.has(i.value));
@@ -386,9 +387,10 @@ function filtered(){
   const seenOk=r=>mode==='a'?r.va==null:mode==='b'?r.vb==null:(r.va==null&&r.vb==null);
   const dz=r=>$('disc').checked?Z.has(r.u):!Z.has(r.u);
   const gx=r=>{const gs=(r.g||'').split(', ');return (!X.size||!gs.some(x=>X.has(x)))&&(!G.size||gs.some(x=>G.has(x)))};
-  const docOk=r=>!$('doc').checked||!((r.g||'').includes('documentary')||r.g==='music'||/\b(live|concert|tour)\b/i.test(r.t)&&(r.g||'').includes('music'));
-  let R=sec==='nov'?D.filter(r=>isNew(r)&&seenOk(r)&&dz(r)&&gx(r)&&docOk(r)&&(!mx||(r.m&&r.m<=mx))&&(!NP.size||r.nv[1].some(x=>NP.has(x)))):sec==='cine'?DC.filter(r=>seenOk(r)&&(!r.ss||sesOk(r).length)&&dz(r)&&gx(r)&&docOk(r)&&(!mx||(r.m&&r.m<=mx))):D.filter(r=>dz(r)&&(!q||norm((r.d||'')+'|'+(r.ac||'')).includes(q))&&(!y0||r.y>=y0)&&(!y1||r.y<=y1)&&(!mx||(r.m&&r.m<=mx))
-    &&seenOk(r)&&(LENS!=='wl'||(mode==='a'?r.w==='wA':mode==='b'?r.w==='wB':r.w))&&(LENS!=='joya'||(r.n&&r.n<10000))&&(!$('seq').checked||!pre(r))&&(!P.size||r.sp.some(x=>P.has(x)))&&gx(r)&&(!$('doc').checked||!((r.g||'').includes('documentary')||r.g==='music'||/\b(live|concert|tour)\b/i.test(r.t)&&(r.g||'').includes('music')))
+  const docOk=r=>!$('doc').checked||r.cc||!(r.g||'').includes('documentary');
+  const ccOk=r=>!r.cc||$('cc').checked||sec==='cine'||(sec==='casa'&&LENS==='wl');
+  let R=sec==='nov'?D.filter(r=>isNew(r)&&seenOk(r)&&dz(r)&&gx(r)&&docOk(r)&&ccOk(r)&&(!mx||(r.m&&r.m<=mx))&&(!NP.size||r.nv[1].some(x=>NP.has(x)))):sec==='cine'?DC.filter(r=>seenOk(r)&&(!r.ss||sesOk(r).length)&&dz(r)&&gx(r)&&docOk(r)&&ccOk(r)&&(!mx||(r.m&&r.m<=mx))):D.filter(r=>dz(r)&&(!q||norm((r.d||'')+'|'+(r.ac||'')).includes(q))&&(!y0||r.y>=y0)&&(!y1||r.y<=y1)&&(!mx||(r.m&&r.m<=mx))
+    &&seenOk(r)&&(LENS!=='wl'||(mode==='a'?r.w==='wA':mode==='b'?r.w==='wB':r.w))&&(LENS!=='joya'||(r.n&&r.n<10000))&&(!$('seq').checked||!pre(r))&&(!P.size||r.sp.some(x=>P.has(x)))&&gx(r)&&docOk(r)&&ccOk(r)
     &&(!$('hate').checked||(mode==='p'?Math.min(r.a,r.b)>=3:score(r)>=3)));
   const wt=(+$('w').value)/100;
   const k=sec!=='casa'||LENS==='joya'||LENS==='wl'?score:s==='f'?(r=>aff(r)+wt*(base(r)-3.5)):s==='l'?(r=>r.l||0):score;
@@ -408,6 +410,7 @@ function summary(){
   else if($('w').value!=='30')p.push('peso LB '+$('w').value+' %');
   if(!$('seq').checked)p.push('con secuelas');
   if(!$('hate').checked)p.push('incluye < 3');
+  if($('cc').checked)p.push('con conciertos');
   return p.length?p.join(' · '):'Todas las plataformas · sin límites';
 }
 function render(){
@@ -557,7 +560,7 @@ function renderDirs(){
   const seenBy=r=>mode==='a'?r.xa!=null:mode==='b'?r.xb!=null:(r.xa!=null||r.xb!=null);
   const vistos=new Set();LK.forEach(r=>{if(seenBy(r)&&r.d)r.d.split(', ').forEach(x=>vistos.add(x))});
   const seenOk=r=>mode==='a'?r.va==null:mode==='b'?r.vb==null:(r.va==null&&r.vb==null);
-  const by={};D.forEach(r=>{if(!r.d||!seenOk(r)||Z.has(r.u))return;r.d.split(', ').forEach(x=>{if(!vistos.has(x))(by[x]=by[x]||[]).push(r)})});
+  const by={};D.forEach(r=>{if(!r.d||!seenOk(r)||Z.has(r.u)||(r.cc&&!$('cc').checked))return;r.d.split(', ').forEach(x=>{if(!vistos.has(x))(by[x]=by[x]||[]).push(r)})});
   const L=Object.entries(by).filter(e=>e[1].length>=2).map(([n,fs])=>{fs.sort((a,b)=>score(b)-score(a));const t=fs.slice(0,3);return [n,fs,t.reduce((s,r)=>s+score(r),0)/t.length]}).sort((a,b)=>b[2]-a[2]).slice(0,40);
   $('count').textContent=`${L.length} directores por descubrir`;
   $('hero').insertAdjacentHTML('beforebegin',`<p class="lnote" id="lnote">Directores de los que ${mode==='p'?'ninguno de los dos ha':mode==='a'?'no has':'Raquel no ha'} visto nada, ordenados por la nota prevista de sus mejores películas.</p>`);
@@ -570,7 +573,7 @@ $('pickgo').addEventListener('click',()=>{if(cur){$('rd').close();ficha(cur)}});
 $('rdz').addEventListener('click',()=>{if(!cur)return;const b=$('rdz');if(!b.dataset.ok){b.dataset.ok='1';b.style.color='var(--ink)';b.textContent=`¿Seguro? Toca otra vez para descartar «${ttl(cur)}»`;return}discard(cur.u);spin()});
 $('fbtn').addEventListener('click',()=>$('fd').showModal());
 $('undo').addEventListener('click',()=>{if(lastZ){Z.delete(lastZ);lastZ=null;render()}$('toast').hidden=true});
-const reset=()=>{['q','y0','y1','mx'].forEach(k=>$(k).value='');$('s').value='f';$('w').value='30';$('wl').checked=false;$('disc').checked=false;$('doc').checked=$('seq').checked=$('hate').checked=true;P.clear();X.clear();G.clear();document.querySelectorAll('#pl input,#gx input,#gi input').forEach(i=>i.checked=false);shown=50;render()};
+const reset=()=>{['q','y0','y1','mx'].forEach(k=>$(k).value='');$('s').value='f';$('w').value='30';$('wl').checked=false;$('disc').checked=false;$('cc').checked=false;$('doc').checked=$('seq').checked=$('hate').checked=true;P.clear();X.clear();G.clear();document.querySelectorAll('#pl input,#gx input,#gi input').forEach(i=>i.checked=false);shown=50;render()};
 $('freset').addEventListener('click',reset);$('reset').addEventListener('click',reset);
 $('more').addEventListener('click',()=>{shown+=50;render()});
 function setSec(s){sec=s;if(s==='nov')buildN();document.querySelectorAll('.sec button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===s));shown=50;

@@ -32,11 +32,12 @@ def iguales(t, x, y, msg=''):
 
 class T1_AdrianIdentico(unittest.TestCase):
     def test_version_activa(self):
-        self.assertEqual(model.version_activa(A), 'v2-knn20')
+        # desde la exclusión de conciertos (17-dic) la activa es v2-knn20+sc: ver test_conciertos.py
+        self.assertIn(model.version_activa(A), ('v2-knn20', 'v2-knn20+sc'))
         self.assertEqual(model.versiones_sombra(A), [])
     def test_prediccion_completa_identica_al_modelo_anterior(self):
         viejo = V2.TasteModel().fit(list(R[A].film), R[A].Rating.values)
-        nuevo = model.ajustar_usuario(A, FILMS, r=R[A])
+        nuevo = model.ajustar_usuario(A, FILMS, 'v2-knn20', r=R[A])
         self.assertEqual(nuevo.delta, 0.0)
         iguales(self, salida_v2(viejo), salida(nuevo), 'Adrián ')
         self.assertTrue(np.array_equal(viejo.ridge.coef_, nuevo.ridge.coef_))  # pool.fav_directors usa la Ridge
@@ -45,7 +46,7 @@ class T2_RaquelConfigExperimental(unittest.TestCase):
     def test_igual_a_la_fase2_I182(self):
         r = R[B]; fe = model.fechas_de(r).to_numpy('datetime64[D]')
         ref = MARCO.Modelo(('I', 182, 'actual')).fit(list(r.film), r.Rating.values, fe, np.datetime64(HOY.date()))
-        nuevo = model.ajustar_usuario(B, FILMS, r=r)
+        nuevo = model.ajustar_usuario(B, FILMS, 'v2-knn20+e1i182', r=r)
         self.assertEqual(nuevo.version, 'v2-knn20+e1i182')
         self.assertAlmostEqual(nuevo.delta, ref.delta, places=12)
         o = ref.predecir(UNI); s = salida(nuevo)
@@ -104,7 +105,7 @@ class T4_SinFugaTemporal(unittest.TestCase):
 
 class T5_SombraModeloAnterior(unittest.TestCase):
     def test_sombra_raquel_igual_al_modelo_anterior(self):
-        self.assertEqual(model.versiones_sombra(B), ['v2-knn20'])
+        self.assertIn('v2-knn20', model.versiones_sombra(B))
         viejo = V2.TasteModel().fit(list(R[B].film), R[B].Rating.values)
         som = model.ajustar_usuario(B, FILMS, 'v2-knn20', r=R[B])
         iguales(self, salida_v2(viejo), salida(som), 'sombra ')

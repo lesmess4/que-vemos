@@ -6,7 +6,7 @@ Dos etapas (elegidas por validación cruzada, ver validate.py):
     (temáticas, director, actores, géneros, país, estudio, década). Sustituye al ridge de la v1: valida mejor
     y permite explicar "porque te gustó X".
 Pensado para varios usuarios: TasteModel().fit(...) por usuario; el modo pareja combinará modelos."""
-import json, os, collections
+import json, os, re, collections
 import numpy as np, pandas as pd
 from sklearn.linear_model import Ridge
 from sklearn.feature_extraction import DictVectorizer
@@ -22,8 +22,12 @@ MODEL_VERSION = 'v2-knn20'  # versión por defecto (Adrián). Cada usuario usa l
 #  v2-knn20: recta sobre la media de Letterboxd + afinidad kNN (20 vecinos) sobre los residuos.
 #  v2-knn20+e1i182: igual + desplazamiento de nivel por deriva (E1 tipo I, Fase 2): δ = Σw·r/(Σw+10),
 #     w = 0,5^(edad en días/182) respecto a la fecha de referencia, r = nota − recta. Recta, residuos y vecinos sin cambios.
+#  …+sc: igual, pero las grabaciones de conciertos y especiales musicales (es_concierto) no entran en el entrenamiento
+#     (recta, residuos, Ridge, vecinos y δ) y su nota prevista es solo la recta (+ δ), sin afinidad ni «porque».
 VERSIONES = {'v2-knn20': {'temporal': None},
-             'v2-knn20+e1i182': {'temporal': 'I', 'semivida': 182, 'k0': 10}}
+             'v2-knn20+e1i182': {'temporal': 'I', 'semivida': 182, 'k0': 10},
+             'v2-knn20+sc': {'temporal': None, 'sin_conciertos': True},
+             'v2-knn20+e1i182+sc': {'temporal': 'I', 'semivida': 182, 'k0': 10, 'sin_conciertos': True}}
 MODELOS = os.path.join(BASE, 'data', 'modelos.json')
 ALPHA = 20.0
 PRIOR = 3.3  # media usada si la peli no tiene nota media fiable
@@ -36,6 +40,25 @@ def load_ratings(user, films=None):
     r = pd.read_csv(os.path.join(USERS, user, 'ratings.csv'))
     r['film'] = r['Letterboxd URI'].map(films)
     return r[r.film.notna()].reset_index(drop=True)
+
+# Grabaciones de conciertos y especiales musicales (no documentales narrativos, biopics ni ficción musical).
+# Regla: géneros de Letterboxd solo música (+ documental / película de TV) y un título que lo diga. Si la peli también es
+# «documental», solo cuentan indicios fuertes («Live at…», «in Concert», «Concert Film»…); ante la duda, no es concierto.
+# Casos sueltos: añadir su slug de Letterboxd a CONCIERTO_SI o CONCIERTO_NO.
+CONCIERTO_SI, CONCIERTO_NO = set(), set()
+_C_FUERTE = re.compile(r"\blive (at|in|from|on)\b|\bin concert\b|\bconcert (film|special)\b|\bconcierto\b|\ben (vivo|directo)\b"
+                       r"|\bunplugged\b|\blive!|: live\b|\blive -|- live\b|\blive broadcast|\blive and direct\b|\(live\b", re.I)
+_C_DEBIL = re.compile(r"\blive\b|\btour\b|\bone night\b|\bperformances?\b|\bapple music\b|\bconcert\b|\bspecial\b"
+                      r"|\bstadium\b|\barena\b|\ban evening with\b|\ba night at the\b", re.I)
+
+def es_concierto(f):
+    s = f.get('slug')
+    if s in CONCIERTO_SI: return True
+    if s in CONCIERTO_NO: return False
+    g = set(f.get('genres') or [])
+    if 'music' not in g or not g <= {'music', 'documentary', 'tv-movie'}: return False
+    t = f.get('name') or ''
+    return bool(_C_FUERTE.search(t)) or ('documentary' not in g and bool(_C_DEBIL.search(t)))
 
 def lbx_avg(f):
     a, n = f.get('avg'), f.get('n_ratings') or 0
@@ -111,6 +134,10 @@ class TasteModel:
         """Con t_ref: solo se usan notas con fecha <= t_ref (recta, residuos, vecinos y δ); las posteriores se descartan
         enteras para que nada futuro influya. Notas sin fecha: se usan, pero pesan 0 en δ."""
         y = np.asarray(y, float); films = list(films)
+        if self.cfg.get('sin_conciertos'):     # los conciertos no enseñan nada al modelo (ni a la recta ni a la afinidad)
+            keep = np.array([not es_concierto(f) for f in films], bool)
+            if fechas is not None: fechas = [x for x, k in zip(list(fechas), keep) if k]
+            films = [f for f, k in zip(films, keep) if k]; y = y[keep]
         fe = None
         if fechas is not None:
             fe = pd.to_datetime(pd.Series(list(fechas)), errors='coerce').dt.normalize().to_numpy()
@@ -171,7 +198,10 @@ class TasteModel:
     def affinity(self, films, S=None, idx=None):
         if S is None: S, idx = self._nn(films)
         w = np.take_along_axis(S, idx, 1)
-        return (w * self.res[idx]).sum(1) / (w.sum(1) + SHRINK)
+        af = (w * self.res[idx]).sum(1) / (w.sum(1) + SHRINK)
+        if self.cfg.get('sin_conciertos'):
+            af = np.where([es_concierto(f) for f in films], 0.0, af)
+        return af
 
     def predict(self, films, S=None, idx=None):
         return np.clip(self.nivel(films) + self.affinity(films, S, idx), 0.5, 5.0)
@@ -181,6 +211,7 @@ class TasteModel:
         if S is None: S, idx = self._nn(films)
         out = []
         for i in range(len(films)):
+            if self.cfg.get('sin_conciertos') and es_concierto(films[i]): out.append([]); continue
             js = [j for j in idx[i] if S[i, j] > 0.12 and (self.res[j] > 0.2 or self.y[j] >= 4.5)][:k]
             out.append([f"{self.train[j]['name']} ({self.y[j]:g})" for j in js])
         return out
@@ -191,6 +222,8 @@ class TasteModel:
         out = [f'media Letterboxd {av:.2f} → base {np.clip(self.a + self.b * av, .5, 5):.2f}' if av is not None
                else 'sin media fiable en Letterboxd: predicción menos segura']
         if self.delta: out.append(f'ajuste por tu forma reciente de puntuar {self.delta:+.2f}')
+        if self.cfg.get('sin_conciertos') and es_concierto(f):
+            out.append('concierto o especial musical: solo cuenta la media de Letterboxd'); return out
         S, idx = self._nn([f])
         out.append(f'afinidad personal {self.affinity([f], S, idx)[0]:+.2f}')
         b = self.because([f], k, S, idx)[0]

@@ -1,4 +1,4 @@
-"""Añade a web/recs.json, lookup.json y cines.json la ruta del cartel ('pp') y del fotograma ('bp') de TMDB,
+"""Añade a web/recs.json, lookup.json y cines.json la ruta del cartel ('pp') y del fotograma ('bp') de TMDB, 'cc' = 1 si es concierto o especial musical,
 y escribe web/sinopsis.json {slug: sinopsis}. Va después de build_web, build_lookup y build_cines."""
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -9,6 +9,7 @@ films = model.load_films()
 tm = {f['slug']: str(f['tmdb']) for f in films.values() if f.get('tmdb')}
 ac = {f['slug']: ', '.join((f.get('actors') or [])[:6]) for f in films.values()}
 nr = {f['slug']: f.get('n_ratings') or 0 for f in films.values()}
+cc = {f['slug'] for f in films.values() if model.es_concierto(f)}   # conciertos y especiales musicales (filtro de la web)
 pp = json.load(open(D('poster_paths.json'))) if os.path.exists(D('poster_paths.json')) else {}
 de = json.load(open(D('details_es.json'))) if os.path.exists(D('details_es.json')) else {}
 tr = json.load(open(D('trailers.json'))) if os.path.exists(D('trailers.json')) else {}
@@ -27,6 +28,8 @@ for fn in ('recs.json', 'lookup.json', 'cines.json'):
         r['tr'] = (tr.get(t) or '') if t else ''
         r['ac'] = ac.get(r['u'], '')
         r['n'] = nr.get(r['u'], 0)
+        if r['u'] in cc: r['cc'] = 1
+        else: r.pop('cc', None)
         r.pop('nv', None)
         if t and t in nov and fn != 'cines.json':
             last = max(nov[t].values())

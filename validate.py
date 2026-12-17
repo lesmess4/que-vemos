@@ -32,6 +32,8 @@ def validacion_temporal(r, version, hasta=None):
 
 def main(user):
     r = model.load_ratings(user); v = model.version_activa(user)
+    if model.VERSIONES[v].get('sin_conciertos'):   # márgenes sobre películas convencionales (los conciertos no se modelan)
+        r = r[~r.film.map(model.es_concierto)].reset_index(drop=True)
     if not model.VERSIONES[v]['temporal']:
         t, e = model.cross_validate(list(r.film), r.Rating.values)
         for n, x in t.items():

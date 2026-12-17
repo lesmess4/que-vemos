@@ -1,4 +1,4 @@
 {
- "activo": {"lesmess4": "v2-knn20", "raquelalonso22": "v2-knn20+e1i182"},
- "sombra": {"raquelalonso22": ["v2-knn20"]}
+ "activo": {"lesmess4": "v2-knn20+sc", "raquelalonso22": "v2-knn20+e1i182+sc"},
+ "sombra": {"raquelalonso22": ["v2-knn20+e1i182", "v2-knn20"]}
 }
