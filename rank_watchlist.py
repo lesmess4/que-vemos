@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pandas as pd, model, scrape
 user = sys.argv[1] if len(sys.argv) > 1 else 'lesmess4'
 films = model.load_films(); r = model.load_ratings(user, films)
-m = model.TasteModel().fit(list(r.film), r.Rating.values)
+m = model.ajustar_usuario(user, films, r=r)
 w = pd.read_csv(os.path.join(model.USERS, user, 'watchlist.csv'))
 films = scrape.ensure(list(w['Letterboxd URI']), cache=films)
 w = w[w['Letterboxd URI'].isin(films)]

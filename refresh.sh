@@ -5,6 +5,8 @@ D=$(cd "$(dirname "$0")" && pwd)
 cd /tmp
 pip install -q scikit-learn pandas tabulate pillow 2>/dev/null || true
 A=lesmess4; B=raquelalonso22
+# Misma fecha de referencia para todas las predicciones de esta ejecución (y para las diarias hasta la próxima)
+export MODELO_T_REF=$(python3 -I $D/firma_modelos.py hoy)
 python3 -I $D/sync.py $A $B
 python3 -I $D/seguimiento/evaluar.py || echo "aviso: falló seguimiento/evaluar.py (no afecta a la app)"
 python3 -I $D/pool.py $A $B 2>&1 | grep -v '^[0-9]*/' || true
@@ -24,5 +26,6 @@ python3 -I $D/build_cines.py
 python3 -I $D/details_es.py
 python3 -I $D/trailers.py
 python3 -I $D/enrich_web.py
-python3 -I $D/seguimiento/foto.py || echo "aviso: falló seguimiento/foto.py (no afecta a la app)"
+if python3 -I $D/seguimiento/foto.py; then python3 -I $D/firma_modelos.py registrar
+else echo "aviso: falló seguimiento/foto.py (no afecta a la app); la firma no se registra y la próxima diaria lo repetirá"; fi
 echo "OK $(date -u +%F)"

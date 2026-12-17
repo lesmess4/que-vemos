@@ -45,10 +45,10 @@ def table(users):
                        'vista por': [','.join(u for u in users if f['slug'] in Wd[u]) for f in fl], 'url': ['https://letterboxd.com/film/%s/' % f['slug'] for f in fl]})
     for u in users:
         r = model.load_ratings(u, films)
-        m = model.TasteModel().fit(list(r.film), r.Rating.values)
+        m = model.ajustar_usuario(u, films, r=r)
         S, idx = m._nn(fl)
         aff = m.affinity(fl, S, idx)
-        df[u] = np.clip(m._base(fl) + aff, .5, 5).round(2)
+        df[u] = np.clip(m.nivel(fl) + aff, .5, 5).round(2)
         df['afinidad ' + u] = aff.round(2)  # lo que suman (o restan) tus gustos frente al público
         df['parecidas ' + u] = [', '.join(b) for b in m.because(fl, 3, S, idx)]
     if len(users) == 2:

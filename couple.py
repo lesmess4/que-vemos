@@ -36,7 +36,7 @@ def main():
     o = ap.parse_args()
     films = model.load_films()
     R = {u: model.load_ratings(u, films) for u in (o.a, o.b)}
-    M = {u: model.TasteModel().fit(list(R[u].film), R[u].Rating.values) for u in R}
+    M = {u: model.ajustar_usuario(u, films, r=R[u]) for u in R}
     L = [f'# Modo pareja — {o.a} + {o.b}', '']
 
     # --- compatibilidad ---

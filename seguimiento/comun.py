@@ -1,5 +1,5 @@
 """Rutas y lectura de datos reales para foto.py y evaluar.py."""
-import os, sys, re, glob, hashlib, datetime
+import os, sys, re, glob, hashlib, datetime, json
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, RAIZ); sys.path.insert(0, AQUI)
 import pandas as pd, model
@@ -10,8 +10,16 @@ DIR = os.path.join(RAIZ, 'data', 'seguimiento')
 FOTOS = os.path.join(DIR, 'fotos')
 RET, HIST, METR, EST = (os.path.join(DIR, f) for f in ('retenidas.csv.gz', 'historial.csv', 'metricas.json', 'estado.json'))
 
-def version():
-    return getattr(model, 'MODEL_VERSION', 'sin-version'), hashlib.sha1(open(os.path.join(RAIZ, 'model.py'), 'rb').read()).hexdigest()[:10]
+def hash_version(v):
+    """Huella de una versión: código de model.py + definición de la versión."""
+    h = hashlib.sha1(open(os.path.join(RAIZ, 'model.py'), 'rb').read())
+    h.update(json.dumps({v: model.VERSIONES[v]}, sort_keys=True).encode())
+    return h.hexdigest()[:10]
+
+def version(u):
+    """(versión activa del usuario, huella)."""
+    v = model.version_activa(u)
+    return v, hash_version(v)
 
 def ahora():
     """Momento actual en UTC, 'AAAA-MM-DDTHH:MM'."""

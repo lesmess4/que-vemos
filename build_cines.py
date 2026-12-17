@@ -18,10 +18,10 @@ for c in cines:
 R = {}
 for u in (A, B):
     r = model.load_ratings(u, films)
-    m = model.TasteModel().fit(list(r.film), r.Rating.values)
+    m = model.ajustar_usuario(u, films, r=r)
     S, idx = m._nn(fl)
     aff = m.affinity(fl, S, idx)
-    R[u] = (np.clip(m._base(fl) + aff, .5, 5), aff, m.because(fl, 3, S, idx), watched_slugs(u, films))
+    R[u] = (np.clip(m.nivel(fl) + aff, .5, 5), aff, m.because(fl, 3, S, idx), watched_slugs(u, films))
 pp = couple_score(R[A][0], R[B][0])
 fa, fb = R[A][1], R[B][1]
 fp = (fa + fb) / 2 - 0.5 * np.abs(fa - fb)

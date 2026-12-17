@@ -18,9 +18,11 @@ except Exception:  # sin base de datos de zonas: hora central europea aproximada
     MADRID = datetime.timezone(datetime.timedelta(hours=1))
 
 FOTO_COLS = ['usuario', 'clave', 'tmdb', 'slug', 'fecha_pred', 'foto', 'version', 'hash_modelo', 'n_entreno',
-             'pred', 'pred_base', 'media_lb', 'n_notas_lb', 'origen']
+             'pred', 'pred_base', 'media_lb', 'n_notas_lb', 'origen', 'sombras']
 RET_COLS = FOTO_COLS + ['retener_hasta', 'motivo_retencion']
-PRED_CAMPOS = ['fecha_pred', 'foto', 'version', 'hash_modelo', 'n_entreno', 'pred', 'pred_base', 'media_lb', 'n_notas_lb', 'origen']
+PRED_CAMPOS = ['fecha_pred', 'foto', 'version', 'hash_modelo', 'n_entreno', 'pred', 'pred_base', 'media_lb', 'n_notas_lb', 'origen', 'sombras']
+# sombras: predicciones de versiones en sombra calculadas a la vez que `pred` ('versión=nota;…'; vacío si no hay).
+# Columna añadida el 17-dic-2026: en las fotos anteriores no existe y se lee como vacía.
 HIST_COLS = ['usuario', 'clave', 'tmdb', 'slug', 'titulo', 'anio', *PRED_CAMPOS,
              'nota_real', 'fecha_vista', 'fecha_vista_fiable', 'revisionado', 'fecha_detectada',
              'err', 'err_abs', 'err_base', 'err_abs_base', 'dias_pred_a_vista', 'conjunto', 'motivo',
@@ -29,7 +31,7 @@ VENTANA_DIAS = 56        # las fotos (archivos) se conservan 8 semanas
 RET_AMPLIADA = 84        # predicciones de observaciones ampliadas: 12 semanas para poder reclasificarlas
 RET_SIN_NOTA = 183       # predicciones de pelis vistas sin nota: 6 meses
 MIN_FOTO = 0.7           # una foto semanal con menos del 70 % de películas que la anterior no se guarda
-TXT = {c: str for c in ('usuario', 'clave', 'tmdb', 'slug', 'fecha_pred', 'foto', 'version', 'hash_modelo', 'origen', 'titulo',
+TXT = {c: str for c in ('usuario', 'clave', 'tmdb', 'slug', 'fecha_pred', 'foto', 'version', 'hash_modelo', 'origen', 'sombras', 'titulo',
                         'fecha_vista', 'fecha_vista_fiable', 'revisionado', 'fecha_detectada', 'conjunto', 'motivo', 'reclasificada',
                         'conjunto_anterior', 'fecha_pred_anterior', 'fecha_cambio_nota', 'retener_hasta', 'motivo_retencion')}
 
@@ -250,7 +252,43 @@ def metricas(hist, hoy, nombres=None):
         res['usuarios'][u] = {'nombre': nombres.get(u, u), 'cobertura': cob,
                               'principal': {'total': bloque(est), **_serie(est)},
                               'referencia': {'total': bloque(amp), **_serie(amp)}}
+        cm = {'principal': comparacion_modelos(est), 'referencia': comparacion_modelos(amp)}
+        if cm['principal'] or cm['referencia']: res['usuarios'][u]['comparacion_modelos'] = cm
     return res
+
+def _por_usuario(x, u):
+    """Catálogo: hasta el 17-dic-2026 versión y hash eran comunes (texto); desde entonces, uno por usuario (dict)."""
+    return x.get(u) if isinstance(x, dict) else x
+
+def sombras_txt(d):
+    return ';'.join(f'{v}={p:.3f}' for v, p in d.items())
+
+def sombras_dict(s):
+    if nulo(s): return {}
+    return {v: float(p) for v, p in (x.split('=') for x in str(s).split(';') if x)}
+
+def comparacion_modelos(h, semilla=0):
+    """Activo frente a cada versión en sombra y frente a la recta, en las MISMAS observaciones (las que tienen sombra).
+    Diferencia de MAE > 0 = el activo acierta más. IC por remuestreo pareado de observaciones."""
+    out = {}
+    if not len(h): return out
+    S = [sombras_dict(s) for s in h.sombras]
+    for v in sorted({v for s in S for v in s}):
+        m = np.array([v in s for s in S])
+        g = h[m]; n = int(m.sum())
+        y = g.nota_real.astype(float).to_numpy(); act = g.pred.astype(float).to_numpy()
+        som = np.array([s[v] for s, k in zip(S, m) if k]); bas = g.pred_base.astype(float).to_numpy()
+        r = {'n': n, 'version_activa': sorted(set(g.version)), 'mae_activo': round(float(np.abs(act - y).mean()), 3),
+             'mae_sombra': round(float(np.abs(som - y).mean()), 3), 'mae_base': round(float(np.abs(bas - y).mean()), 3)}
+        for nom, otro in (('frente_sombra', som), ('frente_base', bas)):
+            dif = np.abs(otro - y) - np.abs(act - y)
+            r[nom] = {'mejora_mae': round(float(dif.mean()), 3)}
+            if n >= 2:
+                bs = dif[np.random.default_rng(semilla).integers(0, n, (2000, n))].mean(1)
+                r[nom]['ic95_mejora_mae'] = [round(float(x), 3) for x in np.percentile(bs, [2.5, 97.5])]
+        r['aviso'] = 'muestra pequeña (menos de 30): no sacar conclusiones' if n < 30 else ''
+        out[v] = r
+    return out
 
 def integridad(fotos, ret, hist, catalogo):
     """Errores de integridad referencial: toda predicción (en fotos, retenidas o historial) debe llevar sus metadatos y
@@ -262,14 +300,15 @@ def integridad(fotos, ret, hist, catalogo):
             n = int(d[c].isna().sum()) if len(d) else 0
             if n: mal.append(f'{nombre}: {n} filas sin {c}')
         if len(d):
-            for (f, v, h), g in d.groupby(['foto', 'version', 'hash_modelo']):
+            for (f, u, v, h), g in d.groupby(['foto', 'usuario', 'version', 'hash_modelo']):
                 x = cat.get(f)
                 if not x: mal.append(f'{nombre}: foto {f} no está en el catálogo ({len(g)} filas)')
-                elif (x['version'], x['hash_modelo']) != (v, h): mal.append(f'{nombre}: foto {f} con versión/hash distintos al catálogo')
+                elif (_por_usuario(x['version'], u), _por_usuario(x['hash_modelo'], u)) != (v, h):
+                    mal.append(f'{nombre}: foto {f} con versión/hash distintos al catálogo')
     return mal
 
 def migrar_pendientes(old):
     """Formato v1 (pendientes.csv.gz, una tabla) -> filas de foto v2 (FOTO_COLS) con el id de foto de cada fecha."""
     d = old.copy()
     d['foto'] = [dia_local(f) + '-semanal' for f in d.fecha_pred]
-    return d[FOTO_COLS]
+    return d.reindex(columns=FOTO_COLS)  # columnas posteriores (sombras) quedan vacías

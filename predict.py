@@ -42,7 +42,7 @@ def main(argv):
     M, meta, real, seen = {}, {}, {}, {}
     for u in users:
         r = model.load_ratings(u, films)
-        M[u] = model.TasteModel().fit(list(r.film), r.Rating.values)
+        M[u] = model.ajustar_usuario(u, films, r=r)
         meta[u] = json.load(open(os.path.join(model.USERS, u, 'model_meta.json')))
         real[u] = {f['slug']: x for f, x in zip(r.film, r.Rating)}
         seen[u] = watched_slugs(u, films)

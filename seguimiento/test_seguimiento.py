@@ -215,5 +215,44 @@ class Sync(unittest.TestCase):
         self.assertEqual((R.at['nueva', 'Date'], R.at['nueva', 'Rewatch']), ('2026-12-14', 'No'))
         self.assertEqual((R.at['Vieja', 'Date'], R.at['Vieja', 'Rewatch']), ('2026-01-01', 'Yes'))
 
+class VersionesPorUsuario(unittest.TestCase):
+    """Desde el 17-dic-2026: versión y hash por usuario en el catálogo, y columna sombras."""
+    def test_sombras_ida_y_vuelta(self):
+        d = {'v2-knn20': 3.41249, 'otra': 2.0}
+        self.assertEqual(N.sombras_dict(N.sombras_txt(d)), {'v2-knn20': 3.412, 'otra': 2.0})
+        self.assertEqual(N.sombras_dict(np.nan), {}); self.assertEqual(N.sombras_dict(''), {})
+
+    def test_foto_antigua_sin_sombras_se_lee_igual(self):
+        d = tempfile.mkdtemp(); p = os.path.join(d, 'f.csv.gz')
+        vieja = [c for c in N.FOTO_COLS if c != 'sombras']
+        x = pd.DataFrame([F('a', '1', '2026-12-13T06:13', 3.456)])[vieja]
+        N.escribir(x, p, vieja)
+        y = N.leer(p, N.FOTO_COLS)
+        self.assertTrue(y.sombras.isna().all()); self.assertEqual(float(y.pred[0]), 3.456)
+
+    def test_integridad_catalogo_mixto(self):
+        f1 = F('a', '1', '2026-12-13T06:13', 3.5, ver='v1', h='h1')
+        f2 = F('a', '2', '2026-12-18T06:13', 3.5, ver='v2', h='h2', foto='2026-12-18-despliegue')
+        f3 = F('b', '2', '2026-12-18T06:13', 3.5, ver='v3', h='h3', foto='2026-12-18-despliegue')
+        cat = [{'foto': '2026-12-13-semanal', 'version': 'v1', 'hash_modelo': 'h1'},
+               {'foto': '2026-12-18-despliegue', 'version': {'a': 'v2', 'b': 'v3'}, 'hash_modelo': {'a': 'h2', 'b': 'h3'}}]
+        self.assertEqual(N.integridad(C([f1, f2, f3]), C([]), H0, cat), [])
+        malo = dict(f3, hash_modelo='hX')
+        self.assertTrue(N.integridad(C([f1, f2, malo]), C([]), H0, cat))
+
+    def test_sombras_llegan_al_historial_y_comparacion(self):
+        filas = []
+        for k in range(40):
+            x = F('a', str(k), '2026-12-13T06:13', 3.0, base=3.5); x['sombras'] = 'v2-knn20=3.4'; filas.append(x)
+        h, *_ = ev(C(filas), {'a': {str(k): (3.0, '2026-12-15', False) for k in range(40)}})
+        self.assertTrue((h.sombras == 'v2-knn20=3.4').all())
+        cm = N.metricas(h, '2026-12-20')['usuarios']['a']['comparacion_modelos']['principal']['v2-knn20']
+        self.assertEqual((cm['n'], cm['mae_activo'], cm['mae_sombra'], cm['mae_base']), (40, 0.0, 0.4, 0.5))
+        self.assertAlmostEqual(cm['frente_sombra']['mejora_mae'], 0.4); self.assertEqual(cm['aviso'], '')
+
+    def test_sin_sombras_no_hay_comparacion(self):
+        h, *_ = ev(C([F('a', '1', '2026-12-13T06:13', 3.5)]), {'a': {'1': (4.0, '2026-12-15', False)}})
+        self.assertNotIn('comparacion_modelos', N.metricas(h, '2026-12-20')['usuarios']['a'])
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)

@@ -17,7 +17,14 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 FILMS = os.path.join(BASE, 'data', 'films.json')
 USERS = os.path.join(BASE, 'data', 'users')
 GROUPS = {'genres': ('género', 3), 'countries': ('país', 3), 'directors': ('director', 2), 'actors': ('actor', 3)}
-MODEL_VERSION = 'v2-knn20'  # súbela si cambia el algoritmo (lo usa seguimiento/ para separar métricas)
+MODEL_VERSION = 'v2-knn20'  # versión por defecto (Adrián). Cada usuario usa la de data/modelos.json
+# Versiones disponibles. Añadir una versión nueva = una entrada aquí (no cambiar las existentes).
+#  v2-knn20: recta sobre la media de Letterboxd + afinidad kNN (20 vecinos) sobre los residuos.
+#  v2-knn20+e1i182: igual + desplazamiento de nivel por deriva (E1 tipo I, Fase 2): δ = Σw·r/(Σw+10),
+#     w = 0,5^(edad en días/182) respecto a la fecha de referencia, r = nota − recta. Recta, residuos y vecinos sin cambios.
+VERSIONES = {'v2-knn20': {'temporal': None},
+             'v2-knn20+e1i182': {'temporal': 'I', 'semivida': 182, 'k0': 10}}
+MODELOS = os.path.join(BASE, 'data', 'modelos.json')
 ALPHA = 20.0
 PRIOR = 3.3  # media usada si la peli no tiene nota media fiable
 
@@ -37,9 +44,56 @@ def lbx_avg(f):
 SIMW = {'themes': 1.0, 'directors': 3.0, 'actors': 0.7, 'genres': 0.5, 'countries': 0.5, 'studios': 0.5}
 K_NN, SHRINK = 20, 0.5
 
+def modelos():
+    """{'activo': {usuario: versión}, 'sombra': {usuario: [versiones]}} desde data/modelos.json.
+    Fallo seguro: si falta, no se lee o nombra una versión desconocida -> v2-knn20 (con aviso)."""
+    try:
+        with open(MODELOS) as fh: m = json.load(fh)
+        act, som = dict(m.get('activo') or {}), {u: list(v) for u, v in (m.get('sombra') or {}).items()}
+    except Exception as e:
+        print(f'AVISO modelos.json ilegible ({type(e).__name__}); todos con {MODEL_VERSION}', flush=True)
+        return {'activo': {}, 'sombra': {}}
+    for u, v in list(act.items()):
+        if v not in VERSIONES:
+            print(f'AVISO versión desconocida {v!r} para {u}; uso {MODEL_VERSION}', flush=True); act[u] = MODEL_VERSION
+    som = {u: [v for v in vs if v in VERSIONES and v != act.get(u, MODEL_VERSION)] for u, vs in som.items()}
+    return {'activo': act, 'sombra': som}
+
+def version_activa(user):
+    return modelos()['activo'].get(user, MODEL_VERSION)
+
+def versiones_sombra(user):
+    return modelos()['sombra'].get(user, [])
+
+def hoy_madrid():
+    """Fecha de referencia de producción (pd.Timestamp a medianoche): la variable MODELO_T_REF (AAAA-MM-DD) si existe
+    (refresh.sh y refresh_cines.sh la fijan para que todos los archivos publicados usen la misma); si no, hoy en Madrid."""
+    if os.environ.get('MODELO_T_REF'): return pd.Timestamp(os.environ['MODELO_T_REF']).normalize()
+    import datetime
+    try:
+        from zoneinfo import ZoneInfo
+        tz = ZoneInfo('Europe/Madrid')
+    except Exception:
+        tz = datetime.timezone(datetime.timedelta(hours=1))
+    return pd.Timestamp(datetime.datetime.now(tz).date())
+
+def fechas_de(r):
+    """Fechas de las notas (columna Date de ratings.csv); vacías o ilegibles -> NaT."""
+    return pd.to_datetime(r['Date'], errors='coerce') if 'Date' in r else pd.Series(pd.NaT, index=r.index)
+
+def ajustar_usuario(user, films=None, version=None, t_ref=None, r=None):
+    """Modelo de producción de un usuario: su versión activa (o la pedida) con fecha de referencia hoy (Madrid)."""
+    films = films or load_films()
+    r = load_ratings(user, films) if r is None else r
+    v = version or version_activa(user)
+    t = hoy_madrid() if t_ref is None else pd.Timestamp(t_ref)
+    return TasteModel(version=v).fit(list(r.film), r.Rating.values, fechas_de(r), t)
+
 class TasteModel:
-    def __init__(self, alpha=ALPHA):
-        self.alpha = alpha
+    def __init__(self, alpha=ALPHA, version=MODEL_VERSION):
+        if version not in VERSIONES: raise ValueError(f'versión desconocida: {version}')
+        self.alpha, self.version, self.cfg = alpha, version, VERSIONES[version]
+        self.delta = 0.0
 
     def _base(self, films):
         return np.array([self.a + self.b * (lbx_avg(f) if lbx_avg(f) is not None else self.fill) for f in films])
@@ -53,8 +107,22 @@ class TasteModel:
                     if j is not None: M[i, j] = 1
         return M
 
-    def fit(self, films, y):
-        y = np.asarray(y, float)
+    def fit(self, films, y, fechas=None, t_ref=None):
+        """Con t_ref: solo se usan notas con fecha <= t_ref (recta, residuos, vecinos y δ); las posteriores se descartan
+        enteras para que nada futuro influya. Notas sin fecha: se usan, pero pesan 0 en δ."""
+        y = np.asarray(y, float); films = list(films)
+        fe = None
+        if fechas is not None:
+            fe = pd.to_datetime(pd.Series(list(fechas)), errors='coerce').dt.normalize().to_numpy()
+            if t_ref is not None:
+                t_ref = pd.Timestamp(t_ref).normalize()
+                fut = ~pd.isna(fe) & (fe > np.datetime64(t_ref))
+                if fut.any():
+                    keep = ~fut
+                    films = [f for f, k in zip(films, keep) if k]; y, fe = y[keep], fe[keep]
+        elif self.cfg['temporal']:
+            raise ValueError(f'{self.version} necesita fechas y t_ref')
+        self.t_ref = t_ref
         av = np.array([lbx_avg(f) if lbx_avg(f) is not None else np.nan for f in films]); ok = ~np.isnan(av)
         self.b, self.a = np.polyfit(av[ok], y[ok], 1)
         self.fill = PRIOR
@@ -70,7 +138,19 @@ class TasteModel:
         self.dv = DictVectorizer()
         self.T = normalize(self.dv.fit_transform([self._feat(f) for f in films]))
         self.res, self.y, self.train = res, y, films
+        self.delta = 0.0
+        if self.cfg['temporal'] == 'I':
+            if t_ref is None: raise ValueError(f'{self.version} necesita t_ref')
+            sin = pd.isna(fe)
+            if sin.any(): print(f'AVISO {int(sin.sum())} notas sin fecha: pesan 0 en la corrección temporal', flush=True)
+            edad = (np.datetime64(t_ref) - fe) / np.timedelta64(1, 'D')  # NaT -> nan
+            w = np.where(sin, 0.0, 0.5 ** (np.nan_to_num(edad) / self.cfg['semivida']))
+            self.delta = float((w * res).sum() / (w.sum() + self.cfg['k0']))
         return self
+
+    def nivel(self, films):
+        """Recta sobre la media de Letterboxd + corrección temporal δ (0 si la versión no la tiene)."""
+        return self._base(films) + self.delta
 
     def _feat(self, f):
         v = {}
@@ -93,8 +173,8 @@ class TasteModel:
         w = np.take_along_axis(S, idx, 1)
         return (w * self.res[idx]).sum(1) / (w.sum(1) + SHRINK)
 
-    def predict(self, films):
-        return np.clip(self._base(films) + self.affinity(films), 0.5, 5.0)
+    def predict(self, films, S=None, idx=None):
+        return np.clip(self.nivel(films) + self.affinity(films, S, idx), 0.5, 5.0)
 
     def because(self, films, k=3, S=None, idx=None):
         """Pelis vistas más parecidas que te gustaron más que al público (o con nota >= 4)."""
@@ -110,6 +190,7 @@ class TasteModel:
         av = lbx_avg(f)
         out = [f'media Letterboxd {av:.2f} → base {np.clip(self.a + self.b * av, .5, 5):.2f}' if av is not None
                else 'sin media fiable en Letterboxd: predicción menos segura']
+        if self.delta: out.append(f'ajuste por tu forma reciente de puntuar {self.delta:+.2f}')
         S, idx = self._nn([f])
         out.append(f'afinidad personal {self.affinity([f], S, idx)[0]:+.2f}')
         b = self.because([f], k, S, idx)[0]

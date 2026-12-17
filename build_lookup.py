@@ -9,9 +9,9 @@ fl = list({f['slug']: f for f in films.values() if (f.get('runtime') or 0) <= 24
 P, real, seen = {}, {}, {}
 for u in (A, B):
     r = model.load_ratings(u, films)
-    m = model.TasteModel().fit(list(r.film), r.Rating.values)
+    m = model.ajustar_usuario(u, films, r=r)
     S, idx = m._nn(fl)
-    P[u] = np.clip(m._base(fl) + m.affinity(fl, S, idx), .5, 5)
+    P[u] = np.clip(m.nivel(fl) + m.affinity(fl, S, idx), .5, 5)
     P[u + 'b'] = m.because(fl, 2, S, idx)
     real[u] = {f['slug']: x for f, x in zip(r.film, r.Rating)}
     seen[u] = watched_slugs(u, films)

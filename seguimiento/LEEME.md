@@ -57,5 +57,14 @@ Las métricas se separan por versión. Para comparar dos versiones sobre las mis
 - `conclusion` solo es distinta de «no concluyente» con 30 casos o más y un IC95 (bootstrap pareado) que no incluya 0.
 - **Sesgo de selección**: solo se evalúa lo que elegís ver.
 
+## Versiones por usuario y sombras (desde el 17-dic-2026)
+- `version` y `hash_modelo` son los de la versión activa de cada usuario (`data/modelos.json`); en el catálogo
+  (`estado.json`) las fotos nuevas los guardan por usuario; las anteriores, como texto común (ambos formatos válidos).
+- Columna `sombras` (`versión=nota;…`): predicción de las versiones en sombra con los mismos datos y fecha. Vacía en
+  las fotos anteriores. `metricas.json` → `comparacion_modelos`: activo frente a sombra y frente a la recta, en las
+  mismas observaciones, con IC por remuestreo pareado (aviso con menos de 30).
+- Foto `<día>-despliegue` (`foto.py --despliegue`): completa, al cambiar de versión; nunca sustituye a otra.
+- El hash cambia cuando cambia `model.py`; las métricas se agrupan por nombre de versión, no por hash.
+
 ## Pruebas
-`python3 -I seguimiento/test_seguimiento.py`: 25 pruebas.
+`python3 -I seguimiento/test_seguimiento.py`: 30 pruebas.
