@@ -26,6 +26,7 @@ python3 -I $D/build_cines.py
 python3 -I $D/details_es.py
 python3 -I $D/trailers.py
 python3 -I $D/enrich_web.py
+python3 -I $D/firma_modelos.py marcar_web  # viaja con la web: solo cuenta si main se publica
 if python3 -I $D/seguimiento/foto.py; then python3 -I $D/firma_modelos.py registrar
 else echo "aviso: falló seguimiento/foto.py (no afecta a la app); la firma no se registra y la próxima diaria lo repetirá"; fi
 echo "OK $(date -u +%F)"

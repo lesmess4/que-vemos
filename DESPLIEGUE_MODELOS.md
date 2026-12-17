@@ -5,9 +5,12 @@
   Si falta, no se puede leer o nombra una versión inexistente → todos con `v2-knn20` (aviso en el registro).
 - Fecha de referencia (E1): `MODELO_T_REF`, la fija cada ejecución; la diaria reutiliza la de la última regeneración
   completa (`data/modelos_publicados.json`), así recomendaciones, buscador, cartelera y seguimiento usan la misma.
-- Firma = huella de `model.py` + `activo` + `sombra`. `refresh_cines.sh` (diario) la compara con la publicada; si difiere,
-  regenera todo lo que depende del modelo (márgenes, recomendaciones, buscador, cartelera, foto `<día>-despliegue`) y
-  solo entonces registra la firma. `refresh.sh` (semanal) regenera siempre todo y la registra al final.
+- Firma = huella de `model.py` + `activo` + `sombra` + fecha de referencia, guardada en dos sitios:
+  `web/p/modelos_publicados.json` (viaja con la web a main en el mismo commit; actualizar.sh la restaura → refleja lo
+  realmente publicado) y `data/modelos_publicados.json` (motor; se escribe tras la foto de seguimiento).
+  `refresh_cines.sh` (diario) exige que ambas coincidan con la actual; si no (cambio de versión, o una publicación de
+  main o un guardado de motor fallidos), regenera todo lo que depende del modelo (márgenes, recomendaciones, buscador,
+  cartelera, foto `<día>-despliegue`). `refresh.sh` (semanal) regenera siempre todo y escribe ambas.
 
 ## Desplegar (o revertir)
 1. Cambiar `data/modelos.json` en la rama `motor` (revertir Raquel: `"raquelalonso22": "v2-knn20"`, sombra `["v2-knn20+e1i182"]`).
@@ -20,3 +23,4 @@ No lanzar el semanal el mismo día que otro semanal (sustituiría la foto de seg
 `cd /tmp && python3 -I <motor>/pruebas/test_e1.py` (modelo) y `python3 -I <motor>/seguimiento/test_seguimiento.py`.
 Integración sobre copias: `TMDB_KEY_FILE=… bash pruebas/simular_actualizar.sh <copia motor> <copia main> diario` y
 `python3 -I pruebas/comprobar_publicacion.py <copia motor> <copia main> [<motor antes>]`.
+Fallos de publicación: `TMDB_KEY_FILE=… bash pruebas/test_fallos_publicacion.sh <motor> <main> <dir temporal>`.

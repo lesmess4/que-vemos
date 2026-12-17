@@ -17,7 +17,9 @@ def ok(c, msg):
 # 1) firma publicada = firma actual; fecha de referencia común
 pub = json.load(open(os.path.join(M, 'data', 'modelos_publicados.json')))
 sys.argv = ['x']; import firma_modelos as FM
-ok({k: pub.get(k) for k in FM.firma()} == FM.firma(), f'firma publicada = actual ({pub["activo"]}, sombra {pub["sombra"]})')
+ok({k: pub.get(k) for k in FM.firma()} == FM.firma(), f'firma en motor = actual ({pub["activo"]}, sombra {pub["sombra"]})')
+pw = json.load(open(os.path.join(W, 'p', 'modelos_publicados.json')))
+ok(pw == pub, f'firma en la web publicada = firma en motor (fecha de referencia {pw.get("fecha_referencia")})')
 T = pd.Timestamp(pub['fecha_referencia'])
 films = model.load_films(); bys = {f['slug']: f for f in films.values()}
 Mod = {u: model.ajustar_usuario(u, films, t_ref=T) for u in (A, B)}
