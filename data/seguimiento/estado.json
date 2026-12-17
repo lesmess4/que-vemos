@@ -719,6 +719,33 @@
      "v2-knn20"
     ]
    }
+  },
+  {
+   "foto": "2026-12-17-despliegue-2",
+   "fecha": "2026-12-17T13:11",
+   "modo": "despliegue",
+   "version": {
+    "lesmess4": "v2-knn20+sc",
+    "raquelalonso22": "v2-knn20+e1i182+sc"
+   },
+   "hash_modelo": {
+    "lesmess4": "9fd93951c4",
+    "raquelalonso22": "8050350011"
+   },
+   "n_entreno": {
+    "lesmess4": 383,
+    "raquelalonso22": 284
+   },
+   "n_pred": {
+    "lesmess4": 9777,
+    "raquelalonso22": 9871
+   },
+   "sombras": {
+    "raquelalonso22": [
+     "v2-knn20+e1i182",
+     "v2-knn20"
+    ]
+   }
   }
  ]
 }
