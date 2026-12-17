@@ -254,5 +254,20 @@ class VersionesPorUsuario(unittest.TestCase):
         h, *_ = ev(C([F('a', '1', '2026-12-13T06:13', 3.5)]), {'a': {'1': (4.0, '2026-12-15', False)}})
         self.assertNotIn('comparacion_modelos', N.metricas(h, '2026-12-20')['usuarios']['a'])
 
+    def test_conciertos_fuera_de_metricas_pero_en_historial(self):
+        filas = []
+        for k in range(40):
+            x = F('a', str(k), '2026-12-13T06:13', 3.0, base=3.5); x['sombras'] = 'v2-knn20=3.4'; filas.append(x)
+        h, *_ = ev(C(filas), {'a': {str(k): (3.0 if k >= 2 else 5.0, '2026-12-15', False) for k in range(40)}})
+        u = N.metricas(h, '2026-12-20', conciertos={'0', '1'})['usuarios']['a']
+        self.assertEqual(len(h), 40)  # el historial no pierde nada
+        self.assertEqual((u['principal']['total']['n'], u['referencia']['total']['n']), (38, 38))
+        self.assertEqual(u['principal']['total']['modelo']['mae'], 0.0)
+        self.assertEqual(u['comparacion_modelos']['principal']['v2-knn20']['n'], 38)
+        self.assertEqual(u['cobertura']['conciertos_excluidos'], {'estricta': 2, 'ampliada': 0, 'claves': ['0', '1']})
+        self.assertEqual(u['cobertura']['notas_nuevas'], 40)
+        sin = N.metricas(h, '2026-12-20')['usuarios']['a']
+        self.assertEqual(sin['principal']['total']['n'], 40)
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)

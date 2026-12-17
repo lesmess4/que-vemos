@@ -234,21 +234,29 @@ def _serie(v):
             'mensual': [{'mes': m, **bloque(g)} for m, g in v.groupby(mes)],
             'acumulado': [{'hasta': m, **bloque(v[mes <= m])} for m in sorted(set(mes))]}
 
-def metricas(hist, hoy, nombres=None):
-    nombres = nombres or {}
+def metricas(hist, hoy, nombres=None, conciertos=None):
+    """conciertos: claves de grabaciones de conciertos/especiales musicales (model.es_concierto, calculado al evaluar). Se excluyen de
+    principal, referencia y comparacion_modelos; el historial las conserva íntegras y aquí solo se cuentan (cobertura.conciertos_excluidos)."""
+    nombres, conciertos = nombres or {}, set(conciertos or ())
     res = {'generado': hoy,
            'descripcion': 'Error = predicción − nota real (estrellas). principal = solo conjunto estricto (predicción de un día anterior al '
                           'visionado, fecha fiable, no revisionado). referencia = estricto + ampliado (anterior a la detección, sin garantía '
-                          'respecto al visionado). Modelo y base se comparan sobre las mismas películas; mejora_mae > 0 = el personalizado acierta más.',
+                          'respecto al visionado). Modelo y base se comparan sobre las mismas películas; mejora_mae > 0 = el personalizado acierta más. '
+                          'Desde el 17-dic-2026 las grabaciones de conciertos se excluyen de principal, referencia y comparacion_modelos '
+                          '(siguen en historial.csv; recuento en cobertura.conciertos_excluidos).',
            'usuarios': {}}
     for u in sorted(set(hist.usuario)):
         h = hist[hist.usuario == u]
-        est, amp = h[h.conjunto == 'estricta'], h[h.conjunto.isin(['estricta', 'ampliada'])]
+        cc = h.clave.astype(str).isin(conciertos)
+        est, amp = h[(h.conjunto == 'estricta') & ~cc], h[h.conjunto.isin(['estricta', 'ampliada']) & ~cc]
         tot = len(h)
         cob = {'notas_nuevas': tot}
         for c in ('estricta', 'ampliada', 'excluida'):
             n = int((h.conjunto == c).sum()); cob[c] = {'n': n, 'pct': round(n / tot, 3) if tot else 0.0}
         cob['motivos'] = {m: int(x) for m, x in h[h.conjunto != 'estricta'].motivo.value_counts().items()}
+        cob['conciertos_excluidos'] = {'estricta': int((cc & (h.conjunto == 'estricta')).sum()),
+                                       'ampliada': int((cc & (h.conjunto == 'ampliada')).sum()),
+                                       'claves': sorted(set(h.clave[cc & h.conjunto.isin(['estricta', 'ampliada'])].astype(str)))}
         res['usuarios'][u] = {'nombre': nombres.get(u, u), 'cobertura': cob,
                               'principal': {'total': bloque(est), **_serie(est)},
                               'referencia': {'total': bloque(amp), **_serie(amp)}}

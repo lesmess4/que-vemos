@@ -30,7 +30,7 @@ def main():
     est['conocidas'] = cono_n
     est['evaluaciones'] = (est.get('evaluaciones', []) + [{'fecha': ahora(), **res}])[-30:]
     N.escribir_json(est, EST)
-    N.escribir_json(N.metricas(hist, hoy, NOMBRES), METR)
+    N.escribir_json(N.metricas(hist, hoy, NOMBRES, {N.clave(f) for f in films.values() if model.es_concierto(f)}), METR)
     print('seguimiento/evaluar:', res)
     for p in N.integridad(fotos, ret, hist, est.get('fotos', [])): print('seguimiento: AVISO integridad:', p)
 
