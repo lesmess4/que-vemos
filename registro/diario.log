@@ -1,25 +1,11 @@
-== diario 2026-12-17 14:37:52 UTC
+== diario 2026-12-18 12:22:13 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
    200 https://letterboxd.com/film/parasite-2019/
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
-   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-17/
-37 películas en 7 cines; 36 enlazadas con TMDB; 14 con sesiones en VOSE; 1 sin enlazar: ['Dos + dos']
-160 en cartelera; 155 enlazadas con Letterboxd
-36 pelis en cartelera; 5 sin media fiable
-pendientes 20
-10128
-pendientes 0
-10128 7709 con tráiler
-recs.json 7625 7396 carteles 7520 fotogramas 6590 tráileres 21 novedades
-lookup.json 10155 9535 carteles 9364 fotogramas 7677 tráileres 65 novedades
-cines.json 36 34 carteles 35 fotogramas 32 tráileres 0 novedades
-sinopsis 9915
-firma marcada en la web {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-17'}
-seguimiento/foto: diaria {'lesmess4': 0, 'raquelalonso22': 0}
-OK
-site OK
-web sin cambios
-== fin 14:38:10 código 0
+   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-18/
+/home/runner/work/que-vemos/que-vemos/motor/refresh_cines.sh: line 23: syntax error near unexpected token `elif'
+== FALLO en refresh_cines.sh (código 2); no se publica
+== fin 12:22:25 código 2
