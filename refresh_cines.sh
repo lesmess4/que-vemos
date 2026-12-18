@@ -13,16 +13,17 @@ A=lesmess4; B=raquelalonso22
 REGEN=0
 if python3 -I $D/firma_modelos.py comprobar; then
   export MODELO_T_REF=$(python3 -I $D/firma_modelos.py fecha)
+  if ! python3 -I $D/firma_modelos.py comprobar_expl; then
+    # Solo cambió «Os recuerda a» (activar/revertir RRF o su configuración): mismas notas y fecha de referencia, sin foto.
+    echo "== cambio en «Os recuerda a»: se regeneran recomendaciones y buscador"
+    python3 -I $D/recommend.py $A $B --top 1 >/dev/null
+    python3 -I $D/build_web.py
+    python3 -I $D/build_lookup.py
+  fi
 else
   REGEN=1; export MODELO_T_REF=$(python3 -I $D/firma_modelos.py hoy)
   echo "== cambio de modelo: se regeneran todas las predicciones (fecha de referencia $MODELO_T_REF)"
   python3 -I $D/validate.py $A >/dev/null; python3 -I $D/validate.py $B >/dev/null
-  python3 -I $D/recommend.py $A $B --top 1 >/dev/null
-  python3 -I $D/build_web.py
-  python3 -I $D/build_lookup.py
-elif ! python3 -I $D/firma_modelos.py comprobar_expl; then
-  # Solo cambió «Os recuerda a» (activar/revertir RRF o su configuración): mismas notas y fecha de referencia, sin foto.
-  echo "== cambio en «Os recuerda a»: se regeneran recomendaciones y buscador"
   python3 -I $D/recommend.py $A $B --top 1 >/dev/null
   python3 -I $D/build_web.py
   python3 -I $D/build_lookup.py
