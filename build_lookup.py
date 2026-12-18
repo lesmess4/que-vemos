@@ -1,7 +1,7 @@
 """web/lookup.json: todas las pelis conocidas con nota prevista para A, B y pareja (+ nota real si la vieron)."""
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np, model
+import numpy as np, model, explicaciones
 from couple import couple_score, watched_slugs
 A, B = 'lesmess4', 'raquelalonso22'
 films = model.load_films()
@@ -12,7 +12,7 @@ for u in (A, B):
     m = model.ajustar_usuario(u, films, r=r)
     S, idx = m._nn(fl)
     P[u] = np.clip(m.nivel(fl) + m.affinity(fl, S, idx), .5, 5)
-    P[u + 'b'] = m.because(fl, 2, S, idx)
+    P[u + "b"] = explicaciones.parecidas(m, fl, 2, S, idx)
     real[u] = {f['slug']: x for f, x in zip(r.film, r.Rating)}
     seen[u] = watched_slugs(u, films)
 pp = couple_score(P[A], P[B])

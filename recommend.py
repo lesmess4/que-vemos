@@ -3,7 +3,7 @@ Uso: python3 recommend.py lesmess4 [raquelalonso22] [--genero horror] [--decada 
 Salidas: recomendaciones.csv y data/recs.json (para la página interactiva)."""
 import sys, os, json, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np, pandas as pd, model
+import numpy as np, pandas as pd, model, explicaciones
 from couple import couple_score, watched_slugs
 
 def candidates(films, users, pool):
@@ -50,7 +50,7 @@ def table(users):
         aff = m.affinity(fl, S, idx)
         df[u] = np.clip(m.nivel(fl) + aff, .5, 5).round(2)
         df['afinidad ' + u] = aff.round(2)  # lo que suman (o restan) tus gustos frente al público
-        df['parecidas ' + u] = [', '.join(b) for b in m.because(fl, 3, S, idx)]
+        df['parecidas ' + u] = [', '.join(b) for b in explicaciones.parecidas(m, fl, 3, S, idx)]
     if len(users) == 2:
         df['pareja'] = couple_score(df[users[0]].values, df[users[1]].values).round(2)
         fa, fb = df['afinidad ' + users[0]], df['afinidad ' + users[1]]

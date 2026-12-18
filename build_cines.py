@@ -1,7 +1,7 @@
 """web/cines.json: cartelera de España con notas previstas (A, B, pareja), afinidad y parecidas."""
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np, model
+import numpy as np, model, explicaciones
 from couple import couple_score, watched_slugs
 A, B = 'lesmess4', 'raquelalonso22'
 films = model.load_films()
@@ -21,7 +21,7 @@ for u in (A, B):
     m = model.ajustar_usuario(u, films, r=r)
     S, idx = m._nn(fl)
     aff = m.affinity(fl, S, idx)
-    R[u] = (np.clip(m.nivel(fl) + aff, .5, 5), aff, m.because(fl, 3, S, idx), watched_slugs(u, films))
+    R[u] = (np.clip(m.nivel(fl) + aff, .5, 5), aff, explicaciones.parecidas(m, fl, 3, S, idx), watched_slugs(u, films))
 pp = couple_score(R[A][0], R[B][0])
 fa, fb = R[A][1], R[B][1]
 fp = (fa + fb) / 2 - 0.5 * np.abs(fa - fb)

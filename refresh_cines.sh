@@ -8,6 +8,7 @@
 set -e
 D=$(cd "$(dirname "$0")" && pwd)
 cd /tmp
+pip install -q onnxruntime==1.24.4 tokenizers==0.22.2 2>/dev/null || echo "aviso: sin dependencias semánticas"
 A=lesmess4; B=raquelalonso22
 REGEN=0
 if python3 -I $D/firma_modelos.py comprobar; then
@@ -19,7 +20,15 @@ else
   python3 -I $D/recommend.py $A $B --top 1 >/dev/null
   python3 -I $D/build_web.py
   python3 -I $D/build_lookup.py
+elif ! python3 -I $D/firma_modelos.py comprobar_expl; then
+  # Solo cambió «Os recuerda a» (activar/revertir RRF o su configuración): mismas notas y fecha de referencia, sin foto.
+  echo "== cambio en «Os recuerda a»: se regeneran recomendaciones y buscador"
+  python3 -I $D/recommend.py $A $B --top 1 >/dev/null
+  python3 -I $D/build_web.py
+  python3 -I $D/build_lookup.py
 fi
+# Vectores e5 de películas nuevas (cartelera). Si falla, «Os recuerda a» usa el KNN tradicional; no bloquea nada.
+python3 -I $D/semantica/vectores.py actualizar || echo "aviso: falló semantica/vectores.py (se sigue sin vectores nuevos)"
 python3 -I $D/sesiones.py
 python3 -I $D/cines.py
 python3 -I $D/build_cines.py

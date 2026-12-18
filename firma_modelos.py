@@ -11,7 +11,9 @@ Cualquier discrepancia (o ausencia) hace que el siguiente diario regenere todo: 
   python3 firma_modelos.py hoy         -> hoy (Madrid)
   python3 firma_modelos.py marcar_web  -> escribe la firma actual en la web (tras generar todos sus archivos)
   python3 firma_modelos.py registrar   -> escribe la firma actual en motor (tras la foto de seguimiento)
-La firma cambia si cambia model.py o la versión activa/sombra de algún usuario (data/modelos.json): despliegue o reversión."""
+La firma cambia si cambia model.py o la versión activa/sombra de algún usuario (data/modelos.json): despliegue o reversión.
+  python3 firma_modelos.py comprobar_expl -> 0 si la web publicada tiene la firma de «Os recuerda a» actual (firma_expl)
+La firma de «Os recuerda a» se guarda aparte (campo explicaciones) y NO entra en comprobar: cambiarla no genera foto de seguimiento."""
 import os, sys, json, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import model
@@ -23,13 +25,30 @@ def firma():
     return {'model_py': hashlib.sha1(open(os.path.join(model.BASE, 'model.py'), 'rb').read()).hexdigest()[:10],
             'activo': m['activo'], 'sombra': m['sombra']}
 
+def firma_expl():
+    """Firma de «Os recuerda a» (no afecta a las notas): modo de data/funciones.json y, si es "rrf", el código y la
+    configuración semántica (modelo, revisión, media fija del centrado). Si cambia, el diario regenera recomendaciones
+    y buscador (sin foto de seguimiento: las predicciones son las mismas). Cambiar "recuerda" a "knn" = revertir."""
+    try:
+        sys.path.insert(0, os.path.join(model.BASE, 'semantica')); import explicaciones
+        c = explicaciones.config()
+        if c['recuerda'] != 'rrf': return 'knn'
+        h = hashlib.sha1(json.dumps(c, sort_keys=True).encode())
+        for rel in ('explicaciones.py', 'semantica/e5.py', 'data/vectores/e5C/meta.json'):
+            p = os.path.join(model.BASE, rel)
+            if os.path.exists(p):
+                with open(p, 'rb') as fh: h.update(fh.read())
+        return 'rrf-' + h.hexdigest()[:10]
+    except Exception as e:
+        return f'error-{type(e).__name__}'
+
 def publicada(p=PUB):
     try:
         with open(p) as fh: return json.load(fh)
     except Exception: return {}
 
 def _guardar(p):
-    f = firma(); f['fecha_referencia'] = model.hoy_madrid().strftime('%Y-%m-%d')
+    f = firma(); f['fecha_referencia'] = model.hoy_madrid().strftime('%Y-%m-%d'); f['explicaciones'] = firma_expl()
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w') as fh: json.dump(f, fh, ensure_ascii=False, indent=1, sort_keys=True)
     return f
@@ -45,6 +64,10 @@ if __name__ == '__main__':
         if not mal and mw != mp: mal.append(f'fecha de referencia distinta: web {mw}, motor {mp}')
         if mal: print(f'firma de modelos distinta de la actual {json.dumps(f, sort_keys=True)} en ' + '; '.join(mal), file=sys.stderr)
         sys.exit(1 if mal else 0)
+    elif cmd == 'comprobar_expl':   # 0 si la web publicada tiene la firma de «Os recuerda a» actual
+        x, f = publicada(WEB).get('explicaciones'), firma_expl()
+        if x != f: print(f'firma de «Os recuerda a» publicada {x} ≠ actual {f}', file=sys.stderr)
+        sys.exit(0 if x == f else 1)
     elif cmd == 'fecha':
         print(publicada().get('fecha_referencia') or model.hoy_madrid().strftime('%Y-%m-%d'))
     elif cmd == 'hoy':

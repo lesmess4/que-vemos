@@ -4,6 +4,7 @@ set -e
 D=$(cd "$(dirname "$0")" && pwd)
 cd /tmp
 pip install -q scikit-learn pandas tabulate pillow 2>/dev/null || true
+pip install -q onnxruntime==1.24.4 tokenizers==0.22.2 2>/dev/null || echo "aviso: sin dependencias semánticas («Os recuerda a» usará el KNN tradicional)"
 A=lesmess4; B=raquelalonso22
 # Misma fecha de referencia para todas las predicciones de esta ejecución (y para las diarias hasta la próxima)
 export MODELO_T_REF=$(python3 -I $D/firma_modelos.py hoy)
@@ -12,6 +13,8 @@ python3 -I $D/seguimiento/evaluar.py || echo "aviso: falló seguimiento/evaluar.
 python3 -I $D/pool.py $A $B 2>&1 | grep -v '^[0-9]*/' || true
 python3 -I $D/validate.py $A >/dev/null; python3 -I $D/validate.py $B >/dev/null
 python3 -I $D/estrenos_plat.py
+# Vectores e5: nuevas + revisión de 1/4 del catálogo. Si falla, «Os recuerda a» usa el KNN tradicional; no bloquea nada.
+python3 -I $D/semantica/vectores.py actualizar --semanal || echo "aviso: falló semantica/vectores.py (se sigue con los vectores anteriores)"
 python3 -I $D/recommend.py $A $B --top 1 >/dev/null
 python3 -I $D/streaming.py $([ -z "$QUICK" ] && echo --refresh)
 python3 -I $D/novedades.py
