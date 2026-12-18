@@ -1,4 +1,4 @@
-== diario 2026-12-18 12:22:13 UTC
+== diario 2026-12-18 12:24:56 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
@@ -6,6 +6,25 @@
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
    200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-18/
-/home/runner/work/que-vemos/que-vemos/motor/refresh_cines.sh: line 23: syntax error near unexpected token `elif'
-== FALLO en refresh_cines.sh (código 2); no se publica
-== fin 12:22:25 código 2
+firma de «Os recuerda a» publicada None ≠ actual rrf-177f3cfe37
+== cambio en «Os recuerda a»: se regeneran recomendaciones y buscador
+7625 vistas por A/B: 285 196 secuelas pendientes A/B: 415 422
+10155
+vectores e5C: revisadas 0, codificadas 0, sin texto 0, fallos de descarga 0, total con vector 9960, 0 s, RAM pico 92 MB
+29 películas en 7 cines; 29 enlazadas con TMDB; 10 con sesiones en VOSE; 0 sin enlazar: []
+160 en cartelera; 156 enlazadas con Letterboxd
+29 pelis en cartelera; 5 sin media fiable
+pendientes 21
+10129
+pendientes 1
+10129 7710 con tráiler
+recs.json 7625 7396 carteles 7520 fotogramas 6590 tráileres 21 novedades
+lookup.json 10155 9535 carteles 9364 fotogramas 7677 tráileres 65 novedades
+cines.json 29 26 carteles 29 fotogramas 26 tráileres 0 novedades
+sinopsis 9916
+firma marcada en la web {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-17', 'explicaciones': 'rrf-177f3cfe37'}
+seguimiento/foto: diaria {'lesmess4': 1, 'raquelalonso22': 1}
+OK
+site OK
+web publicada
+== fin 12:25:43 código 0
