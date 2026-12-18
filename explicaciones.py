@@ -8,7 +8,9 @@ Modo según data/funciones.json → "recuerda":
       El rango semántico solo cuenta si coseno ≥ 0,131 (abstención: p95).
     - mismo director: si entre los 3 primeros vecinos tradicionales hay una que os gustó del mismo director con
       similitud tradicional > 0,12, va la primera.
-    - reglas "v2" (propuesta, no activa por defecto), «evidencia de los dos sistemas o una fuerte»:
+    - reglas "intermedia" (ACTIVA, elegida por Adrián el 18-dic): como v1, pero una cita sin apoyo tradicional
+      (similitud ≤ 0,12) necesita coseno ≥ 0,227 (p99,5) en vez de 0,20. Sin la condición de director/actor de v2.
+    - reglas "v2" (propuesta, no activa), «evidencia de los dos sistemas o una fuerte»:
       una cita sin apoyo semántico (coseno < 0,131) necesita compartir director o actor (las temáticas/géneros genéricos
       no bastan); una cita sin apoyo tradicional (similitud ≤ 0,12) necesita coseno ≥ 0,227 (p99,5 de pares aleatorios).
   Fallos: sin vectores (o error) → modo "knn" para todo; sin vector de una película → esa película usa solo el rango
@@ -75,7 +77,7 @@ def _rrf(m, films, k, S, idx, V, reglas, detalle):
         di, ai = set(f.get('directors') or []), set((f.get('actors') or [])[:6])
         def vale(j):
             if not g[j]: return False
-            if not (S[i, j] > S_MIN or C[i, j] >= TAU_CITA): return False
+            if not (S[i, j] > S_MIN or C[i, j] >= (TAU_SOLO_SEM_V2 if reglas == 'intermedia' else TAU_CITA)): return False
             if reglas == 'v2':
                 if C[i, j] < TAU_ABST and not (di & dirs[j] or ai & acts[j]): return False
                 if S[i, j] <= S_MIN and C[i, j] < TAU_SOLO_SEM_V2: return False
