@@ -1,4 +1,4 @@
-== diario 2026-12-18 12:24:56 UTC
+== diario 2026-12-18 14:25:45 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
@@ -6,17 +6,14 @@
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
    200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-18/
-firma de «Os recuerda a» publicada None ≠ actual rrf-177f3cfe37
-== cambio en «Os recuerda a»: se regeneran recomendaciones y buscador
-7625 vistas por A/B: 285 196 secuelas pendientes A/B: 415 422
-10155
-vectores e5C: revisadas 0, codificadas 0, sin texto 0, fallos de descarga 0, total con vector 9960, 0 s, RAM pico 92 MB
+[0;93m2026-12-18 14:25:56.329506153 [W:onnxruntime:Default, device_discovery.cc:132 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename ""5620e0c7-8062-4dce-aeb7-520c7ef76171"" dit not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+vectores e5C: revisadas 1, codificadas 1, sin texto 0, fallos de descarga 0, total con vector 9961, 2 s, RAM pico 526 MB
 29 películas en 7 cines; 29 enlazadas con TMDB; 10 con sesiones en VOSE; 0 sin enlazar: []
 160 en cartelera; 156 enlazadas con Letterboxd
 29 pelis en cartelera; 5 sin media fiable
-pendientes 21
+pendientes 20
 10129
-pendientes 1
+pendientes 0
 10129 7710 con tráiler
 recs.json 7625 7396 carteles 7520 fotogramas 6590 tráileres 21 novedades
 lookup.json 10155 9535 carteles 9364 fotogramas 7677 tráileres 65 novedades
@@ -27,4 +24,4 @@ seguimiento/foto: diaria {'lesmess4': 1, 'raquelalonso22': 1}
 OK
 site OK
 web publicada
-== fin 12:25:43 código 0
+== fin 14:26:13 código 0
