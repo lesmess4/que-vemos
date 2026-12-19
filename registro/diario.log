@@ -1,14 +1,13 @@
-== diario 2026-12-18 14:25:45 UTC
+== diario 2026-12-19 13:36:19 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
    200 https://letterboxd.com/film/parasite-2019/
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
-   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-18/
-[0;93m2026-12-18 14:25:56.329506153 [W:onnxruntime:Default, device_discovery.cc:132 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename ""5620e0c7-8062-4dce-aeb7-520c7ef76171"" dit not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-vectores e5C: revisadas 1, codificadas 1, sin texto 0, fallos de descarga 0, total con vector 9961, 2 s, RAM pico 526 MB
-29 películas en 7 cines; 29 enlazadas con TMDB; 10 con sesiones en VOSE; 0 sin enlazar: []
+   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-19/
+vectores e5C: revisadas 0, codificadas 0, sin texto 0, fallos de descarga 0, total con vector 9961, 0 s, RAM pico 92 MB
+30 películas en 7 cines; 29 enlazadas con TMDB; 10 con sesiones en VOSE; 1 sin enlazar: ['Royal Ballet: El cascanueces']
 160 en cartelera; 156 enlazadas con Letterboxd
 29 pelis en cartelera; 5 sin media fiable
 pendientes 20
@@ -20,8 +19,8 @@ lookup.json 10155 9535 carteles 9364 fotogramas 7677 tráileres 65 novedades
 cines.json 29 26 carteles 29 fotogramas 26 tráileres 0 novedades
 sinopsis 9916
 firma marcada en la web {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-17', 'explicaciones': 'rrf-177f3cfe37'}
-seguimiento/foto: diaria {'lesmess4': 1, 'raquelalonso22': 1}
+seguimiento/foto: diaria {'lesmess4': 0, 'raquelalonso22': 0}
 OK
 site OK
 web publicada
-== fin 14:26:13 código 0
+== fin 13:36:56 código 0
