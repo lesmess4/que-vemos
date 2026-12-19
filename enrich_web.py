@@ -14,6 +14,34 @@ pp = json.load(open(D('poster_paths.json'))) if os.path.exists(D('poster_paths.j
 de = json.load(open(D('details_es.json'))) if os.path.exists(D('details_es.json')) else {}
 tr = json.load(open(D('trailers.json'))) if os.path.exists(D('trailers.json')) else {}
 nov = json.load(open(D('novedades.json'))) if os.path.exists(D('novedades.json')) else {}
+# Referencias de «Os recuerda a»: 'ra'/'rb' (y 'ka'/'kb' en lookup) son «Título (nota)». Se resuelven a la peli vista
+# por (título, nota) entre las notas de esa persona; si hay más de una candidata, queda sin resolver (la web muestra el texto).
+# 'ia'/'ib' = índices en web/refs.json alineados con cada referencia (-1 = sin resolver). refs.json solo lleva slug, título,
+# año y cartel de pelis ya citadas (vuestras notas ya están en el propio texto de la referencia).
+import re
+A, B = 'lesmess4', 'raquelalonso22'
+_cand = {}
+for u in (A, B):
+    m = {}
+    for f, x in zip(*(lambda r: (r.film, r.Rating))(model.load_ratings(u, films))):
+        m.setdefault((f['name'], f'{x:g}'), set()).add(f['slug'])
+    _cand[u] = m
+bys = {f['slug']: f for f in films.values()}
+tes = json.load(open(D('titles_es.json'))) if os.path.exists(D('titles_es.json')) else {}
+REF, RIX = [], {}
+_rx = re.compile(r'(.+?) \((\d(?:\.\d)?)\)(?:, |$)')
+def _idx(texto, u):
+    out = []
+    for t, x in _rx.findall(texto or ''):
+        ss = _cand[u].get((t, x)) or set()
+        if len(ss) != 1: out.append(-1); continue
+        sl = next(iter(ss))
+        if sl not in RIX:
+            f = bys[sl]; tt = str(f.get('tmdb') or '')
+            te = tes.get(sl) or tes.get(tt) or ''
+            RIX[sl] = len(REF); REF.append([sl, f['name'], f.get('year'), (pp.get(tt) or '') if tt else '', te if te and te != f['name'] else ''])
+        out.append(RIX[sl])
+    return out
 sin = {}
 for fn in ('recs.json', 'lookup.json', 'cines.json'):
     p = os.path.join(W, fn)
@@ -31,10 +59,17 @@ for fn in ('recs.json', 'lookup.json', 'cines.json'):
         if r['u'] in cc: r['cc'] = 1
         else: r.pop('cc', None)
         r.pop('nv', None)
+        for k, i, u in (('ra', 'ia', A), ('rb', 'ib', B), ('ka', 'ia', A), ('kb', 'ib', B)):
+            if k in r:
+                ix = _idx(r[k], u)
+                if any(v >= 0 for v in ix): r[i] = ix
+                else: r.pop(i, None)
         if t and t in nov and fn != 'cines.json':
             last = max(nov[t].values())
             r['nv'] = [last, sorted(p for p, dd in nov[t].items() if dd == last)]
     json.dump(rs, open(p, 'w'), ensure_ascii=False, separators=(',', ':'))
     print(fn, len(rs), sum(1 for r in rs if r['pp']), 'carteles', sum(1 for r in rs if r['bp']), 'fotogramas', sum(1 for r in rs if r.get('tr')), 'tráileres', sum(1 for r in rs if r.get('nv')), 'novedades')
+json.dump({'v': 1, 'f': REF}, open(os.path.join(W, 'refs.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+print('refs', len(REF))
 json.dump(sin, open(os.path.join(W, 'sinopsis.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('sinopsis', len(sin))
