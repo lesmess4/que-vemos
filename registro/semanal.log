@@ -1,37 +1,44 @@
-== semanal 2026-12-16 07:19:56 UTC
+== semanal 2026-12-20 12:00:44 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
    200 https://letterboxd.com/film/parasite-2019/
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
-   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-16/
+   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-20/
 aviso: lesmess4 films HTTP Error 403: Forbidden
-lesmess4: +0 vistas, +0 notas, 0 notas cambiadas, +0 en watchlist
+lesmess4: +1 vistas, +1 notas, 0 notas cambiadas, +1 en watchlist
 aviso: raquelalonso22 films HTTP Error 403: Forbidden
-raquelalonso22: +2 vistas, +2 notas, 0 notas cambiadas, +1 en watchlist
+raquelalonso22: +1 vistas, +1 notas, 1 notas cambiadas, +0 en watchlist
+seguimiento/evaluar: {'lesmess4': {'nuevas': 1, 'estricta': 0, 'ampliada': 1, 'excluida': 0, 'reclasificadas': 0, 'cambios_nota': 0, 'vistas_sin_nota_pendientes': 0}, 'raquelalonso22': {'nuevas': 1, 'estricta': 1, 'ampliada': 0, 'excluida': 0, 'reclasificadas': 0, 'cambios_nota': 0, 'vistas_sin_nota_pendientes': 0}}
 conservadas 1694 pelis de páginas fallidas
-692 páginas, 172 directores, 10090 candidatas
-26 nuevas consultadas; 11 enlazadas; 295 en total
-10125 pelis con datos; 4944 en alguna plataforma de suscripción
-24 llegadas nuevas; 65 pelis con novedades en las últimas 3 semanas
-10125 pelis revisadas; 611 son secuelas
-36 películas en 7 cines; 35 enlazadas con TMDB; 13 con sesiones en VOSE; 1 sin enlazar: ['Dos + dos']
-164 en cartelera; 160 enlazadas con Letterboxd
-10125
-9579 pósters; 12 nuevos en mosaicos [386]
-7644 vistas por A/B: 286 196 secuelas pendientes A/B: 418 426
-10152
-35 pelis en cartelera; 4 sin media fiable
-pendientes 29
-10125
-pendientes 9
-10125 7707 con tráiler
-recs.json 7644 7415 carteles 7539 fotogramas 6608 tráileres 21 novedades
-lookup.json 10152 9535 carteles 9361 fotogramas 7675 tráileres 65 novedades
-cines.json 35 35 carteles 34 fotogramas 32 tráileres 0 novedades
-sinopsis 9912
-OK 2026-12-16
+692 páginas, 172 directores, 10091 candidatas
+25/27
+46 nuevas consultadas; 29 enlazadas; 324 en total
+[0;93m2026-12-20 12:02:52.975539471 [W:onnxruntime:Default, device_discovery.cc:132 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename ""5620e0c7-8062-4dce-aeb7-520c7ef76171"" dit not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+vectores e5C: revisadas 2534, codificadas 40, sin texto 0, fallos de descarga 0, total con vector 9989, 85 s, RAM pico 536 MB
+10157 pelis con datos; 5009 en alguna plataforma de suscripción
+130 llegadas nuevas; 189 pelis con novedades en las últimas 3 semanas
+10157 pelis revisadas; 616 son secuelas
+30 películas en 7 cines; 29 enlazadas con TMDB; 10 con sesiones en VOSE; 1 sin enlazar: ['Royal Ballet: El cascanueces']
+160 en cartelera; 156 enlazadas con Letterboxd
+10157
+9609 pósters; 30 nuevos en mosaicos [387, 388]
+7627 vistas por A/B: 285 196 secuelas pendientes A/B: 416 423
+10184
+29 pelis en cartelera; 5 sin media fiable
+pendientes 48
+10157
+pendientes 28
+10157 7731 con tráiler
+recs.json 7627 7398 carteles 7522 fotogramas 6592 tráileres 129 novedades
+lookup.json 10184 9565 carteles 9393 fotogramas 7699 tráileres 189 novedades
+cines.json 29 29 carteles 29 fotogramas 26 tráileres 0 novedades
+sinopsis 9944
+firma marcada en la web {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-20', 'explicaciones': 'rrf-177f3cfe37'}
+seguimiento/foto: semanal {'lesmess4': 9805, 'raquelalonso22': 9899}
+firma registrada en motor {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-20', 'explicaciones': 'rrf-177f3cfe37'}
+OK 2026-12-20
 site OK
 web publicada
-== fin 07:26:46 código 0
+== fin 12:09:05 código 0
