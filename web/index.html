@@ -138,6 +138,7 @@ h1,h2,h3{font-weight:400;text-wrap:balance}
 .refs .poster{outline:1px solid #ffffff12}
 .refs .rt{display:block;font:20px/1.03 var(--ser);margin-top:8px;overflow-wrap:anywhere}
 .refs .rm{display:block;font:10px var(--mono);margin-top:6px}
+.refs .nfx{display:block;font:9px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#8a8178;margin-top:4px}
 .refs .tx{border:1px dashed #504841;padding:10px;font:italic 18px/1.1 var(--ser)}
 .who-l{display:block;font:11px var(--mono);letter-spacing:1.5px;text-transform:uppercase;margin:0 0 8px}
 .cast{display:flex;flex-wrap:wrap;gap:6px;margin:0}
@@ -326,7 +327,7 @@ const pcol=x=>PC[pn(x)]||'#b5ada4';
 const prov=x=>`<span class="prov" style="--pc:${pcol(x)}">${esc(pn(x))}</span>`;
 const pip=x=>`<span class="pip" style="--pc:${pcol(x)}" role="img" aria-label="${esc(pn(x))}" title="${esc(pn(x))}"></span>`;
 const NAME={p:'Los dos',a:'Adrián',b:'Raquel'};
-let EXT=false,sec='casa',DC=[],Z=new Set(),LR=[],lastSpin=-1,D=[],mode='p',shown=50,P=new Set(),X=new Set(),G=new Set(),cur=null,SIN=null,REFS=null,LK=null,LKP=null;
+let EXT=false,sec='casa',DC=[],Z=new Set(),LR=[],lastSpin=-1,D=[],mode='p',shown=50,P=new Set(),X=new Set(),G=new Set(),cur=null,SIN=null,REFS=null,RID=null,LK=null,LKP=null;
 const st=(()=>{try{return JSON.parse(localStorage.getItem('qvn')||'{}')}catch(e){return{}}})();
 const V=st.v||{};
 const VALS=['q','y0','y1','mx','s','w'],CHK=['wl','doc','hate','seq','disc','cc'];
@@ -471,9 +472,15 @@ const AFX={
  a:'Cuánto se aparta tu nota prevista de tu base personal: la nota que sueles poner a películas con esa media en Letterboxd. Se estima con tus 20 películas vistas más parecidas.',
  b:'Cuánto se aparta la nota prevista de Raquel de su base personal: la nota que suele poner a películas con esa media en Letterboxd, ya ajustada a cómo puntúa últimamente. Se estima con sus 20 películas vistas más parecidas.',
  p:'Combina las afinidades de los dos (la media, restando la mitad de la diferencia, para premiar lo que os gusta a ambos). Cada afinidad es cuánto se aparta la nota prevista de la base personal, la que soléis poner a películas con esa media en Letterboxd.'};
+/* Referencia → entrada de refs.json solo si todo cuadra: misma huella que el registro (mismo cálculo de datos),
+   índices alineados con el texto y mismo título. Si algo no cuadra (cachés de días distintos), se queda en texto. */
+function refOf(r,ix,n,k,t){
+ if(!REFS||!RID||r.ir!==RID||!Array.isArray(ix)||ix.length!==n)return null;
+ const i=ix[k];if(!Number.isInteger(i)||i<0||i>=REFS.length)return null;
+ const f=REFS[i];return Array.isArray(f)&&typeof f[0]==='string'&&f[1]===t?f:null}
 function refBlock(r){
  const groups=[];
- const one=(who,txt,ix)=>{const it=titles(txt).map(([t,x],k)=>{const i=ix&&REFS?ix[k]:-1,f=i>=0&&REFS[i]?REFS[i]:null;return {t,x,f}}).filter(o=>!(o.f&&(o.f[0]===r.u||visited.has(o.f[0]))));
+ const one=(who,txt,ix)=>{const tt=titles(txt);const it=tt.map(([t,x],k)=>({t,x,f:refOf(r,ix,tt.length,k,t)})).filter(o=>!(o.f&&(o.f[0]===r.u||visited.has(o.f[0]))));
   if(it.length)groups.push([who,it])};
  if(mode!=='b')one('a',r.ra||r.ka,r.ia);
  if(mode!=='a')one('b',r.rb||r.kb,r.ib);
@@ -483,6 +490,7 @@ function refBlock(r){
    const nota=`<span class="rm ${w==='a'?'ca':'cb'}">${w==='a'?'Adrián':'Raquel'} ${nf(+o.x)}</span>`;
    if(!o.f)return `<div><span class="tx">${esc(o.t)}</span>${nota}</div>`;
    const pr={pp:o.f[3],t:o.f[1],te:o.f[4],y:o.f[2]};
+   if(o.f[5]!==1)return `<div class="nf">${poster(pr,'w185')}<span class="rt">${esc(o.f[4]||o.f[1])}</span>${nota}<span class="nfx">Sin ficha en la app</span></div>`;
    return `<button type="button" data-ref="${esc(o.f[0])}" aria-label="${esc(o.f[4]||o.f[1])}, ${w==='a'?'Adrián':'Raquel'} le puso ${nf(+o.x)}">${poster(pr,'w185')}<span class="rt">${esc(o.f[4]||o.f[1])}</span>${nota}</button>`}).join('')}</div>`).join('')}</div>`;
 }
 function pageFilm(r){
@@ -667,11 +675,13 @@ document.addEventListener('click',e=>{
  const c=t.closest('[data-i]');if(c&&route==='home'&&!c.closest('dialog')){const r=LR[+c.dataset.i];if(r)go('film',r);return}
  const x=t.closest('[data-close]');if(x)x.closest('dialog').close();
 });
+/* enganche solo para las pruebas automáticas (?qvtest): lectura del estado interno */
+if(/[?&]qvtest\b/.test(location.search))window.__qv={get D(){return D},get LK(){return LK},get REFS(){return REFS},get route(){return route},get cur(){return cur},loadLK,refOf,titles,go};
 /* ---------- arranque ---------- */
 $('kick').textContent='Esta noche · '+new Date().toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}).replace(/[.,]/g,'');
 try{history.replaceState({qv:0},'')}catch(e){NOH=true}
 const probe=(u,ms)=>new Promise(res=>{if(!u)return res(false);const i=new Image(),t=setTimeout(()=>res(false),ms);i.onload=()=>{clearTimeout(t);res(true)};i.onerror=()=>{clearTimeout(t);res(false)};i.src='https://image.tmdb.org/t/p/w92'+u});
-fetch('refs.json').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.v===1&&Array.isArray(d.f)){REFS=d.f;if(route==='film'&&cur)pageFilm(cur)}}).catch(()=>{});
+fetch('refs.json').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.v===2&&typeof d.id==='string'&&Array.isArray(d.f)){REFS=d.f;RID=d.id;if(route==='film'&&cur)pageFilm(cur)}}).catch(()=>{});
 fetch('recs.json').then(r=>r.json()).then(async d=>{
  D=d;NOV0=d.reduce((m,r)=>r.nv&&r.nv[0]>m?r.nv[0]:m,'');const u0=(d.find(r=>r.pp)||{}).pp;EXT=/github\.io$/.test(location.hostname)||await probe(u0,2500);
  if(!EXT)probe(u0,20000).then(ok=>{if(ok&&!EXT){EXT=true;render()}});

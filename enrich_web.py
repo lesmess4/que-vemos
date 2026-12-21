@@ -17,8 +17,10 @@ nov = json.load(open(D('novedades.json'))) if os.path.exists(D('novedades.json')
 # Referencias de «Os recuerda a»: 'ra'/'rb' (y 'ka'/'kb' en lookup) son «Título (nota)». Se resuelven a la peli vista
 # por (título, nota) entre las notas de esa persona; si hay más de una candidata, queda sin resolver (la web muestra el texto).
 # 'ia'/'ib' = índices en web/refs.json alineados con cada referencia (-1 = sin resolver). refs.json solo lleva slug, título,
-# año y cartel de pelis ya citadas (vuestras notas ya están en el propio texto de la referencia).
-import re
+# año, cartel, título ES y si tiene ficha en la web (1/0) de pelis ya citadas (vuestras notas ya están en el propio texto).
+# Protección ante cachés desincronizadas: 'ir' en cada registro con índices = huella de la lista de refs.json ('id');
+# la web solo usa los índices si coinciden, y además comprueba que el título de la entrada es el de la referencia.
+import re, hashlib
 A, B = 'lesmess4', 'raquelalonso22'
 _cand = {}
 for u in (A, B):
@@ -42,7 +44,11 @@ def _idx(texto, u):
             RIX[sl] = len(REF); REF.append([sl, f['name'], f.get('year'), (pp.get(tt) or '') if tt else '', te if te and te != f['name'] else ''])
         out.append(RIX[sl])
     return out
-sin = {}
+# Pelis con ficha abrible desde una referencia (la web las busca en recs.json y lookup.json)
+FICHA = set()
+for fn in ('recs.json', 'lookup.json'):
+    if os.path.exists(os.path.join(W, fn)): FICHA |= {r['u'] for r in json.load(open(os.path.join(W, fn)))}
+sin, CON_IX, SAL = {}, [], []
 for fn in ('recs.json', 'lookup.json', 'cines.json'):
     p = os.path.join(W, fn)
     if not os.path.exists(p): continue
@@ -64,12 +70,18 @@ for fn in ('recs.json', 'lookup.json', 'cines.json'):
                 ix = _idx(r[k], u)
                 if any(v >= 0 for v in ix): r[i] = ix
                 else: r.pop(i, None)
+        r.pop('ir', None)
+        if 'ia' in r or 'ib' in r: CON_IX.append(r)
         if t and t in nov and fn != 'cines.json':
             last = max(nov[t].values())
             r['nv'] = [last, sorted(p for p, dd in nov[t].items() if dd == last)]
-    json.dump(rs, open(p, 'w'), ensure_ascii=False, separators=(',', ':'))
+    SAL.append((p, rs))
     print(fn, len(rs), sum(1 for r in rs if r['pp']), 'carteles', sum(1 for r in rs if r['bp']), 'fotogramas', sum(1 for r in rs if r.get('tr')), 'tráileres', sum(1 for r in rs if r.get('nv')), 'novedades')
-json.dump({'v': 1, 'f': REF}, open(os.path.join(W, 'refs.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
-print('refs', len(REF))
+for e in REF: e.append(1 if e[0] in FICHA else 0)
+RID = hashlib.sha1(json.dumps(REF, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()[:10]
+for r in CON_IX: r['ir'] = RID
+for p, rs in SAL: json.dump(rs, open(p, 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'v': 2, 'id': RID, 'f': REF}, open(os.path.join(W, 'refs.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+print('refs', len(REF), 'sin ficha', sum(1 for e in REF if not e[5]), 'huella', RID)
 json.dump(sin, open(os.path.join(W, 'sinopsis.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print('sinopsis', len(sin))
