@@ -1,6 +1,7 @@
 {
  "conocidas": {
   "lesmess4": [
+   "1003596",
    "100402",
    "1005331",
    "101299",
@@ -386,6 +387,7 @@
    "lb:wandavision"
   ],
   "raquelalonso22": [
+   "1003596",
    "1005331",
    "1005681",
    "1008003",
@@ -676,6 +678,27 @@
   {
    "fecha": "2026-12-17T08:44",
    "primera_ejecucion": true
+  },
+  {
+   "fecha": "2026-12-20T12:01",
+   "lesmess4": {
+    "nuevas": 1,
+    "estricta": 0,
+    "ampliada": 1,
+    "excluida": 0,
+    "reclasificadas": 0,
+    "cambios_nota": 0,
+    "vistas_sin_nota_pendientes": 0
+   },
+   "raquelalonso22": {
+    "nuevas": 1,
+    "estricta": 1,
+    "ampliada": 0,
+    "excluida": 0,
+    "reclasificadas": 0,
+    "cambios_nota": 0,
+    "vistas_sin_nota_pendientes": 0
+   }
   }
  ],
  "fotos": [
@@ -766,6 +789,33 @@
    "n_pred": {
     "lesmess4": 1,
     "raquelalonso22": 1
+   },
+   "sombras": {
+    "raquelalonso22": [
+     "v2-knn20+e1i182",
+     "v2-knn20"
+    ]
+   }
+  },
+  {
+   "foto": "2026-12-20-semanal",
+   "fecha": "2026-12-20T12:08",
+   "modo": "semanal",
+   "version": {
+    "lesmess4": "v2-knn20+sc",
+    "raquelalonso22": "v2-knn20+e1i182+sc"
+   },
+   "hash_modelo": {
+    "lesmess4": "9fd93951c4",
+    "raquelalonso22": "8050350011"
+   },
+   "n_entreno": {
+    "lesmess4": 384,
+    "raquelalonso22": 285
+   },
+   "n_pred": {
+    "lesmess4": 9805,
+    "raquelalonso22": 9899
    },
    "sombras": {
     "raquelalonso22": [
