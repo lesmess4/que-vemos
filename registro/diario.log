@@ -1,26 +1,27 @@
-== diario 2026-12-19 13:36:19 UTC
+== diario 2026-12-21 06:41:35 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
    200 https://letterboxd.com/film/parasite-2019/
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
-   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-19/
-vectores e5C: revisadas 0, codificadas 0, sin texto 0, fallos de descarga 0, total con vector 9961, 0 s, RAM pico 92 MB
-30 películas en 7 cines; 29 enlazadas con TMDB; 10 con sesiones en VOSE; 1 sin enlazar: ['Royal Ballet: El cascanueces']
+   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-21/
+vectores e5C: revisadas 0, codificadas 0, sin texto 0, fallos de descarga 0, total con vector 9989, 0 s, RAM pico 92 MB
+30 películas en 7 cines; 29 enlazadas con TMDB; 12 con sesiones en VOSE; 1 sin enlazar: ['Royal Ballet: El cascanueces']
 160 en cartelera; 156 enlazadas con Letterboxd
 29 pelis en cartelera; 5 sin media fiable
 pendientes 20
-10129
+10157
 pendientes 0
-10129 7710 con tráiler
-recs.json 7625 7396 carteles 7520 fotogramas 6590 tráileres 21 novedades
-lookup.json 10155 9535 carteles 9364 fotogramas 7677 tráileres 65 novedades
-cines.json 29 26 carteles 29 fotogramas 26 tráileres 0 novedades
-sinopsis 9916
-firma marcada en la web {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-17', 'explicaciones': 'rrf-177f3cfe37'}
+10157 7731 con tráiler
+recs.json 7627 7398 carteles 7522 fotogramas 6592 tráileres 129 novedades
+lookup.json 10184 9565 carteles 9393 fotogramas 7699 tráileres 189 novedades
+cines.json 29 29 carteles 29 fotogramas 26 tráileres 0 novedades
+refs 245 sin ficha 8 huella 3fa3293771
+sinopsis 9944
+firma marcada en la web {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-20', 'explicaciones': 'rrf-177f3cfe37'}
 seguimiento/foto: diaria {'lesmess4': 0, 'raquelalonso22': 0}
 OK
 site OK
 web publicada
-== fin 13:36:56 código 0
+== fin 06:42:17 código 0
