@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#12100e;--ink:#f0e9da;--dim:#b5ada4;--mute:#8d857c;--line:#39342f;--red:#c93f24;--redt:#e46543;--a:#a98bff;--at:#b399ff;--b:#7fd4f5;--bt:#86d8fa;--ser:'Instrument Serif','Times New Roman',serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--sans:'IBM Plex Sans',system-ui,sans-serif;--pad:5%}
+:root{--bg:#12100e;--ink:#f0e9da;--dim:#b5ada4;--mute:#8d857c;--line:#39342f;--red:#c93f24;--redt:#e46543;--a:#a98bff;--at:#b399ff;--b:#7fd4f5;--bt:#86d8fa;--ser:'Instrument Serif','Times New Roman',serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--sans:'IBM Plex Sans',system-ui,sans-serif;--pad:5%;--bl:5.5556%}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#090807;color:var(--ink);font:16px/1.4 var(--sans);color-scheme:dark;-webkit-tap-highlight-color:transparent}
@@ -49,8 +49,12 @@ nav.sub button[aria-pressed=true]{border-color:var(--red)}
 nav.sub .sep{margin-left:auto}
 .tools{display:flex;gap:8px;margin:12px 0 14px}
 .tools>*{flex:1;min-width:0;border:1px solid #504841;min-height:42px;padding:8px 4px;text-align:center;font:13px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tools .fb{flex:1.28}@media(max-width:365px){.tools{gap:6px}.tools .fb{flex:1.5}.tools>*{padding:8px 2px;letter-spacing:-.2px}}
-.tools select{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23b5ada4' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 9px center;padding-right:20px;text-align-last:center}
+@media(max-width:365px){.tools{gap:6px}.tools>*{padding:8px 2px;letter-spacing:-.2px}}
+.nact{display:inline-block;min-width:18px;margin-left:7px;padding:0 5px;border-radius:9px;background:var(--ink);color:#171410;font:500 11px/18px var(--mono);text-align:center}
+.tools .dsel{position:relative;display:flex;align-items:center;justify-content:center;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23b5ada4' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 9px center;padding-right:20px}
+/* el desplegable real va encima, transparente y a 16 px: Safari en iPhone amplía la página con menos */
+.dsel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;appearance:none;-webkit-appearance:none}
+.dsel:focus-within{outline:2px solid var(--redt);outline-offset:2px}
 .tools .lot{border-color:#87412c;color:#f2b8a5}
 .tools .lot:active{background:var(--red);color:#fff}
 option{background:#201c18;color:#fff}
@@ -93,7 +97,6 @@ h1,h2,h3{font-weight:400;text-wrap:balance}
 .tags .w{color:#e9c46a}
 .actions{display:flex;gap:8px;margin:18px 0}
 .btn{flex:1;min-width:0;border:1px solid #504841;min-height:44px;padding:10px 12px;text-align:center;font:13px var(--mono);display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;color:var(--ink)}
-.feat .actions .btn{white-space:nowrap;padding:10px 6px}.feat .actions .btn.light{flex:.75}
 .btn.light{color:#171410;background:var(--ink);border-color:var(--ink)}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
 .btn.lot{border-color:#87412c;color:#f2b8a5}
@@ -108,10 +111,13 @@ h1,h2,h3{font-weight:400;text-wrap:balance}
 .card .meta{font-size:12px;letter-spacing:.1px;display:block}
 .card .tags{margin-top:3px}
 .more{display:block;margin:28px auto 0;width:100%}
-.empty{padding:24px 0}.empty h2{font:34px/1.05 var(--ser);margin:10px 0 18px}
+.empty{padding:24px 0}.empty h2{font:34px/1.05 var(--ser);margin:10px 0 18px}.empty .btn{margin:0 8px 8px 0}
 .note{font:12px/1.55 var(--mono);color:#c3b9ab;margin:6px 0 14px}
 /* cines / novedades */
-.ctl{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+/* una sola fila deslizable hasta el borde de la pantalla (--bl = --pad respecto al ancho interior) */
+.ctl{display:flex;gap:7px;margin:9px calc(var(--bl)*-1) 0;padding:3px var(--bl);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.ctl::-webkit-scrollbar{display:none}
+.ctl button{flex-shrink:0;white-space:nowrap}
 .ctl button{font:12px var(--mono);border:1px solid #564e44;border-radius:24px;padding:9px 12px;display:inline-flex;align-items:center}
 .ctl button[aria-pressed=true]{background:var(--ink);color:#171410;border-color:var(--ink)}
 .ctl button.p[aria-pressed=true]{background:var(--tint);border-color:var(--pc);color:var(--pc)}
@@ -145,6 +151,7 @@ h1,h2,h3{font-weight:400;text-wrap:balance}
 .cast button{font:13px var(--mono);border:1px solid #4a433c;border-radius:20px;padding:7px 11px}
 .cast small{margin-left:5px;font-size:10px}
 .ses .sc1{margin:0 0 14px}.ses h4{font:400 21px var(--ser);margin:0 0 6px}.ses .vd h4:after{content:' · el de Raquel';font:10px var(--mono);color:var(--bt);letter-spacing:.5px}
+.ses .vd.tu h4:after{content:' · el tuyo'}
 .ses .sd{display:grid;grid-template-columns:70px 1fr;gap:4px 10px;font:13px var(--mono)}
 .ses .sd b{font-weight:400;color:var(--dim)}.ses .sd i{font-style:normal;font-size:9px;margin-left:3px;color:#e9c46a}
 .links{display:flex;flex-wrap:wrap;gap:8px}
@@ -165,7 +172,7 @@ dialog.sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:56
 body:has(dialog[open]){overflow:hidden}
 .sheet h2{font:italic 34px var(--ser);margin:0}
 .sheet .lab,.sheet label>span{display:block;font:11px var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);margin:20px 0 9px}
-.sheet input[type=search],.sheet input[type=number],.sheet select{width:100%;border:1px solid #4a433c;padding:11px 12px;font:14px var(--mono);background:#14110f}
+.sheet input[type=search],.sheet input[type=number],.sheet select{width:100%;border:1px solid #4a433c;padding:11px 12px;font:16px var(--mono);background:#14110f}
 .sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sheet input[type=range]{width:100%;accent-color:var(--red)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -213,11 +220,12 @@ footer summary{cursor:pointer;text-align:center;text-transform:uppercase;letter-
  nav.sub button{letter-spacing:0;font-size:10px}nav.big button{font-size:clamp(20px,6.6vw,33px)}nav button+button{margin-left:4%}
  .tools>*{font-size:11px}.info h1{font-size:29px}.info h1.long{font-size:25px}.info h1.xl{font-size:22px}
  .rating strong{font-size:38px}.rating .meta{font-size:10px}.info .tag{letter-spacing:.4px;font-size:9px}
- .refs .rt{font-size:18px}.feat .actions .btn{font-size:11px}.card .tl{font-size:22px}.lead{grid-template-columns:34% 1fr}.btn{font-size:12px;padding:10px 8px}
+ .refs .rt{font-size:18px}.card .tl{font-size:22px}.lead{grid-template-columns:34% 1fr}.btn{font-size:12px;padding:10px 8px}
 }
 /* tableta y escritorio */
 @media(min-width:700px){
  .app{max-width:1000px}
+ .ctl{flex-wrap:wrap;margin:9px 0 0;padding:3px 0}
  .grid{grid-template-columns:repeat(3,1fr);gap:30px 20px}
  :root{--pad:4%}
  .feat .scene,.film .scene{aspect-ratio:2.6}
@@ -255,13 +263,13 @@ footer summary{cursor:pointer;text-align:center;text-transform:uppercase;letter-
  <nav class="sub" id="lens" aria-label="Qué ver"><button type="button" data-l="" id="l0" aria-pressed="true">Para vosotros</button><button type="button" data-l="wl" aria-pressed="false">Watchlist</button></nav>
  <div id="cctl" hidden><div class="ctl" role="group" aria-label="Ciudad"><button type="button" data-c="Valladolid" aria-pressed="true">Valladolid</button><button type="button" data-c="Salamanca" aria-pressed="false">Salamanca</button><button type="button" data-c="Burgos" aria-pressed="false">Burgos</button><button type="button" id="vo" aria-pressed="false">Solo VOSE</button></div><p class="cinfo" id="cnl"></p></div>
  <div id="nctl" hidden><div class="ctl" id="npl" role="group" aria-label="Plataformas"></div><p class="cinfo" id="ninfo"></p></div>
- <div class="tools"><button type="button" class="fb" id="fbtn" aria-haspopup="dialog">Filtros</button><select id="dur" aria-label="Duración máxima"></select><button type="button" class="lot" id="spin">Sortear</button></div>
+ <div class="tools"><button type="button" class="fb" id="fbtn" aria-haspopup="dialog">Filtros</button><span class="dsel"><span id="durt" aria-hidden="true">Duración</span><select id="dur" aria-label="Duración máxima"></select></span><button type="button" class="lot" id="spin">Sortear</button></div>
  <div class="active" id="act" hidden></div>
 </header>
 <main>
  <div id="feat" class="feat"><div class="art scene sk"></div></div>
  <div class="pad">
-  <div class="empty" id="empty" hidden><h2>Ninguna película por aquí.</h2><button type="button" class="btn" id="reset">Quitar filtros</button></div>
+  <div class="empty" id="empty" hidden><h2>Ninguna película por aquí.</h2><button type="button" class="btn light" id="addna" hidden>Incluir no disponibles</button><button type="button" class="btn" id="reset">Quitar filtros</button></div>
   <small class="section" id="gh" hidden></small>
   <ol class="grid" id="grid"><li class="sk poster"></li><li class="sk poster"></li></ol>
   <button type="button" class="btn more" id="more" hidden>Ver 50 más</button>
@@ -276,7 +284,7 @@ footer summary{cursor:pointer;text-align:center;text-transform:uppercase;letter-
 <dialog class="sheet" id="fd" aria-labelledby="fdt">
  <div class="row"><h2 id="fdt">Filtros</h2><button type="button" class="x" data-close aria-label="Cerrar filtros">×</button></div>
  <form id="f" onsubmit="return false">
-  <div data-ctx="casa"><span class="lab" id="lg">Plataformas que compartís</span><div class="chips" id="pl"></div></div>
+  <div data-ctx="casa"><span class="lab" id="lg">Vuestras plataformas</span><div class="chips" id="pl"></div><label class="sw" id="nal">Incluir no disponibles<input type="checkbox" id="na"></label></div>
   <div><span class="lab">Géneros</span><p class="note">Toca una vez para incluir (✓), otra para excluir (−) y otra para quitarlo.</p><div class="chips" id="gg"></div></div>
   <div data-ctx="casa"><label><span>Director o actor</span><input type="search" id="q" list="dl" autocomplete="off" placeholder="Lynch, Varda, Tilda Swinton…"></label><datalist id="dl"></datalist><button type="button" class="lnk" id="dirsbtn">Directores por descubrir ↗</button></div>
   <label><span>Duración máxima (min)</span><input type="number" id="mx" min="40" max="240" step="5" inputmode="numeric" placeholder="Sin límite"></label>
@@ -291,7 +299,7 @@ footer summary{cursor:pointer;text-align:center;text-transform:uppercase;letter-
     <label class="sw">Ocultar documentales<input type="checkbox" id="doc" checked></label>
     <label class="sw">Incluir conciertos y especiales musicales<input type="checkbox" id="cc"></label>
     <label class="sw" data-ctx="casa">Ocultar secuelas si falta una parte anterior<input type="checkbox" id="seq" checked></label>
-    <label class="sw" data-ctx="casa" id="hatel">Ocultar si a alguno le daría menos de 3<input type="checkbox" id="hate" checked></label>
+    <label class="sw" data-ctx="casa" id="hatel"><span id="hatet">Ocultar si alguno le daría menos de 3</span><input type="checkbox" id="hate" checked></label>
     <label class="sw">Ver solo las descartadas<input type="checkbox" id="disc"></label>
    </div>
   </details>
@@ -306,7 +314,7 @@ footer summary{cursor:pointer;text-align:center;text-transform:uppercase;letter-
   <p class="meta" id="rdn" style="margin:4px 0 0"></p>
   <div class="board" id="board" role="img" aria-label=""><div id="flaps"></div><div class="bsub"><span id="bs1"></span><span id="bs2"></span></div></div>
   <div class="pick wait" id="pick" aria-live="polite"></div>
-  <div class="rd-act"><button type="button" class="btn" id="again">Otra</button><button type="button" class="btn red" id="pickgo">Vemos esta</button><button type="button" class="btn" id="pickshare">Compartir</button></div>
+  <div class="rd-act" id="rdact"><button type="button" class="btn" id="again">Otra</button><button type="button" class="btn red" id="pickgo">Vemos esta</button><button type="button" class="btn" id="pickshare">Compartir</button></div>
   <button type="button" class="lnk2" id="rdz">Descartar esta y sortear otra</button>
  </div>
 </dialog>
@@ -330,25 +338,34 @@ const NAME={p:'Los dos',a:'Adrián',b:'Raquel'};
 let EXT=false,sec='casa',DC=[],Z=new Set(),LR=[],lastSpin=-1,D=[],mode='p',shown=50,P=new Set(),X=new Set(),G=new Set(),cur=null,SIN=null,REFS=null,RID=null,LK=null,LKP=null;
 const st=(()=>{try{return JSON.parse(localStorage.getItem('qvn')||'{}')}catch(e){return{}}})();
 const V=st.v||{};
-const VALS=['q','y0','y1','mx','s','w'],CHK=['wl','doc','hate','seq','disc','cc'];
+const VALS=['q','y0','y1','mx','s','w'],CHK=['wl','doc','hate','seq','disc','cc','na'],OFF=['wl','disc','cc','na'];
+/* Plataformas de cada perfil. Son el punto de partida: cada uno puede cambiarlas en Filtros y se guardan. */
+const PBASE=['Filmin','Netflix','Amazon Prime Video','Movistar Plus+'],PDEF={p:PBASE,a:PBASE,b:[...PBASE,'Disney Plus']};
+/* 'pv' marca los perfiles ya guardados con esta versión. Antes, una lista vacía significaba «sin elegir», no «ninguna». */
+const platsOf=(o,m)=>new Set(o.pv||(o.P||[]).length?o.P||[]:PDEF[m]);
+const platsChanged=()=>P.size!==PDEF[mode].length||PDEF[mode].some(x=>!P.has(x));
 const CDEF={p:['Valladolid'],a:['Valladolid'],b:['Salamanca']};
 let CS=new Set(CDEF.p),VO=false,NP=new Set(),LENS='';
-const grab=()=>{const o={P:[...P],X:[...X],G:[...G],Z:[...Z],CS:[...CS],VO,NP:[...NP],LENS};VALS.forEach(k=>o[k]=$(k).value);CHK.forEach(k=>o[k]=$(k).checked);V[mode]=o};
-const load=m=>{const o=V[m]||{};VALS.forEach(k=>$(k).value=o[k]??(k==='s'?'f':k==='w'?'30':''));CHK.forEach(k=>$(k).checked=o[k]??(k!=='wl'&&k!=='disc'&&k!=='cc'));Z=new Set(o.Z||[]);
- P=new Set(o.P||[]);X=new Set(o.X||[]);G=new Set(o.G||(o.g?[o.g]:[]));X.forEach(x=>G.delete(x));
+const grab=()=>{const o={pv:1,P:[...P],X:[...X],G:[...G],Z:[...Z],CS:[...CS],VO,NP:[...NP],LENS};VALS.forEach(k=>o[k]=$(k).value);CHK.forEach(k=>o[k]=$(k).checked);V[mode]=o};
+const load=m=>{const o=V[m]||{};VALS.forEach(k=>$(k).value=o[k]??(k==='s'?'f':k==='w'?'30':''));CHK.forEach(k=>$(k).checked=o[k]??!OFF.includes(k));Z=new Set(o.Z||[]);
+ P=platsOf(o,m);X=new Set(o.X||[]);G=new Set(o.G||(o.g?[o.g]:[]));X.forEach(x=>G.delete(x));
  CS=new Set((o.CS||CDEF[m]).slice(0,1));VO=!!o.VO;NP=new Set(o.NP||[]);LENS=o.LENS==='wl'?'wl':'';syncL();syncC();syncN();paintChips()};
 const save=()=>{grab();try{localStorage.setItem('qvn',JSON.stringify({mode,sec,v:V}))}catch(e){}};
 const score=r=>mode==='p'?r.p:mode==='a'?r.a:r.b;
 const aff=r=>mode==='p'?r.fp:mode==='a'?r.fa:r.fb;
 const pre=r=>mode==='a'?r.qa:mode==='b'?r.qb:(r.qa||r.qb);
 const ttl=r=>r.te||r.t;
+const onP=r=>(r.sp||[]).some(x=>P.has(x));   // disponible en las plataformas seleccionadas del perfil
+const me=k=>mode===k;                       // el perfil activo es esa persona: se le habla de tú
+const laVio=(k,x,nota)=>me(k)?'La viste'+(x!=='x'?` · ${nota?'le pusiste ':''}${esc(x)}`:''):`${NAME[k]} la vio${x!=='x'?` · ${nota?'le puso ':''}${esc(x)}`:''}`;
+const wlTxt=r=>{const k=r.w==='wA'?'a':'b';return me(k)?'En tu watchlist':'Watchlist '+NAME[k]};
 const base=r=>mode==='p'?((r.a-r.fa)+(r.b-r.fb))/2:mode==='a'?r.a-r.fa:r.b-r.fb;
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const gES=g=>(g||'').split(', ').filter(Boolean).map(x=>cap(ES[x]||x.replace(/-/g,' ')));
 const mins=m=>m?(m>=60?Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):''):m+' min'):'';
 const img=(p,sz)=>`https://image.tmdb.org/t/p/${sz}${p}`;
-function poster(r,sz){
- if(EXT&&r.pp)return `<span class="art poster"><img src="${img(esc(r.pp),sz||'w342')}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>`;
+function poster(r,sz,now){
+ if(EXT&&r.pp)return `<span class="art poster"><img src="${img(esc(r.pp),sz||'w342')}" alt="" ${now?'fetchpriority="high"':'loading="lazy"'} decoding="async" onerror="this.remove()"></span>`;
  if(r.pi)return `<span class="art poster"><span class="spr" style="background-image:url(p/${+r.pi[0]}.jpg);background-position:${(r.pi[1]%5)*25}% ${Math.floor(r.pi[1]/5)*25}%"></span></span>`;
  return `<span class="art poster"><span class="ph"><em>${esc(ttl(r))}</em><small>${esc(r.y||'')}</small></span></span>`;
 }
@@ -359,7 +376,7 @@ function scene(r){
 }
 const titles=s=>{const o=[];(s||'').replace(/(.+?) \((\d(?:\.\d)?)\)(?:, |$)/g,(_,t,x)=>{o.push([t,x])});return o};
 const CINE={E0606:['Van Dyck','Salamanca',1],E0299:['Megarama (estación)','Salamanca',0],E0796:['Ocine Río Shopping','Valladolid',0],E0297:['Yelmo VallSur','Valladolid',0],E0333:['Broadway','Valladolid',0],E0370:['Van Golem','Burgos',0],E0279:['Odeón','Burgos',0]};
-const syncL=()=>{document.querySelectorAll('#lens button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LENS));$('l0').textContent=mode==='p'?'Para vosotros':mode==='a'?'Para ti':'Para Raquel'};
+const syncL=()=>{document.querySelectorAll('#lens button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LENS));$('l0').textContent=mode==='p'?'Para vosotros':'Para ti'};
 let NOV0='';const isNew=r=>r.nv&&NOV0&&(new Date(NOV0)-new Date(r.nv[0]))/864e5<6;
 const syncN=()=>document.querySelectorAll('#npl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===''?!NP.size:NP.has(b.dataset.p)));
 const city=()=>[...CS][0]||'Valladolid';
@@ -374,20 +391,20 @@ function sesBlock(r){const n=nowIso(),by={};(r.ss||[]).filter(x=>x[1]>=n&&CINE[x
  const ks=Object.keys(by).sort((a,b)=>(CINE[b][2]-CINE[a][2])||(CINE[a][0]<CINE[b][0]?-1:1));
  if(!ks.length)return '<p class="meta">Sin sesiones próximas en '+city()+(VO?' en VOSE':'')+'</p>';
  return '<div class="ses">'+ks.map(k=>{const dd={};by[k].sort((a,b)=>a[1]<b[1]?-1:1).forEach(x=>(dd[x[1].slice(0,10)]=dd[x[1].slice(0,10)]||[]).push(x));
-  return `<div class="sc1${CINE[k][2]?' vd':''}"><h4>${esc(CINE[k][0])}</h4><div class="sd">${Object.keys(dd).map(d=>`<b>${dayLab(d)}</b><div>${dd[d].map(x=>`<span>${x[1].slice(11)}${x[2]==='vose'?'<i>VOSE</i>':''}</span>`).join(' &nbsp;')}</div>`).join('')}</div></div>`}).join('')+'</div>'}
+  return `<div class="sc1${CINE[k][2]?' vd':''}${me('b')?' tu':''}"><h4>${esc(CINE[k][0])}</h4><div class="sd">${Object.keys(dd).map(d=>`<b>${dayLab(d)}</b><div>${dd[d].map(x=>`<span>${x[1].slice(11)}${x[2]==='vose'?'<i>VOSE</i>':''}</span>`).join(' &nbsp;')}</div>`).join('')}</div></div>`}).join('')+'</div>'}
 const NODISP='Sin disponibilidad en las plataformas consultadas';
 const avail=r=>r.ss?nextS(r):r.fecha?`En cines desde el ${esc(r.fecha.split('-').reverse().slice(0,2).join('/'))}`:r.sp&&r.sp.length?`<span class="provs">${r.sp.map(prov).join('')}</span>`:(r.al?'Solo alquiler o compra':NODISP);
 const availTxt=r=>r.sp&&r.sp.length?r.sp.map(pn).join(', '):(r.al?'Solo alquiler o compra':NODISP);
 function tag1(r){
  if(Z.has(r.u))return 'Descartada';
  if(pre(r))return 'Antes: '+esc(pre(r));
- if(r.w&&(LENS!=='wl'||sec!=='casa'))return `<span class="w">Watchlist ${r.w==='wA'?'Adrián':'Raquel'}</span>`;
+ if(r.w&&(LENS!=='wl'||sec!=='casa'))return `<span class="w">${wlTxt(r)}</span>`;
  if(mode==='a'&&r.vb!=null)return 'Raquel la vio'+(r.vb!=='x'?' · '+esc(r.vb):'');
  if(mode==='b'&&r.va!=null)return 'Adrián la vio'+(r.va!=='x'?' · '+esc(r.va):'');
  return '';
 }
 function rating(r){
- return `<div class="rating"><strong>${nf(score(r))}</strong><div class="meta">${mode==='p'?`<span class="ca">Adrián ${nf(r.a)}</span><br><span class="cb">Raquel ${nf(r.b)}</span>`:`<span class="${mode==='a'?'ca':'cb'}">${NAME[mode]}</span><br>nota prevista`}</div></div>`;
+ return `<div class="rating"><strong>${nf(score(r))}</strong><div class="meta">${mode==='p'?`<span class="ca">Adrián ${nf(r.a)}</span><br><span class="cb">Raquel ${nf(r.b)}</span>`:`<span class="${mode==='a'?'ca':'cb'}">Tu nota</span><br>prevista`}</div></div>`;
 }
 function leadTag(){return sec==='cine'?'Nº 01 · En cartelera':sec==='nov'?'Nº 01 · Recién llegada':LENS==='wl'?'Nº 01 · De la watchlist':'Nº 01 · Esta noche'}
 const tcls=t=>t.length>38?'xl':t.length>22?'long':'';
@@ -395,17 +412,17 @@ function lead(r,detail){
  const t=ttl(r),orig=r.te&&norm(r.te)!==norm(r.t)?`<span class="orig">${esc(r.t)}</span>`:'';
  const meta=detail?`${esc(r.y||'')}${r.m?' · '+mins(r.m):''}${r.g?'<br>'+esc(gES(r.g).join(' · ')):''}`:`${esc(r.y||'')}${r.m?' · '+mins(r.m):''}<br>${sec==='nov'&&r.nv?`<span class="provs">${r.nv[1].map(prov).join('')}</span>`:avail(r)}`;
  const tg=detail?'':tag1(r);
- return `${scene(r)}<div class="lead">${poster(r,'w342')}<div class="info"><small class="tag">${detail?esc((r.d||'').split(', ').slice(0,2).join(', ')||'Ficha'):leadTag()}</small><h1 class="${tcls(t)}">${esc(t)}</h1>${orig}<div class="meta">${meta}</div>${detail?'':rating(r)}${tg?`<span class="tags">${tg}</span>`:''}</div></div>`;
+ return `${scene(r)}<div class="lead">${poster(r,'w342',true)}<div class="info"><small class="tag">${detail?esc((r.d||'').split(', ').slice(0,2).join(', ')||'Ficha'):leadTag()}</small><h1 class="${tcls(t)}">${esc(t)}</h1>${orig}<div class="meta">${meta}</div>${detail?'':rating(r)}${tg?`<span class="tags">${tg}</span>`:''}</div></div>`;
 }
 function feat(r){
- $('feat').innerHTML=`<div role="button" tabindex="0" data-i="0" aria-label="Ver ficha de ${esc(ttl(r))}">${lead(r,false)}</div><div class="pad actions"><button type="button" class="btn light" data-i="0">Ver ficha ↗</button><a class="btn" href="https://letterboxd.com/film/${encodeURIComponent(r.u)}/" target="_blank" rel="noopener">Abrir en Letterboxd ↗</a></div>`;
+ $('feat').innerHTML=`<div role="button" tabindex="0" data-i="0" aria-label="Ver ficha de ${esc(ttl(r))}">${lead(r,false)}</div><div class="pad actions"><button type="button" class="btn light" data-i="0">Ver ficha</button></div>`;
 }
 function card(r,i){
  const t=tag1(r);
- const meta=sec==='cine'?(r.ss?nextS(r):avail(r)):`${esc(r.y||'')}${r.m?' · '+mins(r.m):''}${(sec==='nov'&&r.nv?r.nv[1]:r.sp||[]).slice(0,4).map(pip).join('')}`;
+ const meta=sec==='cine'?(r.ss?nextS(r):avail(r)):`${esc(r.y||'')}${r.m?' · '+mins(r.m):''}${(sec==='nov'&&r.nv?r.nv[1]:[...r.sp||[]].sort((x,y)=>P.has(y)-P.has(x))).slice(0,4).map(pip).join('')}`;
  return `<li><button type="button" class="card" data-i="${i}" aria-label="${esc(ttl(r))}, ${nf(score(r))}">${poster(r)}<span class="tl"><span>${esc(ttl(r))}</span><i>${nf(score(r))}</i></span><span class="meta">${meta}</span>${t?`<span class="tags">${t}</span>`:''}</button></li>`;
 }
-function filtered(){
+function filtered(na=$('na').checked){
  const q=norm($('q').value),y0=+$('y0').value||0,y1=+$('y1').value||0,mx=+$('mx').value||0,s=$('s').value;
  const seenOk=r=>mode==='a'?r.va==null:mode==='b'?r.vb==null:(r.va==null&&r.vb==null);
  const dz=r=>$('disc').checked?Z.has(r.u):!Z.has(r.u);
@@ -413,34 +430,41 @@ function filtered(){
  const docOk=r=>!$('doc').checked||r.cc||!(r.g||'').includes('documentary');
  const ccOk=r=>!r.cc||$('cc').checked||sec==='cine'||(sec==='casa'&&LENS==='wl');
  let R=sec==='nov'?D.filter(r=>isNew(r)&&seenOk(r)&&dz(r)&&gx(r)&&docOk(r)&&ccOk(r)&&(!mx||(r.m&&r.m<=mx))&&(!NP.size||r.nv[1].some(x=>NP.has(x)))):sec==='cine'?DC.filter(r=>seenOk(r)&&(!r.ss||sesOk(r).length)&&dz(r)&&gx(r)&&docOk(r)&&ccOk(r)&&(!mx||(r.m&&r.m<=mx))):D.filter(r=>dz(r)&&(!q||norm((r.d||'')+'|'+(r.ac||'')).includes(q))&&(!y0||r.y>=y0)&&(!y1||r.y<=y1)&&(!mx||(r.m&&r.m<=mx))
-  &&seenOk(r)&&(LENS!=='wl'||(mode==='a'?r.w==='wA':mode==='b'?r.w==='wB':r.w))&&(!$('seq').checked||!pre(r))&&(!P.size||r.sp.some(x=>P.has(x)))&&gx(r)&&docOk(r)&&ccOk(r)
+  &&seenOk(r)&&(LENS!=='wl'||(mode==='a'?r.w==='wA':mode==='b'?r.w==='wB':r.w))&&(!$('seq').checked||!pre(r))&&(LENS==='wl'||na||$('disc').checked||onP(r))&&gx(r)&&docOk(r)&&ccOk(r)
   &&(!$('hate').checked||(mode==='p'?Math.min(r.a,r.b)>=3:score(r)>=3)));
  const wt=(+$('w').value)/100;
  const k=sec!=='casa'||LENS==='wl'?score:s==='f'?(r=>aff(r)+wt*(base(r)-3.5)):s==='l'?(r=>r.l||0):score;
- return R.sort((x,y)=>k(y)-k(x));
+ // la watchlist conserva todas, con las disponibles primero
+ return R.sort((x,y)=>(sec==='casa'&&LENS==='wl'?onP(y)-onP(x):0)||k(y)-k(x));
 }
 const DURS=['','90','100','120','150','180'];
 function syncDur(){const mx=$('mx').value,o=[...DURS];if(mx&&!o.includes(mx))o.push(mx);
- $('dur').innerHTML=o.map(v=>`<option value="${v}"${v===mx?' selected':''}>${v?'≤ '+mins(+v):'Duración'}</option>`).join('')}
+ $('dur').innerHTML=o.map(v=>`<option value="${v}"${v===mx?' selected':''}>${v?'≤ '+mins(+v):'Duración'}</option>`).join('');$('durt').textContent=mx?'≤ '+mins(+mx):'Duración'}
+/* filtros activos en la vista actual; la duración no cuenta porque ya se ve en su propio botón */
+function nActive(){
+ const casa=sec==='casa',rec=casa&&LENS!=='wl',on=[...G,...X,!$('doc').checked,$('disc').checked,$('cc').checked&&(rec||sec==='nov')];
+ if(casa)on.push(platsChanged(),$('q').value,$('y0').value,$('y1').value,!$('seq').checked,!$('hate').checked);
+ if(rec)on.push($('na').checked,$('s').value!=='f',$('s').value==='f'&&$('w').value!=='30');
+ return on.filter(Boolean).length}
 function activeChips(){
  const c=[];
  if(sec==='casa'&&$('q').value)c.push(`<button type="button" data-clear="q" aria-label="Quitar filtro ${esc($('q').value)}"><b>Director o actor:&nbsp;</b>${esc($('q').value)}&nbsp;×</button>`);
  if($('disc').checked)c.push('<button type="button" data-clear="disc">Solo descartadas&nbsp;×</button>');
  $('act').innerHTML=c.join('');$('act').hidden=!c.length;
 }
-function ctx(){document.querySelectorAll('#fd [data-ctx]').forEach(e=>e.hidden=sec!=='casa');$('hatel').hidden=sec!=='casa'}
+function ctx(){document.querySelectorAll('#fd [data-ctx]').forEach(e=>e.hidden=sec!=='casa');$('hatel').hidden=sec!=='casa';$('nal').hidden=LENS==='wl'}
 function render(){
  const cine=sec==='cine';
  $('cctl').hidden=!cine;$('nctl').hidden=sec!=='nov';$('lens').hidden=sec!=='casa';$('spin').hidden=sec!=='casa';
  $('wo').textContent=$('w').value+' %';syncDur();ctx();
  const R=filtered();LR=R;
  const n=R.length.toLocaleString('es');
- $('fbtn').textContent=`Filtros · ${n}`;$('fbtn').setAttribute('aria-label',`Filtros, ${n} ${R.length===1?'título':'títulos'}`);
+ const na=nActive();$('fbtn').innerHTML='Filtros'+(na?`<span class="nact">${na}</span>`:'');$('fbtn').setAttribute('aria-label',`Filtros, ${na?na+(na===1?' activo, ':' activos, '):''}${n} ${R.length===1?'título':'títulos'}`);
  $('fok').textContent=`Ver ${n} ${R.length===1?'título':'títulos'}`;
  activeChips();
- $('empty').hidden=R.length>0;$('feat').hidden=!R.length;
+ $('empty').hidden=R.length>0;$('addna').hidden=R.length>0||sec!=='casa'||LENS==='wl'||$('na').checked||!filtered(true).length;$('feat').hidden=!R.length;
  if(R.length)feat(R[0]);
- $('gh').hidden=R.length<2;$('gh').textContent=sec==='cine'?'También en cartelera':sec==='nov'?'También recién llegadas':LENS==='wl'?'También en la watchlist':'También '+(mode==='p'?'para vosotros':'para '+(mode==='a'?'ti':'Raquel'));
+ $('gh').hidden=R.length<2;$('gh').textContent=sec==='cine'?'También en cartelera':sec==='nov'?'También recién llegadas':LENS==='wl'?'También en la watchlist':'También para '+(mode==='p'?'vosotros':'ti');
  $('grid').innerHTML=R.slice(1,shown).map((r,i)=>card(r,i+1)).join('');
  $('more').hidden=R.length<=shown;
  save();
@@ -470,7 +494,7 @@ const top=t=>`<div class="back"><button type="button" data-back>← Volver</butt
 /* ---------- ficha ---------- */
 const AFX={
  a:'Cuánto se aparta tu nota prevista de tu base personal: la nota que sueles poner a películas con esa media en Letterboxd. Se estima con tus 20 películas vistas más parecidas.',
- b:'Cuánto se aparta la nota prevista de Raquel de su base personal: la nota que suele poner a películas con esa media en Letterboxd, ya ajustada a cómo puntúa últimamente. Se estima con sus 20 películas vistas más parecidas.',
+ b:'Cuánto se aparta tu nota prevista de tu base personal: la nota que sueles poner a películas con esa media en Letterboxd, ya ajustada a cómo puntúas últimamente. Se estima con tus 20 películas vistas más parecidas.',
  p:'Combina las afinidades de los dos (la media, restando la mitad de la diferencia, para premiar lo que os gusta a ambos). Cada afinidad es cuánto se aparta la nota prevista de la base personal, la que soléis poner a películas con esa media en Letterboxd.'};
 /* Referencia → entrada de refs.json solo si todo cuadra: misma huella que el registro (mismo cálculo de datos),
    índices alineados con el texto y mismo título. Si algo no cuadra (cachés de días distintos), se queda en texto. */
@@ -485,19 +509,19 @@ function refBlock(r){
  if(mode!=='b')one('a',r.ra||r.ka,r.ia);
  if(mode!=='a')one('b',r.rb||r.kb,r.ib);
  if(!groups.length)return '';
- const lab=mode==='p'?'Os puede recordar a':mode==='a'?'Te puede recordar a':'A Raquel le puede recordar a';
+ const lab=mode==='p'?'Os puede recordar a':'Te puede recordar a';
  return `<div class="stacked"><small class="k">${lab}</small>${groups.map(([w,it])=>`${mode==='p'?`<span class="who-l ${w==='a'?'ca':'cb'}">${w==='a'?'Adrián':'Raquel'}</span>`:''}<div class="refs">${it.map(o=>{
-   const nota=`<span class="rm ${w==='a'?'ca':'cb'}">${w==='a'?'Adrián':'Raquel'} ${nf(+o.x)}</span>`;
+   const nota=`<span class="rm ${w==='a'?'ca':'cb'}">${me(w)?'Tu nota':NAME[w]} ${nf(+o.x)}</span>`;
    if(!o.f)return `<div><span class="tx">${esc(o.t)}</span>${nota}</div>`;
    const pr={pp:o.f[3],t:o.f[1],te:o.f[4],y:o.f[2]};
    if(o.f[5]!==1)return `<div class="nf">${poster(pr,'w185')}<span class="rt">${esc(o.f[4]||o.f[1])}</span>${nota}<span class="nfx">Sin ficha en la app</span></div>`;
-   return `<button type="button" data-ref="${esc(o.f[0])}" aria-label="${esc(o.f[4]||o.f[1])}, ${w==='a'?'Adrián':'Raquel'} le puso ${nf(+o.x)}">${poster(pr,'w185')}<span class="rt">${esc(o.f[4]||o.f[1])}</span>${nota}</button>`}).join('')}</div>`).join('')}</div>`;
+   return `<button type="button" data-ref="${esc(o.f[0])}" aria-label="${esc(o.f[4]||o.f[1])}, ${me(w)?'le pusiste':NAME[w]+' le puso'} ${nf(+o.x)}">${poster(pr,'w185')}<span class="rt">${esc(o.f[4]||o.f[1])}</span>${nota}</button>`}).join('')}</div>`).join('')}</div>`;
 }
 function pageFilm(r){
  cur=r;const cine=!!r.fecha,h=r.fa!=null,f=h?aff(r):null;
  const bar=(lab,v,c,cl)=>v==null?'':`<div class="bar ${cl||''}" style="--bc:${c}"><em class="bl" style="color:${cl?'inherit':c}">${lab}</em><span><i style="width:${Math.max(0,Math.min(100,v/5*100)).toFixed(0)}%"></i></span><b>${nf(v,cl?2:1)}</b></div>`;
- const seen=(who,x)=>x==null?'':`<span>${who} la vio${x!=='x'?' · le puso '+esc(x):''}</span>`;
- const tg=[r.w?`<span class="w">En la watchlist de ${r.w==='wA'?'Adrián':'Raquel'}</span>`:'',seen('Adrián',r.va??r.xa),seen('Raquel',r.vb??r.xb),pre(r)?`<span>Antes conviene ver ${esc(pre(r))}</span>`:'',cine&&(r.l==null||r.n<50)?'<span>Pocas notas aún: predicción menos fiable</span>':'',Z.has(r.u)?'<span>Descartada</span>':''].filter(Boolean).join('');
+ const seen=(k,x)=>x==null?'':`<span>${laVio(k,x,true)}</span>`;
+ const tg=[r.w?`<span class="w">${me(r.w==='wA'?'a':'b')?'En tu watchlist':'En la watchlist de '+NAME[r.w==='wA'?'a':'b']}</span>`:'',seen('a',r.va??r.xa),seen('b',r.vb??r.xb),pre(r)?`<span>Antes conviene ver ${esc(pre(r))}</span>`:'',cine&&(r.l==null||r.n<50)?'<span>Pocas notas aún: predicción menos fiable</span>':'',Z.has(r.u)?'<span>Descartada</span>':''].filter(Boolean).join('');
  const affH=f==null?'':r.cc?'<p class="affx">Concierto o especial musical: solo cuenta la media de Letterboxd.</p>':`<button type="button" class="aff" id="affb" aria-expanded="false">Afinidad ${mode==='p'?'conjunta':'personal'} ${sg(f)} <i aria-hidden="true">ⓘ</i></button><p class="affx" id="affx" hidden>${AFX[mode]}${mode==='p'?` Adrián ${sg(r.fa)}, Raquel ${sg(r.fb)}.`:''}</p>`;
  $('page').innerHTML=`<div class="film">${top('Ficha · '+NAME[mode])}${lead(r,true)}<div class="pad">
   <div class="bars">${bar('Los dos',r.p,'var(--ink)')}${bar('Adrián',r.a,'var(--a)')}${bar('Raquel',r.b,'var(--b)')}${bar('Público',r.l,'#6f675f','pub')}</div>${affH}
@@ -520,17 +544,17 @@ function openRef(u){
 /* ---------- buscador ---------- */
 let SQ='';
 function pageSearch(){
- $('page').innerHTML=`${top('Buscar')}<div class="pad"><h2 class="t">${mode==='p'?'¿Cuánto nos gustaría?':mode==='a'?'¿Cuánto me gustaría?':'¿Cuánto le gustaría a Raquel?'}</h2><label for="aq" class="hint">Cualquier película, en español o con su título original</label><input type="search" id="aq" class="query" placeholder="El laberinto del fauno…" autocomplete="off" enterkeyhint="search" value="${esc(SQ)}"><p class="hint" id="ah"></p><div id="ar"></div></div>`;
+ $('page').innerHTML=`${top('Buscar')}<div class="pad"><h2 class="t">${mode==='p'?'¿Cuánto nos gustaría?':'¿Cuánto me gustaría?'}</h2><label for="aq" class="hint">Cualquier película, en español o con su título original</label><input type="search" id="aq" class="query" placeholder="El laberinto del fauno…" autocomplete="off" enterkeyhint="search" value="${esc(SQ)}"><p class="hint" id="ah"></p><div id="ar"></div></div>`;
  $('aq').addEventListener('input',()=>{SQ=$('aq').value;ask()});ask();setTimeout(()=>$('aq')&&$('aq').focus(),50);
 }
 let SR=[];
 function ask(){
  const q=norm(SQ);
- if(q.length<2){$('ar').innerHTML='';$('ah').textContent='Escribe un título y te digo cuánto os gustaría a cada uno.';return}
+ if(q.length<2){$('ar').innerHTML='';$('ah').textContent=mode==='p'?'Escribe un título y te digo cuánto os gustaría a cada uno.':'Escribe un título y te digo cuánto te gustaría.';return}
  if(!LK){$('ah').textContent='Cargando…';loadLK().then(()=>{if(route==='search')ask()}).catch(()=>{$('ah').textContent='No se pudieron cargar los datos. Prueba otra vez.'});return}
  const R=LK.filter(r=>r.n0.includes(q)).sort((x,y)=>((x.n0.startsWith(q)||x.n0.includes('| '+q))?0:1)-((y.n0.startsWith(q)||y.n0.includes('| '+q))?0:1)||(y.l||0)-(x.l||0)).slice(0,8);SR=R;
- $('ah').textContent=R.length?'':'No la tengo en mis datos. Pídemela en el chat y la añado.';
- $('ar').innerHTML=R.map((r,i)=>`<button type="button" class="result" data-k="${i}">${poster(r,'w154')}<span><h3>${esc(ttl(r))}</h3><span class="meta">${esc((r.d||'').split(', ')[0])} · ${esc(r.y||'')}</span><span class="meta">${mode==='p'?`Los dos <b style="color:var(--ink);font-weight:400">${nf(r.p)}</b> · <span class="ca">Adrián ${nf(r.a)}</span> · <span class="cb">Raquel ${nf(r.b)}</span>`:`<span class="${mode==='a'?'ca':'cb'}">${NAME[mode]} ${nf(score(r))}</span>`}</span><span class="meta">${r.sp&&r.sp.length?`<span class="provs">${r.sp.map(prov).join('')}</span>`:(r.al?'Solo alquiler o compra':NODISP)}</span>${(r.xa!=null||r.xb!=null)?`<span class="tags">${r.xa!=null?`<span>Adrián la vio${r.xa!=='x'?' · '+esc(r.xa):''}</span>`:''}${r.xb!=null?`<span>Raquel la vio${r.xb!=='x'?' · '+esc(r.xb):''}</span>`:''}</span>`:''}</span></button>`).join('');
+ $('ah').textContent=R.length?'':'Esta aún no la tengo.';
+ $('ar').innerHTML=R.map((r,i)=>`<button type="button" class="result" data-k="${i}">${poster(r,'w154')}<span><h3>${esc(ttl(r))}</h3><span class="meta">${esc((r.d||'').split(', ')[0])} · ${esc(r.y||'')}</span><span class="meta">${mode==='p'?`Los dos <b style="color:var(--ink);font-weight:400">${nf(r.p)}</b> · <span class="ca">Adrián ${nf(r.a)}</span> · <span class="cb">Raquel ${nf(r.b)}</span>`:`<span class="${mode==='a'?'ca':'cb'}">Para ti ${nf(score(r))}</span>`}</span><span class="meta">${r.sp&&r.sp.length?`<span class="provs">${r.sp.map(prov).join('')}</span>`:(r.al?'Solo alquiler o compra':NODISP)}</span>${(r.xa!=null||r.xb!=null)?`<span class="tags">${r.xa!=null?`<span>${laVio('a',r.xa)}</span>`:''}${r.xb!=null?`<span>${laVio('b',r.xb)}</span>`:''}</span>`:''}</span></button>`).join('');
 }
 /* ---------- directores por descubrir ---------- */
 function pageDirs(){
@@ -539,10 +563,10 @@ function pageDirs(){
   const seenBy=r=>mode==='a'?r.xa!=null:mode==='b'?r.xb!=null:(r.xa!=null||r.xb!=null);
   const vistos=new Set();LK.forEach(r=>{if(seenBy(r)&&r.d)r.d.split(', ').forEach(x=>vistos.add(x))});
   const seenOk=r=>mode==='a'?r.va==null:mode==='b'?r.vb==null:(r.va==null&&r.vb==null);
-  const seq=$('seq').checked,by={};
-  D.forEach(r=>{if(!r.d||!seenOk(r)||Z.has(r.u)||(r.cc&&!$('cc').checked)||(seq&&pre(r)))return;r.d.split(', ').forEach(x=>{if(!vistos.has(x))(by[x]=by[x]||[]).push(r)})});
+  const seq=$('seq').checked,na=$('na').checked,by={};
+  D.forEach(r=>{if(!r.d||!(na||onP(r))||!seenOk(r)||Z.has(r.u)||(r.cc&&!$('cc').checked)||(seq&&pre(r)))return;r.d.split(', ').forEach(x=>{if(!vistos.has(x))(by[x]=by[x]||[]).push(r)})});
   const L=Object.entries(by).filter(e=>e[1].length>=2).map(([n,fs])=>{fs.sort((a,b)=>score(b)-score(a));const t=fs.slice(0,3);return [n,fs,t.reduce((s,r)=>s+score(r),0)/t.length]}).sort((a,b)=>b[2]-a[2]).slice(0,40);
-  $('dn').textContent=`Directores de los que ${mode==='p'?'ninguno de los dos ha':mode==='a'?'no has':'Raquel no ha'} visto nada, ordenados por la nota prevista de sus mejores películas.${seq?' Sin secuelas con partes anteriores pendientes.':''}`;
+  $('dn').textContent=`Directores de los que ${mode==='p'?'ninguno de los dos ha':'no has'} visto nada${na?'':mode==='p'?', con películas en vuestras plataformas':', con películas en tus plataformas'}, ordenados por la nota prevista de sus mejores películas.${seq?' Sin secuelas con partes anteriores pendientes.':''}`;
   $('dl2').innerHTML=L.map(([n,fs,m])=>`<button type="button" class="result" data-dir="${esc(n)}">${poster(fs[0],'w154')}<span><h3>${esc(n)}</h3><span class="meta">${fs.length} películas · media prevista ${nf(m)}</span><span class="meta">Empieza por <span style="color:var(--ink)">${esc(ttl(fs[0]))}</span> (${nf(score(fs[0]))})</span></span></button>`).join('');
  }).catch(()=>{$('dn').textContent='No se pudieron cargar los datos.'});
 }
@@ -576,17 +600,18 @@ function flaps(r){
  flapT.push(setTimeout(()=>{$('bs1').textContent=[(r.d||'').split(', ')[0],r.y].filter(Boolean).join(' · ');$('bs2').textContent=r.m?mins(r.m):'';$('pick').classList.remove('wait')},last+80));
 }
 function spin(){
- const pool=LR.slice(0,20),rd=$('rd');
+ const pool=LR.filter(onP).slice(0,20),rd=$('rd');
  const now=new Date(),m=now.getMinutes(),H=now.getHours(),hh=(H+(m>30?1:0))%24;
  $('rdt').textContent=H>=6&&H<20?'Sesión de esta noche':`Sesión de las ${String(hh).padStart(2,'0')}:${m>0&&m<=30?'30':'00'}`;
  const mx=$('mx').value;$('rdk').textContent=`Sorteo · ${NAME[mode]}${mx?' · hasta '+mins(+mx):''}`;
  openDlg(rd);
- if(!pool.length){$('rdn').textContent='No hay películas con estos filtros.';$('flaps').innerHTML='';$('pick').innerHTML='';return}
- $('rdn').textContent=`Entre ${mode==='p'?'vuestras':mode==='a'?'tus':'sus'} ${pool.length} mejores con estos filtros.`;
+ const none=!pool.length;['board','pick','rdact','rdz'].forEach(k=>$(k).hidden=none);
+ if(none){cur=null;$('rdn').textContent=`No hay películas en ${mode==='p'?'vuestras':'tus'} plataformas con estos filtros.`;return}
+ $('rdn').textContent=pool.length===1?`Solo hay una en ${mode==='p'?'vuestras':'tus'} plataformas con estos filtros.`:`Entre ${mode==='p'?'vuestras':'tus'} ${pool.length} mejores disponibles.`;
  let j;do{j=Math.floor(Math.random()*pool.length)}while(pool.length>1&&j===lastSpin);lastSpin=j;
  const r=pool[j];cur=r;
  const ta=titles(r.ra||r.ka).slice(0,2).map(x=>x[0]),tb=titles(r.rb||r.kb).slice(0,2).map(x=>x[0]),jn=a=>a.map(t=>`<i>${esc(t)}</i>`).join(' y ');
- const why=mode==='a'?(ta.length?`Te puede recordar a ${jn(ta)}.`:''):mode==='b'?(tb.length?`A Raquel le puede recordar a ${jn(tb)}.`:''):(ta.length&&tb.length?`A Adrián le puede recordar a ${jn(ta.slice(0,1))}; a Raquel, a ${jn(tb.slice(0,1))}.`:ta.length?`A Adrián le puede recordar a ${jn(ta)}.`:tb.length?`A Raquel le puede recordar a ${jn(tb)}.`:'');
+ const why=mode==='a'?(ta.length?`Te puede recordar a ${jn(ta)}.`:''):mode==='b'?(tb.length?`Te puede recordar a ${jn(tb)}.`:''):(ta.length&&tb.length?`A Adrián le puede recordar a ${jn(ta.slice(0,1))}; a Raquel, a ${jn(tb.slice(0,1))}.`:ta.length?`A Adrián le puede recordar a ${jn(ta)}.`:tb.length?`A Raquel le puede recordar a ${jn(tb)}.`:'');
  $('pick').innerHTML=`${poster(r)}<div>${rating(r)}<div class="meta" style="margin-top:10px">${avail(r)}</div>${why?`<p class="why">${why}</p>`:''}</div>`;
  const b=$('rdz');delete b.dataset.ok;b.style.color='';b.textContent='Descartar esta y sortear otra';
  flaps(r);
@@ -621,22 +646,23 @@ function paintChips(){
  document.querySelectorAll('#pl button').forEach(b=>b.setAttribute('aria-pressed',P.has(b.dataset.p)));
 }
 /* ---------- eventos ---------- */
-function setMode(m,first){if(!first)grab();mode=m;load(m);$('of').textContent=m==='p'?'Vuestros gustos':m==='a'?'Gustos de Adrián':'Gustos de Raquel';$('lg').textContent=m==='p'?'Plataformas que compartís':m==='a'?'Plataformas de Adrián':'Plataformas de Raquel';document.querySelectorAll('.who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));shown=50;render()}
+function setMode(m,first){if(!first)grab();mode=m;load(m);$('of').textContent=m==='p'?'Vuestros gustos':'Tus gustos';$('lg').textContent=m==='p'?'Vuestras plataformas':'Tus plataformas';$('hatet').textContent=m==='p'?'Ocultar si alguno le daría menos de 3':'Ocultar si le darías menos de 3';document.querySelectorAll('.who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));shown=50;render()}
 function setSec(s){sec=s;if(s==='nov')buildN();document.querySelectorAll('.sec button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===s));shown=50;
- if(s==='cine'&&!DC.length){$('fbtn').textContent='Cargando…';fetch('cines.json').then(r=>r.json()).then(d=>{DC=d.map(r=>({...r,sp:[],al:false,w:''}));render()}).catch(()=>{$('fbtn').textContent='Sin cartelera'})}else render()}
+ if(s==='cine'&&!DC.length){$('fbtn').textContent='Cargando…';getJ('cines').then(d=>{setCines(d);render()}).catch(()=>{$('fbtn').textContent='Sin cartelera'})}else render()}
 function buildN(){if($('npl').dataset.ok)return;$('npl').dataset.ok=1;const c={};D.forEach(r=>{if(isNew(r))r.nv[1].forEach(x=>c[x]=(c[x]||0)+1)});
  const ks=Object.keys(c).sort((a,b)=>c[b]-c[a]);
  $('npl').innerHTML=`<button type="button" data-p="">Todas</button>`+ks.map(x=>`<button type="button" class="p" data-p="${esc(x)}" style="--pc:${pcol(x)};--tint:${pcol(x)}22"><span class="prov" style="--pc:${pcol(x)};color:inherit">${esc(pn(x))}</span><small>${c[x]}</small></button>`).join('');
  $('ninfo').textContent=ks.length?`Lo que llegó a las plataformas en la actualización del ${fd(NOV0)}. Se renueva cada domingo.`:'Aún no hay novedades esta semana. Se renueva cada domingo.';syncN()}
-const reset=()=>{['q','y0','y1','mx'].forEach(k=>$(k).value='');$('s').value='f';$('w').value='30';$('wl').checked=false;$('disc').checked=false;$('cc').checked=false;$('doc').checked=$('seq').checked=$('hate').checked=true;P.clear();X.clear();G.clear();paintChips();shown=50;render()};
+const reset=()=>{['q','y0','y1','mx'].forEach(k=>$(k).value='');$('s').value='f';$('w').value='30';$('wl').checked=false;$('disc').checked=$('na').checked=$('cc').checked=false;$('doc').checked=$('seq').checked=$('hate').checked=true;P=new Set(PDEF[mode]);X.clear();G.clear();paintChips();shown=50;render()};
 document.querySelectorAll('.who button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
 document.querySelectorAll('.sec button').forEach(b=>b.addEventListener('click',()=>setSec(b.dataset.s)));
 $('lens').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;LENS=b.dataset.l;syncL();shown=50;render()});
 $('f').addEventListener('input',()=>{shown=50;render()});
 $('dur').addEventListener('change',()=>{$('mx').value=$('dur').value;shown=50;render()});
 $('spin').addEventListener('click',spin);$('again').addEventListener('click',spin);
-$('fbtn').addEventListener('click',()=>openDlg($('fd')));
+$('fbtn').addEventListener('click',()=>{if($('y0').value||$('y1').value||['doc','seq','hate'].some(k=>!$(k).checked)||$('cc').checked||$('disc').checked||$('s').value!=='f'||$('w').value!=='30')$('mf').open=true;openDlg($('fd'))});
 $('freset').addEventListener('click',reset);$('reset').addEventListener('click',reset);
+$('addna').addEventListener('click',()=>{$('na').checked=true;shown=50;render()});
 $('more').addEventListener('click',()=>{shown+=50;render()});
 $('sbtn').addEventListener('click',()=>go('search'));
 $('logo').addEventListener('click',()=>{if(sec!=='casa')setSec('casa');scrollTo({top:0,behavior:'smooth'})});
@@ -678,12 +704,30 @@ document.addEventListener('click',e=>{
 /* enganche solo para las pruebas automáticas (?qvtest): lectura del estado interno */
 if(/[?&]qvtest\b/.test(location.search))window.__qv={get D(){return D},get LK(){return LK},get REFS(){return REFS},get route(){return route},get cur(){return cur},loadLK,refOf,titles,go};
 /* ---------- arranque ---------- */
-$('kick').textContent='Esta noche · '+new Date().toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}).replace(/[.,]/g,'');
+const setKick=()=>{$('kick').textContent='Esta noche · '+new Date().toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}).replace(/[.,]/g,'')};
+setKick();
+/* ---------- vuelta de segundo plano: fecha y sesiones al momento; datos solo si hay publicación nueva ---------- */
+const TAG={},tagOf=r=>(r.headers.get('etag')||r.headers.get('last-modified')||'').replace(/^W\//,'');
+const getJ=f=>fetch(f+'.json').then(r=>{if(!r.ok)throw new Error(r.status);TAG[f]=tagOf(r);return r.json()});
+const setCines=d=>{DC=d.map(r=>({...r,sp:[],al:false,w:''}))};
+const setRefs=d=>{if(d&&d.v===2&&typeof d.id==='string'&&Array.isArray(d.f)){REFS=d.f;RID=d.id}};
+const isStale=f=>fetch(f+'.json',{method:'HEAD'}).then(r=>r.ok&&tagOf(r)!==''&&tagOf(r)!==TAG[f]);
+let lastCheck=Date.now();
+async function refreshData(){
+ if(Date.now()-lastCheck<6e5)return;lastCheck=Date.now();
+ try{
+  if(DC.length&&await isStale('cines')){setCines(await getJ('cines'));if(sec==='cine')render()}
+  if(D.length&&await isStale('recs')){const [refs,recs]=await Promise.all([getJ('refs'),getJ('recs')]);setRefs(refs);D=recs;NOV0=newest(D);LK=LKP=SIN=null;delete $('npl').dataset.ok;if(sec==='nov')buildN();render()}
+ }catch(e){}   // sin red: se sigue con lo que hay
+}
+function onResume(){if(document.visibilityState!=='visible')return;setKick();if(sec==='cine'&&DC.length)render();if(route==='film'&&cur&&cur.ss)pageFilm(cur);refreshData()}
+document.addEventListener('visibilitychange',onResume);addEventListener('pageshow',e=>{if(e.persisted)onResume()});
 try{history.replaceState({qv:0},'')}catch(e){NOH=true}
 const probe=(u,ms)=>new Promise(res=>{if(!u)return res(false);const i=new Image(),t=setTimeout(()=>res(false),ms);i.onload=()=>{clearTimeout(t);res(true)};i.onerror=()=>{clearTimeout(t);res(false)};i.src='https://image.tmdb.org/t/p/w92'+u});
-fetch('refs.json').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.v===2&&typeof d.id==='string'&&Array.isArray(d.f)){REFS=d.f;RID=d.id;if(route==='film'&&cur)pageFilm(cur)}}).catch(()=>{});
-fetch('recs.json').then(r=>r.json()).then(async d=>{
- D=d;NOV0=d.reduce((m,r)=>r.nv&&r.nv[0]>m?r.nv[0]:m,'');const u0=(d.find(r=>r.pp)||{}).pp;EXT=/github\.io$/.test(location.hostname)||await probe(u0,2500);
+getJ('refs').then(d=>{setRefs(d);if(REFS&&route==='film'&&cur)pageFilm(cur)}).catch(()=>{});
+const newest=d=>d.reduce((m,r)=>r.nv&&r.nv[0]>m?r.nv[0]:m,'');
+getJ('recs').then(async d=>{
+ D=d;NOV0=newest(d);const u0=(d.find(r=>r.pp)||{}).pp;EXT=/github\.io$/.test(location.hostname)||await probe(u0,2500);
  if(!EXT)probe(u0,20000).then(ok=>{if(ok&&!EXT){EXT=true;render()}});
  GS=[...new Set(d.flatMap(r=>r.g?r.g.split(', '):[]))].sort((a,b)=>(ES[a]||a).localeCompare(ES[b]||b,'es'));
  const pc={};d.forEach(r=>r.sp.forEach(x=>pc[x]=(pc[x]||0)+1));

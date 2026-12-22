@@ -12,15 +12,21 @@ OUT = os.path.join(model.BASE, 'web', 'p')
 MAP = os.path.join(model.BASE, 'data', 'posters.json')
 W, H, N = 92, 138, 5
 
+def imagenes(i, filtro=''):
+    return json.load(urllib.request.urlopen(f'https://api.themoviedb.org/3/movie/{i}/images?api_key={KEY}{filtro}', timeout=20)).get('posters', [])
+
+mejor = lambda ps: max(ps, key=lambda p: (p.get('vote_average', 0), p.get('vote_count', 0)))['file_path']
+
 def api(i):
     for k in range(4):
         try:
-            d = json.load(urllib.request.urlopen(f'https://api.themoviedb.org/3/movie/{i}/images?api_key={KEY}&include_image_language=es,null,en', timeout=20))
-            ps = d.get('posters', [])
+            ps = imagenes(i, '&include_image_language=es,null,en')
             for lang in ('es', None, 'en'):
                 c = [p for p in ps if p.get('iso_639_1') == lang]
-                if c: return i, max(c, key=lambda p: (p.get('vote_average', 0), p.get('vote_count', 0)))['file_path']
-            return i, ''
+                if c: return i, mejor(c)
+            # Sin cartel en español, inglés o sin texto: vale el de cualquier otro idioma (cine indio, francés...)
+            ps = imagenes(i)
+            return i, mejor(ps) if ps else ''
         except Exception as e:
             if getattr(e, 'code', None) == 404: return i, ''
             time.sleep(2 * (k + 1))
@@ -42,7 +48,7 @@ if __name__ == '__main__':
     for f in films.values():
         if f.get('tmdb'): ids[str(f['tmdb'])] = max(ids.get(str(f['tmdb']), 0), f.get('n_ratings') or 0)
     paths = json.load(open(PATHS)) if os.path.exists(PATHS) else {}
-    todo = [i for i in ids if i not in paths]
+    todo = [i for i in ids if not paths.get(i)]   # también las que no tenían cartel: puede haberse añadido después
     with ThreadPoolExecutor(8) as ex:
         for i, p in ex.map(api, todo):
             if p is not None: paths[i] = p
