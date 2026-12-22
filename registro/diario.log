@@ -1,27 +1,27 @@
-== diario 2026-12-21 17:14:16 UTC
+== diario 2026-12-22 15:18:32 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
    200 https://letterboxd.com/film/parasite-2019/
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
-   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-21/
+   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-22/
 vectores e5C: revisadas 0, codificadas 0, sin texto 0, fallos de descarga 0, total con vector 9989, 0 s, RAM pico 92 MB
-30 películas en 7 cines; 29 enlazadas con TMDB; 12 con sesiones en VOSE; 1 sin enlazar: ['Royal Ballet: El cascanueces']
-161 en cartelera; 156 enlazadas con Letterboxd
+32 películas en 7 cines; 30 enlazadas con TMDB; 4 con sesiones en VOSE; 2 sin enlazar: ['Royal Ballet: El cascanueces', "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING"]
+162 en cartelera; 158 enlazadas con Letterboxd
 29 pelis en cartelera; 5 sin media fiable
-pendientes 20
-10157
-pendientes 0
-10157 7731 con tráiler
+pendientes 21
+10158
+pendientes 1
+10158 7732 con tráiler
 recs.json 7627 7398 carteles 7522 fotogramas 6592 tráileres 129 novedades
 lookup.json 10184 9565 carteles 9393 fotogramas 7699 tráileres 189 novedades
-cines.json 29 29 carteles 29 fotogramas 26 tráileres 0 novedades
+cines.json 29 28 carteles 29 fotogramas 26 tráileres 0 novedades
 refs 245 sin ficha 8 huella 3fa3293771
-sinopsis 9944
+sinopsis 9945
 firma marcada en la web {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-20', 'explicaciones': 'rrf-177f3cfe37'}
-seguimiento/foto: diaria {'lesmess4': 0, 'raquelalonso22': 0}
+seguimiento/foto: diaria {'lesmess4': 1, 'raquelalonso22': 1}
 OK
 site OK
 web publicada
-== fin 17:14:57 código 0
+== fin 15:19:05 código 0
