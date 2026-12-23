@@ -1,27 +1,28 @@
-== diario 2026-12-22 15:18:32 UTC
+== diario 2026-12-23 15:14:09 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
    200 https://letterboxd.com/film/parasite-2019/
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
-   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-22/
-vectores e5C: revisadas 0, codificadas 0, sin texto 0, fallos de descarga 0, total con vector 9989, 0 s, RAM pico 92 MB
-32 películas en 7 cines; 30 enlazadas con TMDB; 4 con sesiones en VOSE; 2 sin enlazar: ['Royal Ballet: El cascanueces', "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING"]
-162 en cartelera; 158 enlazadas con Letterboxd
-29 pelis en cartelera; 5 sin media fiable
-pendientes 21
-10158
-pendientes 1
-10158 7732 con tráiler
+   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-23/
+[0;93m2026-12-23 15:14:22.320704849 [W:onnxruntime:Default, device_discovery.cc:325 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:92 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+vectores e5C: revisadas 1, codificadas 1, sin texto 0, fallos de descarga 0, total con vector 9990, 2 s, RAM pico 526 MB
+31 películas en 7 cines; 29 enlazadas con TMDB; 4 con sesiones en VOSE; 2 sin enlazar: ['Royal Ballet: El cascanueces', "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING"]
+141 en cartelera; 137 enlazadas con Letterboxd
+28 pelis en cartelera; 5 sin media fiable
+pendientes 27
+10165
+pendientes 7
+10165 7738 con tráiler
 recs.json 7627 7398 carteles 7522 fotogramas 6592 tráileres 129 novedades
 lookup.json 10184 9565 carteles 9393 fotogramas 7699 tráileres 189 novedades
-cines.json 29 28 carteles 29 fotogramas 26 tráileres 0 novedades
+cines.json 28 27 carteles 28 fotogramas 25 tráileres 0 novedades
 refs 245 sin ficha 8 huella 3fa3293771
 sinopsis 9945
 firma marcada en la web {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-20', 'explicaciones': 'rrf-177f3cfe37'}
-seguimiento/foto: diaria {'lesmess4': 1, 'raquelalonso22': 1}
+seguimiento/foto: diaria {'lesmess4': 7, 'raquelalonso22': 7}
 OK
 site OK
 web publicada
-== fin 15:19:05 código 0
+== fin 15:14:41 código 0
