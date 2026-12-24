@@ -1,28 +1,28 @@
-== diario 2026-12-23 15:14:09 UTC
+== diario 2026-12-24 15:07:36 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
    200 https://letterboxd.com/film/parasite-2019/
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
-   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-23/
-[0;93m2026-12-23 15:14:22.320704849 [W:onnxruntime:Default, device_discovery.cc:325 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:92 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
-vectores e5C: revisadas 1, codificadas 1, sin texto 0, fallos de descarga 0, total con vector 9990, 2 s, RAM pico 526 MB
-31 películas en 7 cines; 29 enlazadas con TMDB; 4 con sesiones en VOSE; 2 sin enlazar: ['Royal Ballet: El cascanueces', "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING"]
-141 en cartelera; 137 enlazadas con Letterboxd
-28 pelis en cartelera; 5 sin media fiable
-pendientes 27
+   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-24/
+[0;93m2026-12-24 15:07:53.805641448 [W:onnxruntime:Default, device_discovery.cc:132 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename ""5620e0c7-8062-4dce-aeb7-520c7ef76171"" dit not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+vectores e5C: revisadas 7, codificadas 7, sin texto 0, fallos de descarga 0, total con vector 9997, 2 s, RAM pico 531 MB
+33 películas en 7 cines; 31 enlazadas con TMDB; 10 con sesiones en VOSE; 2 sin enlazar: ['Royal Ballet: El cascanueces', "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING"]
+144 en cartelera; 141 enlazadas con Letterboxd
+30 pelis en cartelera; 4 sin media fiable
+pendientes 20
 10165
-pendientes 7
+pendientes 0
 10165 7738 con tráiler
 recs.json 7627 7398 carteles 7522 fotogramas 6592 tráileres 129 novedades
 lookup.json 10184 9565 carteles 9393 fotogramas 7699 tráileres 189 novedades
-cines.json 28 27 carteles 28 fotogramas 25 tráileres 0 novedades
+cines.json 30 27 carteles 30 fotogramas 28 tráileres 0 novedades
 refs 245 sin ficha 8 huella 3fa3293771
-sinopsis 9945
+sinopsis 9947
 firma marcada en la web {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-20', 'explicaciones': 'rrf-177f3cfe37'}
-seguimiento/foto: diaria {'lesmess4': 7, 'raquelalonso22': 7}
+seguimiento/foto: diaria {'lesmess4': 0, 'raquelalonso22': 0}
 OK
 site OK
 web publicada
-== fin 15:14:41 código 0
+== fin 15:08:15 código 0
