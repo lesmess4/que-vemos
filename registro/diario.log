@@ -1,18 +1,19 @@
-== diario 2026-12-25 15:13:06 UTC
+== diario 2026-12-26 14:27:51 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
    200 https://letterboxd.com/film/parasite-2019/
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
-   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-25/
-vectores e5C: revisadas 0, codificadas 0, sin texto 0, fallos de descarga 0, total con vector 9997, 0 s, RAM pico 92 MB
+   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-26/
+[0;93m2026-12-26 14:28:03.843303947 [W:onnxruntime:Default, device_discovery.cc:325 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:92 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+vectores e5C: revisadas 2, codificadas 2, sin texto 0, fallos de descarga 0, total con vector 9999, 2 s, RAM pico 527 MB
 30 películas en 7 cines; 28 enlazadas con TMDB; 10 con sesiones en VOSE; 2 sin enlazar: ['Royal Ballet: El cascanueces', "BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING"]
 143 en cartelera; 139 enlazadas con Letterboxd
 27 pelis en cartelera; 4 sin media fiable
-pendientes 22
+pendientes 20
 10167
-pendientes 2
+pendientes 0
 10167 7738 con tráiler
 recs.json 7627 7398 carteles 7522 fotogramas 6592 tráileres 129 novedades
 lookup.json 10184 9565 carteles 9393 fotogramas 7699 tráileres 189 novedades
@@ -20,8 +21,8 @@ cines.json 27 24 carteles 27 fotogramas 25 tráileres 0 novedades
 refs 245 sin ficha 8 huella 3fa3293771
 sinopsis 9947
 firma marcada en la web {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-20', 'explicaciones': 'rrf-177f3cfe37'}
-seguimiento/foto: diaria {'lesmess4': 2, 'raquelalonso22': 2}
+seguimiento/foto: diaria {'lesmess4': 0, 'raquelalonso22': 0}
 OK
 site OK
 web publicada
-== fin 15:13:43 código 0
+== fin 14:28:23 código 0
