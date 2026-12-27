@@ -1,18 +1,18 @@
 {
- "generado": "2026-12-20",
+ "generado": "2026-12-27",
  "descripcion": "Error = predicción − nota real (estrellas). principal = solo conjunto estricto (predicción de un día anterior al visionado, fecha fiable, no revisionado). referencia = estricto + ampliado (anterior a la detección, sin garantía respecto al visionado). Modelo y base se comparan sobre las mismas películas; mejora_mae > 0 = el personalizado acierta más. Desde el 17-dic-2026 las grabaciones de conciertos se excluyen de principal, referencia y comparacion_modelos (siguen en historial.csv; recuento en cobertura.conciertos_excluidos).",
  "usuarios": {
   "lesmess4": {
    "nombre": "Adrián",
    "cobertura": {
-    "notas_nuevas": 1,
+    "notas_nuevas": 2,
     "estricta": {
-     "n": 0,
-     "pct": 0.0
+     "n": 1,
+     "pct": 0.5
     },
     "ampliada": {
      "n": 1,
-     "pct": 1.0
+     "pct": 0.5
     },
     "excluida": {
      "n": 0,
@@ -29,35 +29,27 @@
    },
    "principal": {
     "total": {
-     "n": 0
-    },
-    "por_version": {},
-    "mensual": [],
-    "acumulado": []
-   },
-   "referencia": {
-    "total": {
      "n": 1,
      "modelo": {
-      "mae": 0.569,
-      "rmse": 0.569,
-      "sesgo": 0.569,
+      "mae": 0.65,
+      "rmse": 0.65,
+      "sesgo": 0.65,
       "pct_025": 0.0,
       "pct_05": 0.0,
       "pct_1": 1.0
      },
      "base": {
-      "mae": 0.741,
-      "rmse": 0.741,
-      "sesgo": 0.741,
+      "mae": 0.596,
+      "rmse": 0.596,
+      "sesgo": 0.596,
       "pct_025": 0.0,
       "pct_05": 0.0,
       "pct_1": 1.0
      },
      "comparacion": {
-      "mejora_mae": 0.172,
-      "gana_modelo": 1,
-      "gana_base": 0,
+      "mejora_mae": -0.054,
+      "gana_modelo": 0,
+      "gana_base": 1,
       "empates": 0,
       "conclusion": "no concluyente"
      },
@@ -67,25 +59,25 @@
      "v2-knn20+sc": {
       "n": 1,
       "modelo": {
-       "mae": 0.569,
-       "rmse": 0.569,
-       "sesgo": 0.569,
+       "mae": 0.65,
+       "rmse": 0.65,
+       "sesgo": 0.65,
        "pct_025": 0.0,
        "pct_05": 0.0,
        "pct_1": 1.0
       },
       "base": {
-       "mae": 0.741,
-       "rmse": 0.741,
-       "sesgo": 0.741,
+       "mae": 0.596,
+       "rmse": 0.596,
+       "sesgo": 0.596,
        "pct_025": 0.0,
        "pct_05": 0.0,
        "pct_1": 1.0
       },
       "comparacion": {
-       "mejora_mae": 0.172,
-       "gana_modelo": 1,
-       "gana_base": 0,
+       "mejora_mae": -0.054,
+       "gana_modelo": 0,
+       "gana_base": 1,
        "empates": 0,
        "conclusion": "no concluyente"
       },
@@ -97,25 +89,25 @@
       "mes": "2026-12",
       "n": 1,
       "modelo": {
-       "mae": 0.569,
-       "rmse": 0.569,
-       "sesgo": 0.569,
+       "mae": 0.65,
+       "rmse": 0.65,
+       "sesgo": 0.65,
        "pct_025": 0.0,
        "pct_05": 0.0,
        "pct_1": 1.0
       },
       "base": {
-       "mae": 0.741,
-       "rmse": 0.741,
-       "sesgo": 0.741,
+       "mae": 0.596,
+       "rmse": 0.596,
+       "sesgo": 0.596,
        "pct_025": 0.0,
        "pct_05": 0.0,
        "pct_1": 1.0
       },
       "comparacion": {
-       "mejora_mae": 0.172,
-       "gana_modelo": 1,
-       "gana_base": 0,
+       "mejora_mae": -0.054,
+       "gana_modelo": 0,
+       "gana_base": 1,
        "empates": 0,
        "conclusion": "no concluyente"
       },
@@ -127,27 +119,161 @@
       "hasta": "2026-12",
       "n": 1,
       "modelo": {
-       "mae": 0.569,
-       "rmse": 0.569,
-       "sesgo": 0.569,
+       "mae": 0.65,
+       "rmse": 0.65,
+       "sesgo": 0.65,
        "pct_025": 0.0,
        "pct_05": 0.0,
        "pct_1": 1.0
       },
       "base": {
-       "mae": 0.741,
-       "rmse": 0.741,
-       "sesgo": 0.741,
+       "mae": 0.596,
+       "rmse": 0.596,
+       "sesgo": 0.596,
        "pct_025": 0.0,
        "pct_05": 0.0,
        "pct_1": 1.0
       },
       "comparacion": {
-       "mejora_mae": 0.172,
-       "gana_modelo": 1,
-       "gana_base": 0,
+       "mejora_mae": -0.054,
+       "gana_modelo": 0,
+       "gana_base": 1,
        "empates": 0,
        "conclusion": "no concluyente"
+      },
+      "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
+     }
+    ]
+   },
+   "referencia": {
+    "total": {
+     "n": 2,
+     "modelo": {
+      "mae": 0.609,
+      "rmse": 0.611,
+      "sesgo": 0.609,
+      "pct_025": 0.0,
+      "pct_05": 0.0,
+      "pct_1": 1.0
+     },
+     "base": {
+      "mae": 0.668,
+      "rmse": 0.672,
+      "sesgo": 0.668,
+      "pct_025": 0.0,
+      "pct_05": 0.0,
+      "pct_1": 1.0
+     },
+     "comparacion": {
+      "mejora_mae": 0.059,
+      "gana_modelo": 1,
+      "gana_base": 1,
+      "empates": 0,
+      "conclusion": "no concluyente",
+      "ic95_mejora_mae": [
+       -0.054,
+       0.172
+      ]
+     },
+     "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
+    },
+    "por_version": {
+     "v2-knn20+sc": {
+      "n": 2,
+      "modelo": {
+       "mae": 0.609,
+       "rmse": 0.611,
+       "sesgo": 0.609,
+       "pct_025": 0.0,
+       "pct_05": 0.0,
+       "pct_1": 1.0
+      },
+      "base": {
+       "mae": 0.668,
+       "rmse": 0.672,
+       "sesgo": 0.668,
+       "pct_025": 0.0,
+       "pct_05": 0.0,
+       "pct_1": 1.0
+      },
+      "comparacion": {
+       "mejora_mae": 0.059,
+       "gana_modelo": 1,
+       "gana_base": 1,
+       "empates": 0,
+       "conclusion": "no concluyente",
+       "ic95_mejora_mae": [
+        -0.054,
+        0.172
+       ]
+      },
+      "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
+     }
+    },
+    "mensual": [
+     {
+      "mes": "2026-12",
+      "n": 2,
+      "modelo": {
+       "mae": 0.609,
+       "rmse": 0.611,
+       "sesgo": 0.609,
+       "pct_025": 0.0,
+       "pct_05": 0.0,
+       "pct_1": 1.0
+      },
+      "base": {
+       "mae": 0.668,
+       "rmse": 0.672,
+       "sesgo": 0.668,
+       "pct_025": 0.0,
+       "pct_05": 0.0,
+       "pct_1": 1.0
+      },
+      "comparacion": {
+       "mejora_mae": 0.059,
+       "gana_modelo": 1,
+       "gana_base": 1,
+       "empates": 0,
+       "conclusion": "no concluyente",
+       "ic95_mejora_mae": [
+        -0.054,
+        0.172
+       ]
+      },
+      "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
+     }
+    ],
+    "acumulado": [
+     {
+      "hasta": "2026-12",
+      "n": 2,
+      "modelo": {
+       "mae": 0.609,
+       "rmse": 0.611,
+       "sesgo": 0.609,
+       "pct_025": 0.0,
+       "pct_05": 0.0,
+       "pct_1": 1.0
+      },
+      "base": {
+       "mae": 0.668,
+       "rmse": 0.672,
+       "sesgo": 0.668,
+       "pct_025": 0.0,
+       "pct_05": 0.0,
+       "pct_1": 1.0
+      },
+      "comparacion": {
+       "mejora_mae": 0.059,
+       "gana_modelo": 1,
+       "gana_base": 1,
+       "empates": 0,
+       "conclusion": "no concluyente",
+       "ic95_mejora_mae": [
+        -0.054,
+        0.172
+       ]
       },
       "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
      }
@@ -157,9 +283,9 @@
   "raquelalonso22": {
    "nombre": "Raquel",
    "cobertura": {
-    "notas_nuevas": 1,
+    "notas_nuevas": 2,
     "estricta": {
-     "n": 1,
+     "n": 2,
      "pct": 1.0
     },
     "ampliada": {
@@ -179,57 +305,65 @@
    },
    "principal": {
     "total": {
-     "n": 1,
+     "n": 2,
      "modelo": {
-      "mae": 0.593,
-      "rmse": 0.593,
-      "sesgo": 0.593,
+      "mae": 0.48,
+      "rmse": 0.493,
+      "sesgo": 0.48,
       "pct_025": 0.0,
-      "pct_05": 0.0,
+      "pct_05": 0.5,
       "pct_1": 1.0
      },
      "base": {
-      "mae": 0.138,
-      "rmse": 0.138,
-      "sesgo": 0.138,
-      "pct_025": 1.0,
-      "pct_05": 1.0,
+      "mae": 0.37,
+      "rmse": 0.437,
+      "sesgo": 0.37,
+      "pct_025": 0.5,
+      "pct_05": 0.5,
       "pct_1": 1.0
      },
      "comparacion": {
-      "mejora_mae": -0.455,
-      "gana_modelo": 0,
+      "mejora_mae": -0.109,
+      "gana_modelo": 1,
       "gana_base": 1,
       "empates": 0,
-      "conclusion": "no concluyente"
+      "conclusion": "no concluyente",
+      "ic95_mejora_mae": [
+       -0.455,
+       0.236
+      ]
      },
      "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
     },
     "por_version": {
      "v2-knn20+e1i182+sc": {
-      "n": 1,
+      "n": 2,
       "modelo": {
-       "mae": 0.593,
-       "rmse": 0.593,
-       "sesgo": 0.593,
+       "mae": 0.48,
+       "rmse": 0.493,
+       "sesgo": 0.48,
        "pct_025": 0.0,
-       "pct_05": 0.0,
+       "pct_05": 0.5,
        "pct_1": 1.0
       },
       "base": {
-       "mae": 0.138,
-       "rmse": 0.138,
-       "sesgo": 0.138,
-       "pct_025": 1.0,
-       "pct_05": 1.0,
+       "mae": 0.37,
+       "rmse": 0.437,
+       "sesgo": 0.37,
+       "pct_025": 0.5,
+       "pct_05": 0.5,
        "pct_1": 1.0
       },
       "comparacion": {
-       "mejora_mae": -0.455,
-       "gana_modelo": 0,
+       "mejora_mae": -0.109,
+       "gana_modelo": 1,
        "gana_base": 1,
        "empates": 0,
-       "conclusion": "no concluyente"
+       "conclusion": "no concluyente",
+       "ic95_mejora_mae": [
+        -0.455,
+        0.236
+       ]
       },
       "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
      }
@@ -237,29 +371,33 @@
     "mensual": [
      {
       "mes": "2026-12",
-      "n": 1,
+      "n": 2,
       "modelo": {
-       "mae": 0.593,
-       "rmse": 0.593,
-       "sesgo": 0.593,
+       "mae": 0.48,
+       "rmse": 0.493,
+       "sesgo": 0.48,
        "pct_025": 0.0,
-       "pct_05": 0.0,
+       "pct_05": 0.5,
        "pct_1": 1.0
       },
       "base": {
-       "mae": 0.138,
-       "rmse": 0.138,
-       "sesgo": 0.138,
-       "pct_025": 1.0,
-       "pct_05": 1.0,
+       "mae": 0.37,
+       "rmse": 0.437,
+       "sesgo": 0.37,
+       "pct_025": 0.5,
+       "pct_05": 0.5,
        "pct_1": 1.0
       },
       "comparacion": {
-       "mejora_mae": -0.455,
-       "gana_modelo": 0,
+       "mejora_mae": -0.109,
+       "gana_modelo": 1,
        "gana_base": 1,
        "empates": 0,
-       "conclusion": "no concluyente"
+       "conclusion": "no concluyente",
+       "ic95_mejora_mae": [
+        -0.455,
+        0.236
+       ]
       },
       "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
      }
@@ -267,29 +405,33 @@
     "acumulado": [
      {
       "hasta": "2026-12",
-      "n": 1,
+      "n": 2,
       "modelo": {
-       "mae": 0.593,
-       "rmse": 0.593,
-       "sesgo": 0.593,
+       "mae": 0.48,
+       "rmse": 0.493,
+       "sesgo": 0.48,
        "pct_025": 0.0,
-       "pct_05": 0.0,
+       "pct_05": 0.5,
        "pct_1": 1.0
       },
       "base": {
-       "mae": 0.138,
-       "rmse": 0.138,
-       "sesgo": 0.138,
-       "pct_025": 1.0,
-       "pct_05": 1.0,
+       "mae": 0.37,
+       "rmse": 0.437,
+       "sesgo": 0.37,
+       "pct_025": 0.5,
+       "pct_05": 0.5,
        "pct_1": 1.0
       },
       "comparacion": {
-       "mejora_mae": -0.455,
-       "gana_modelo": 0,
+       "mejora_mae": -0.109,
+       "gana_modelo": 1,
        "gana_base": 1,
        "empates": 0,
-       "conclusion": "no concluyente"
+       "conclusion": "no concluyente",
+       "ic95_mejora_mae": [
+        -0.455,
+        0.236
+       ]
       },
       "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
      }
@@ -297,57 +439,65 @@
    },
    "referencia": {
     "total": {
-     "n": 1,
+     "n": 2,
      "modelo": {
-      "mae": 0.593,
-      "rmse": 0.593,
-      "sesgo": 0.593,
+      "mae": 0.48,
+      "rmse": 0.493,
+      "sesgo": 0.48,
       "pct_025": 0.0,
-      "pct_05": 0.0,
+      "pct_05": 0.5,
       "pct_1": 1.0
      },
      "base": {
-      "mae": 0.138,
-      "rmse": 0.138,
-      "sesgo": 0.138,
-      "pct_025": 1.0,
-      "pct_05": 1.0,
+      "mae": 0.37,
+      "rmse": 0.437,
+      "sesgo": 0.37,
+      "pct_025": 0.5,
+      "pct_05": 0.5,
       "pct_1": 1.0
      },
      "comparacion": {
-      "mejora_mae": -0.455,
-      "gana_modelo": 0,
+      "mejora_mae": -0.109,
+      "gana_modelo": 1,
       "gana_base": 1,
       "empates": 0,
-      "conclusion": "no concluyente"
+      "conclusion": "no concluyente",
+      "ic95_mejora_mae": [
+       -0.455,
+       0.236
+      ]
      },
      "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
     },
     "por_version": {
      "v2-knn20+e1i182+sc": {
-      "n": 1,
+      "n": 2,
       "modelo": {
-       "mae": 0.593,
-       "rmse": 0.593,
-       "sesgo": 0.593,
+       "mae": 0.48,
+       "rmse": 0.493,
+       "sesgo": 0.48,
        "pct_025": 0.0,
-       "pct_05": 0.0,
+       "pct_05": 0.5,
        "pct_1": 1.0
       },
       "base": {
-       "mae": 0.138,
-       "rmse": 0.138,
-       "sesgo": 0.138,
-       "pct_025": 1.0,
-       "pct_05": 1.0,
+       "mae": 0.37,
+       "rmse": 0.437,
+       "sesgo": 0.37,
+       "pct_025": 0.5,
+       "pct_05": 0.5,
        "pct_1": 1.0
       },
       "comparacion": {
-       "mejora_mae": -0.455,
-       "gana_modelo": 0,
+       "mejora_mae": -0.109,
+       "gana_modelo": 1,
        "gana_base": 1,
        "empates": 0,
-       "conclusion": "no concluyente"
+       "conclusion": "no concluyente",
+       "ic95_mejora_mae": [
+        -0.455,
+        0.236
+       ]
       },
       "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
      }
@@ -355,29 +505,33 @@
     "mensual": [
      {
       "mes": "2026-12",
-      "n": 1,
+      "n": 2,
       "modelo": {
-       "mae": 0.593,
-       "rmse": 0.593,
-       "sesgo": 0.593,
+       "mae": 0.48,
+       "rmse": 0.493,
+       "sesgo": 0.48,
        "pct_025": 0.0,
-       "pct_05": 0.0,
+       "pct_05": 0.5,
        "pct_1": 1.0
       },
       "base": {
-       "mae": 0.138,
-       "rmse": 0.138,
-       "sesgo": 0.138,
-       "pct_025": 1.0,
-       "pct_05": 1.0,
+       "mae": 0.37,
+       "rmse": 0.437,
+       "sesgo": 0.37,
+       "pct_025": 0.5,
+       "pct_05": 0.5,
        "pct_1": 1.0
       },
       "comparacion": {
-       "mejora_mae": -0.455,
-       "gana_modelo": 0,
+       "mejora_mae": -0.109,
+       "gana_modelo": 1,
        "gana_base": 1,
        "empates": 0,
-       "conclusion": "no concluyente"
+       "conclusion": "no concluyente",
+       "ic95_mejora_mae": [
+        -0.455,
+        0.236
+       ]
       },
       "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
      }
@@ -385,29 +539,33 @@
     "acumulado": [
      {
       "hasta": "2026-12",
-      "n": 1,
+      "n": 2,
       "modelo": {
-       "mae": 0.593,
-       "rmse": 0.593,
-       "sesgo": 0.593,
+       "mae": 0.48,
+       "rmse": 0.493,
+       "sesgo": 0.48,
        "pct_025": 0.0,
-       "pct_05": 0.0,
+       "pct_05": 0.5,
        "pct_1": 1.0
       },
       "base": {
-       "mae": 0.138,
-       "rmse": 0.138,
-       "sesgo": 0.138,
-       "pct_025": 1.0,
-       "pct_05": 1.0,
+       "mae": 0.37,
+       "rmse": 0.437,
+       "sesgo": 0.37,
+       "pct_025": 0.5,
+       "pct_05": 0.5,
        "pct_1": 1.0
       },
       "comparacion": {
-       "mejora_mae": -0.455,
-       "gana_modelo": 0,
+       "mejora_mae": -0.109,
+       "gana_modelo": 1,
        "gana_base": 1,
        "empates": 0,
-       "conclusion": "no concluyente"
+       "conclusion": "no concluyente",
+       "ic95_mejora_mae": [
+        -0.455,
+        0.236
+       ]
       },
       "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
      }
@@ -416,68 +574,100 @@
    "comparacion_modelos": {
     "principal": {
      "v2-knn20": {
-      "n": 1,
+      "n": 2,
       "version_activa": [
        "v2-knn20+e1i182+sc"
       ],
-      "mae_activo": 0.593,
-      "mae_sombra": 0.742,
-      "mae_base": 0.138,
+      "mae_activo": 0.48,
+      "mae_sombra": 0.632,
+      "mae_base": 0.37,
       "frente_sombra": {
-       "mejora_mae": 0.149
+       "mejora_mae": 0.152,
+       "ic95_mejora_mae": [
+        0.149,
+        0.156
+       ]
       },
       "frente_base": {
-       "mejora_mae": -0.455
+       "mejora_mae": -0.11,
+       "ic95_mejora_mae": [
+        -0.455,
+        0.236
+       ]
       },
       "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
      },
      "v2-knn20+e1i182": {
-      "n": 1,
+      "n": 2,
       "version_activa": [
        "v2-knn20+e1i182+sc"
       ],
-      "mae_activo": 0.593,
-      "mae_sombra": 0.588,
-      "mae_base": 0.138,
+      "mae_activo": 0.48,
+      "mae_sombra": 0.478,
+      "mae_base": 0.37,
       "frente_sombra": {
-       "mejora_mae": -0.005
+       "mejora_mae": -0.002,
+       "ic95_mejora_mae": [
+        -0.005,
+        0.001
+       ]
       },
       "frente_base": {
-       "mejora_mae": -0.455
+       "mejora_mae": -0.11,
+       "ic95_mejora_mae": [
+        -0.455,
+        0.236
+       ]
       },
       "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
      }
     },
     "referencia": {
      "v2-knn20": {
-      "n": 1,
+      "n": 2,
       "version_activa": [
        "v2-knn20+e1i182+sc"
       ],
-      "mae_activo": 0.593,
-      "mae_sombra": 0.742,
-      "mae_base": 0.138,
+      "mae_activo": 0.48,
+      "mae_sombra": 0.632,
+      "mae_base": 0.37,
       "frente_sombra": {
-       "mejora_mae": 0.149
+       "mejora_mae": 0.152,
+       "ic95_mejora_mae": [
+        0.149,
+        0.156
+       ]
       },
       "frente_base": {
-       "mejora_mae": -0.455
+       "mejora_mae": -0.11,
+       "ic95_mejora_mae": [
+        -0.455,
+        0.236
+       ]
       },
       "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
      },
      "v2-knn20+e1i182": {
-      "n": 1,
+      "n": 2,
       "version_activa": [
        "v2-knn20+e1i182+sc"
       ],
-      "mae_activo": 0.593,
-      "mae_sombra": 0.588,
-      "mae_base": 0.138,
+      "mae_activo": 0.48,
+      "mae_sombra": 0.478,
+      "mae_base": 0.37,
       "frente_sombra": {
-       "mejora_mae": -0.005
+       "mejora_mae": -0.002,
+       "ic95_mejora_mae": [
+        -0.005,
+        0.001
+       ]
       },
       "frente_base": {
-       "mejora_mae": -0.455
+       "mejora_mae": -0.11,
+       "ic95_mejora_mae": [
+        -0.455,
+        0.236
+       ]
       },
       "aviso": "muestra pequeña (menos de 30): no sacar conclusiones"
      }

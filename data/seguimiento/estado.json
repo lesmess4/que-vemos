@@ -48,6 +48,7 @@
    "115665",
    "1159206",
    "11660",
+   "1170608",
    "1178602",
    "1182861",
    "12",
@@ -608,6 +609,7 @@
    "680",
    "693134",
    "695721",
+   "70",
    "710356",
    "716532",
    "718821",
@@ -685,6 +687,27 @@
     "nuevas": 1,
     "estricta": 0,
     "ampliada": 1,
+    "excluida": 0,
+    "reclasificadas": 0,
+    "cambios_nota": 0,
+    "vistas_sin_nota_pendientes": 0
+   },
+   "raquelalonso22": {
+    "nuevas": 1,
+    "estricta": 1,
+    "ampliada": 0,
+    "excluida": 0,
+    "reclasificadas": 0,
+    "cambios_nota": 0,
+    "vistas_sin_nota_pendientes": 0
+   }
+  },
+  {
+   "fecha": "2026-12-27T13:03",
+   "lesmess4": {
+    "nuevas": 1,
+    "estricta": 1,
+    "ampliada": 0,
     "excluida": 0,
     "reclasificadas": 0,
     "cambios_nota": 0,
@@ -897,6 +920,33 @@
    "n_pred": {
     "lesmess4": 2,
     "raquelalonso22": 2
+   },
+   "sombras": {
+    "raquelalonso22": [
+     "v2-knn20+e1i182",
+     "v2-knn20"
+    ]
+   }
+  },
+  {
+   "foto": "2026-12-27-semanal",
+   "fecha": "2026-12-27T13:10",
+   "modo": "semanal",
+   "version": {
+    "lesmess4": "v2-knn20+sc",
+    "raquelalonso22": "v2-knn20+e1i182+sc"
+   },
+   "hash_modelo": {
+    "lesmess4": "9fd93951c4",
+    "raquelalonso22": "8050350011"
+   },
+   "n_entreno": {
+    "lesmess4": 385,
+    "raquelalonso22": 286
+   },
+   "n_pred": {
+    "lesmess4": 9852,
+    "raquelalonso22": 9946
    },
    "sombras": {
     "raquelalonso22": [

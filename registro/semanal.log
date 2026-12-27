@@ -1,44 +1,45 @@
-== semanal 2026-12-20 12:00:44 UTC
+== semanal 2026-12-27 13:03:37 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
    200 https://letterboxd.com/film/parasite-2019/
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
-   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-20/
+   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-27/
 aviso: lesmess4 films HTTP Error 403: Forbidden
-lesmess4: +1 vistas, +1 notas, 0 notas cambiadas, +1 en watchlist
+lesmess4: +1 vistas, +1 notas, 2 notas cambiadas, +3 en watchlist
 aviso: raquelalonso22 films HTTP Error 403: Forbidden
-raquelalonso22: +1 vistas, +1 notas, 1 notas cambiadas, +0 en watchlist
-seguimiento/evaluar: {'lesmess4': {'nuevas': 1, 'estricta': 0, 'ampliada': 1, 'excluida': 0, 'reclasificadas': 0, 'cambios_nota': 0, 'vistas_sin_nota_pendientes': 0}, 'raquelalonso22': {'nuevas': 1, 'estricta': 1, 'ampliada': 0, 'excluida': 0, 'reclasificadas': 0, 'cambios_nota': 0, 'vistas_sin_nota_pendientes': 0}}
-conservadas 1694 pelis de páginas fallidas
-692 páginas, 172 directores, 10091 candidatas
-25/27
-46 nuevas consultadas; 29 enlazadas; 324 en total
-[0;93m2026-12-20 12:02:52.975539471 [W:onnxruntime:Default, device_discovery.cc:132 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename ""5620e0c7-8062-4dce-aeb7-520c7ef76171"" dit not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-vectores e5C: revisadas 2534, codificadas 40, sin texto 0, fallos de descarga 0, total con vector 9989, 85 s, RAM pico 536 MB
-10157 pelis con datos; 5009 en alguna plataforma de suscripción
-130 llegadas nuevas; 189 pelis con novedades en las últimas 3 semanas
-10157 pelis revisadas; 616 son secuelas
-30 películas en 7 cines; 29 enlazadas con TMDB; 10 con sesiones en VOSE; 1 sin enlazar: ['Royal Ballet: El cascanueces']
-160 en cartelera; 156 enlazadas con Letterboxd
-10157
-9609 pósters; 30 nuevos en mosaicos [387, 388]
-7627 vistas por A/B: 285 196 secuelas pendientes A/B: 416 423
-10184
-29 pelis en cartelera; 5 sin media fiable
-pendientes 48
-10157
-pendientes 28
-10157 7731 con tráiler
-recs.json 7627 7398 carteles 7522 fotogramas 6592 tráileres 129 novedades
-lookup.json 10184 9565 carteles 9393 fotogramas 7699 tráileres 189 novedades
-cines.json 29 29 carteles 29 fotogramas 26 tráileres 0 novedades
-sinopsis 9944
-firma marcada en la web {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-20', 'explicaciones': 'rrf-177f3cfe37'}
-seguimiento/foto: semanal {'lesmess4': 9805, 'raquelalonso22': 9899}
-firma registrada en motor {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-20', 'explicaciones': 'rrf-177f3cfe37'}
-OK 2026-12-20
+raquelalonso22: +1 vistas, +1 notas, 1 notas cambiadas, +6 en watchlist
+seguimiento/evaluar: {'lesmess4': {'nuevas': 1, 'estricta': 1, 'ampliada': 0, 'excluida': 0, 'reclasificadas': 0, 'cambios_nota': 0, 'vistas_sin_nota_pendientes': 0}, 'raquelalonso22': {'nuevas': 1, 'estricta': 1, 'ampliada': 0, 'excluida': 0, 'reclasificadas': 0, 'cambios_nota': 0, 'vistas_sin_nota_pendientes': 0}}
+conservadas 1699 pelis de páginas fallidas
+692 páginas, 172 directores, 10097 candidatas
+25/33
+55 nuevas consultadas; 36 enlazadas; 360 en total
+[0;93m2026-12-27 13:05:22.373959002 [W:onnxruntime:Default, device_discovery.cc:325 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:92 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+vectores e5C: revisadas 2607, codificadas 88, sin texto 2, fallos de descarga 0, total con vector 10034, 67 s, RAM pico 536 MB
+10204 pelis con datos; 5040 en alguna plataforma de suscripción
+56 llegadas nuevas; 236 pelis con novedades en las últimas 3 semanas
+10204 pelis revisadas; 623 son secuelas
+29 películas en 7 cines; 28 enlazadas con TMDB; 10 con sesiones en VOSE; 1 sin enlazar: ["BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING"]
+144 en cartelera; 140 enlazadas con Letterboxd
+10205
+9930 pósters; 321 nuevos en mosaicos [389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401]
+7635 vistas por A/B: 286 197 secuelas pendientes A/B: 416 423
+10233
+27 pelis en cartelera; 4 sin media fiable
+pendientes 58
+10205
+pendientes 38
+10205 7767 con tráiler
+recs.json 7635 7561 carteles 7530 fotogramas 6594 tráileres 162 novedades
+lookup.json 10233 9887 carteles 9438 fotogramas 7735 tráileres 236 novedades
+cines.json 27 27 carteles 27 fotogramas 25 tráileres 0 novedades
+refs 246 sin ficha 8 huella 4b20b8577f
+sinopsis 9992
+firma marcada en la web {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-27', 'explicaciones': 'rrf-177f3cfe37'}
+seguimiento/foto: semanal {'lesmess4': 9852, 'raquelalonso22': 9946}
+firma registrada en motor {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-27', 'explicaciones': 'rrf-177f3cfe37'}
+OK 2026-12-27
 site OK
 web publicada
-== fin 12:09:05 código 0
+== fin 13:10:53 código 0
