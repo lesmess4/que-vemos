@@ -30,3 +30,15 @@
 **Pruebas:**
 - `cd /tmp && python3 -I <motor>/pruebas/test_recuerda.py` (10 pruebas).
 - Comparación completa knn/rrf y simulación de firma y reversión en `recomendador/mejoras/p4_validar.sh` y `p5_simular_firma.sh`.
+
+## «Según el ánimo» (fase 3 de las mejoras)
+
+**Qué hace.** Una pestaña en «En casa» con 33 ánimos. Al elegir uno salen las películas que encajan, por nota prevista y con los filtros de siempre. Las notas previstas **no cambian**.
+
+- **Lista de ánimos:** `data/animos.json`, editable a mano (instrucciones en `_ayuda`). `fuera` veta una película concreta en un ánimo. El siguiente diario o semanal lo aplica.
+- **Interruptor:** `"animos": true` en `data/funciones.json`. Con `false`, el siguiente diario publica la web sin la pestaña ni `animos.json`.
+- **Cálculo** (`semantica/animos.py`, tras `enrich_web.py`): requisito de géneros; parecido semántico de harrier (consultas del ánimo frente a sinopsis + keywords, sin títulos) y temáticas de Letterboxd que suman o restan. Solo harrier daba listas malas: las sinopsis dicen de qué va una película, no qué tono tiene.
+- **Vectores:** `data/vectores/harrierC/` (13 MB). El semanal codifica las películas nuevas y revisa 1/4 del catálogo; el diario solo recalcula las listas (< 1 s, sin modelo). El modelo (ONNX fp16, 553 MB, sin torch) se descarga solo si hay algo que codificar. Los textos de TMDB no se guardan.
+- **Fallos:** si fallan los vectores se usan los anteriores; si falla `animos.py`, la web sale sin la pestaña.
+- **Peso en el móvil:** `animos.json` ≈ 37 KB comprimido, y solo al abrir la pestaña.
+- **Pruebas:** `pruebas/animos/tests.js` (10).

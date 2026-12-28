@@ -36,6 +36,7 @@ python3 -I $D/build_cines.py
 python3 -I $D/details_es.py
 python3 -I $D/trailers.py
 python3 -I $D/enrich_web.py
+python3 -I $D/semantica/animos.py || echo "aviso: falló semantica/animos.py (la web sale sin la pestaña «Según el ánimo»)"
 python3 -I $D/firma_modelos.py marcar_web  # viaja con la web: solo cuenta si main se publica
 if [ $REGEN = 1 ]; then
   if python3 -I $D/seguimiento/foto.py --despliegue; then python3 -I $D/firma_modelos.py registrar
