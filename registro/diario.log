@@ -1,27 +1,28 @@
-== diario 2026-12-28 18:12:43 UTC
+== diario 2026-12-29 15:57:57 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
    200 https://letterboxd.com/film/parasite-2019/
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
-   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-28/
-vectores e5C: revisadas 1, codificadas 0, sin texto 1, fallos de descarga 0, total con vector 10034, 0 s, RAM pico 96 MB
-29 películas en 7 cines; 28 enlazadas con TMDB; 13 con sesiones en VOSE; 1 sin enlazar: ["BTS WORLD TOUR 'ARIRANG' IN JAKARTA: LIVE VIEWING"]
-145 en cartelera; 141 enlazadas con Letterboxd
-27 pelis en cartelera; 4 sin media fiable
-pendientes 21
-10206
-pendientes 1
-10206 7767 con tráiler
+   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-29/
+[0;93m2026-12-29 15:58:11.317132174 [W:onnxruntime:Default, device_discovery.cc:132 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename ""5620e0c7-8062-4dce-aeb7-520c7ef76171"" dit not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+vectores e5C: revisadas 1, codificadas 1, sin texto 0, fallos de descarga 0, total con vector 10035, 2 s, RAM pico 529 MB
+29 películas en 7 cines; 29 enlazadas con TMDB; 7 con sesiones en VOSE; 0 sin enlazar: []
+146 en cartelera; 142 enlazadas con Letterboxd
+28 pelis en cartelera; 6 sin media fiable
+pendientes 23
+10209
+pendientes 3
+10209 7769 con tráiler
 recs.json 7635 7561 carteles 7530 fotogramas 6594 tráileres 162 novedades
 lookup.json 10233 9887 carteles 9438 fotogramas 7735 tráileres 236 novedades
-cines.json 27 27 carteles 27 fotogramas 25 tráileres 0 novedades
+cines.json 28 26 carteles 27 fotogramas 25 tráileres 0 novedades
 refs 246 sin ficha 8 huella 4b20b8577f
-sinopsis 9992
+sinopsis 9994
 firma marcada en la web {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-27', 'explicaciones': 'rrf-177f3cfe37'}
-seguimiento/foto: diaria {'lesmess4': 1, 'raquelalonso22': 1}
+seguimiento/foto: diaria {'lesmess4': 3, 'raquelalonso22': 3}
 OK
 site OK
 web publicada
-== fin 18:13:07 código 0
+== fin 15:58:33 código 0
