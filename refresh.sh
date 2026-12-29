@@ -15,6 +15,10 @@ python3 -I $D/validate.py $A >/dev/null; python3 -I $D/validate.py $B >/dev/null
 python3 -I $D/estrenos_plat.py
 # Vectores e5: nuevas + revisión de 1/4 del catálogo. Si falla, «Os recuerda a» usa el KNN tradicional; no bloquea nada.
 python3 -I $D/semantica/vectores.py actualizar --semanal || echo "aviso: falló semantica/vectores.py (se sigue con los vectores anteriores)"
+# Vectores harrier de los ánimos (solo si están activados). Si falla, se sigue con los anteriores.
+if python3 -I $D/semantica/animos.py activo; then
+  python3 -I $D/semantica/vectores.py actualizar --modelo harrier --semanal || echo "aviso: fallaron los vectores de los ánimos (se sigue con los anteriores)"
+fi
 python3 -I $D/recommend.py $A $B --top 1 >/dev/null
 python3 -I $D/streaming.py $([ -z "$QUICK" ] && echo --refresh)
 python3 -I $D/novedades.py
@@ -29,6 +33,7 @@ python3 -I $D/build_cines.py
 python3 -I $D/details_es.py
 python3 -I $D/trailers.py
 python3 -I $D/enrich_web.py
+python3 -I $D/semantica/animos.py || echo "aviso: falló semantica/animos.py (la web sale sin la pestaña «Según el ánimo»)"
 python3 -I $D/firma_modelos.py marcar_web  # viaja con la web: solo cuenta si main se publica
 if python3 -I $D/seguimiento/foto.py; then python3 -I $D/firma_modelos.py registrar
 else echo "aviso: falló seguimiento/foto.py (no afecta a la app); la firma no se registra y la próxima diaria lo repetirá"; fi

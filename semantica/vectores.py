@@ -1,18 +1,29 @@
-"""Vectores e5 (receta C) del catálogo, incrementales. Solo se publican VECTORES y hashes, nunca textos de TMDB.
-  python3 -I semantica/vectores.py actualizar [--semanal] [--reconstruir]
+"""Vectores (receta C) del catálogo, incrementales: e5 para «Os recuerda a» y, con --modelo harrier, los de los ánimos. Solo se publican VECTORES y hashes, nunca textos de TMDB.
+  python3 -I semantica/vectores.py actualizar [--modelo e5|harrier] [--semanal] [--reconstruir]
     - nuevas: películas de data/films.json sin vector → descarga texto, codifica.
     - --semanal: además revisa 1/4 del catálogo (tmdb % 4 == semana ISO % 4): si el texto de la receta cambió (hash), recodifica.
       Así cada película se revisa cada ~4 semanas.
     - --reconstruir: vuelve a descargar y codificar todo y recalcula la media del centrado (la única vez que cambia).
-  Guardado en data/vectores/e5C/: indice.json {tmdb: [bloque, fila, hash]}, bloques bNNNN.npy (float16, solo se añaden;
+  Guardado en data/vectores/e5C/ (o harrierC/): indice.json {tmdb: [bloque, fila, hash]}, bloques bNNNN.npy (float16, solo se añaden;
   una película recodificada apunta a su fila nueva) y meta.json (configuración, media fija del centrado).
   cargar() -> (posición por tmdb, matriz centrada y normalizada) o None si algo falla: quien la use sigue sin semántica."""
 import os, sys, json, time, hashlib, datetime, concurrent.futures as cf
 import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
-DIR = os.path.join(BASE, 'data', 'vectores', 'e5C')
+DIR = os.path.join(BASE, 'data', 'vectores', 'e5C')      # la cambia usar('harrier')
+MODELO = 'e5'
 NBARRIDO = 4
+
+def usar(modelo):
+    """Elige el juego de vectores de este proceso: 'e5' (por defecto) o 'harrier'."""
+    global DIR, MODELO
+    if modelo not in ('e5', 'harrier'): raise ValueError(f'modelo desconocido: {modelo}')
+    MODELO, DIR = modelo, os.path.join(BASE, 'data', 'vectores', modelo + 'C')
+
+def _cod():
+    import importlib
+    return importlib.import_module(MODELO)
 
 def _leer(nombre, defecto):
     p = os.path.join(DIR, nombre)
@@ -27,7 +38,7 @@ def _escribir(nombre, obj):
 def cargar():
     """(pos, X): X[pos[tmdb]] es el vector centrado (media fija de meta.json) y normalizado. None si no hay o falla."""
     try:
-        import e5
+        e5 = _cod()
         meta, ind = _leer('meta.json', None), _leer('indice.json', None)
         if not meta or not ind or meta.get('id') != e5.ID: return None
         bl = {}; pos, filas = {}, []
@@ -42,7 +53,8 @@ def cargar():
         print(f'aviso: vectores no disponibles ({type(e).__name__}: {e})', file=sys.stderr); return None
 
 def actualizar(semanal=False, reconstruir=False):
-    import e5, textos
+    import textos
+    e5 = _cod()
     t0 = time.time()
     films = json.load(open(os.path.join(BASE, 'data', 'films.json')))
     ids = sorted({int(f['tmdb']) for f in films.values() if f.get('tmdb')})
@@ -83,7 +95,7 @@ def actualizar(semanal=False, reconstruir=False):
         meta = {'id': e5.ID, 'media': [round(float(x), 6) for x in X.mean(0)], 'n_media': int(len(X)),
                 'fecha_media': datetime.date.today().isoformat()}
     _escribir('indice.json', ind); _escribir('meta.json', meta)
-    print(f'vectores e5C: revisadas {len(revisar)}, codificadas {n_cod}, sin texto {len(vacios)}, fallos de descarga {fallos}, '
+    print(f'vectores {MODELO}C: revisadas {len(revisar)}, codificadas {n_cod}, sin texto {len(vacios)}, fallos de descarga {fallos}, '
           f'total con vector {sum(1 for v in ind.values() if v[1] >= 0)}, {time.time() - t0:.0f} s, RAM pico '
           f'{__import__("resource").getrusage(__import__("resource").RUSAGE_SELF).ru_maxrss // 1024} MB')
 
@@ -97,4 +109,5 @@ def _crudos(ind):
 
 if __name__ == '__main__':
     if len(sys.argv) < 2 or sys.argv[1] != 'actualizar': sys.exit(__doc__)
+    if '--modelo' in sys.argv: usar(sys.argv[sys.argv.index('--modelo') + 1])
     actualizar(semanal='--semanal' in sys.argv, reconstruir='--reconstruir' in sys.argv)

@@ -1,0 +1,155 @@
+candidatas 7535 sin temáticas 2249
+disponibles por ánimo {'ligera': 48, 'negro': 56, 'tierna': 46, 'gamberra': 39, 'llorar': 76, 'abrazo': 45, 'superacion': 45, 'familia': 69, 'romcom': 50, 'imposible': 71, 'desamor': 64, 'sensual': 38, 'miedo': 39, 'sangre': 28, 'tension': 42, 'malcuerpo': 25, 'pensar': 54, 'cabeza': 29, 'misterio': 60, 'rara': 40, 'injusticia': 67, 'aventura': 44, 'accion': 39, 'fantasia': 53, 'espacio': 23, 'viaje': 43, 'epoca': 49, 'verano': 34, 'calma': 34, 'musica': 45, 'golpe': 36, 'mafia': 57, 'infancia': 37}
+
+===== 1. ORDEN (misma lista actual)
+
+## Algo ligero para reír  lista 150, disponibles 48
+  actual  El apartamento 4.6 | El moderno Sherlock Holmes 4.3 | Playtime 4.1 | Los caballeros de la mesa cuadrada y sus locos seguidores 4.1 | Toni Erdmann 4.1 | Sucedió una noche 4.0 | Shrek 2 4.0 | La vida de Brian 3.9 | La LEGO película 3.9 | Las hojas muertas 3.9
+  50/50   El apartamento 4.6 | Loquilandia 3.9 | Annie Hall 3.8 | Sucedió una noche 4.0 | Cómo perder a un chico en 10 días 3.7 | La vida de Brian 3.9 | El experto 3.6 | Se armó la gorda 3.6 | El club de las luchadoras 3.6 | El moderno Sherlock Holmes 4.3
+  65/35   Loquilandia 3.9 | Annie Hall 3.8 | El apartamento 4.6 | Cómo perder a un chico en 10 días 3.7 | El experto 3.6 | Sucedió una noche 4.0 | El club de las luchadoras 3.6 | Se armó la gorda 3.6 | La vida de Brian 3.9 | El terror de las chicas 3.3
+  80/20   Loquilandia 3.9 | Annie Hall 3.8 | El apartamento 4.6 | El experto 3.6 | Cómo perder a un chico en 10 días 3.7 | El club de las luchadoras 3.6 | Se armó la gorda 3.6 | El terror de las chicas 3.3 | Sucedió una noche 4.0 | Las vacaciones del señor Hulot 3.4
+
+## Que nos dé un abrazo  lista 150, disponibles 45
+  actual  La canción del mar 4.4 | Nicky, la aprendiz de bruja 4.3 | Intocable 4.3 | Comer, beber, amar 4.3 | Jatuh Cinta Seperti di Film-Film 4.3 | Ponyo en el acantilado 4.2 | Una historia verdadera 4.2 | Amélie y los secretos de la lluvia 4.2 | Sing Street 4.2 | Un amor contra viento y marea 4.1
+  50/50   Intocable 4.3 | La canción del mar 4.4 | Tomates verdes fritos 4.0 | Tres avellanas para Cenicienta 4.0 | Jatuh Cinta Seperti di Film-Film 4.3 | Nicky, la aprendiz de bruja 4.3 | Un amor contra viento y marea 4.1 | Comer, beber, amar 4.3 | Arrietty y el mundo de los diminutos 3.9 | El cartero (y Pablo Neruda) 3.8
+  65/35   Intocable 4.3 | La canción del mar 4.4 | Tomates verdes fritos 4.0 | Tres avellanas para Cenicienta 4.0 | Jatuh Cinta Seperti di Film-Film 4.3 | Un niño grande 3.5 | Nicky, la aprendiz de bruja 4.3 | Un amor contra viento y marea 4.1 | El hombre tranquilo 3.6 | Arrietty y el mundo de los diminutos 3.9
+  80/20   Intocable 4.3 | Tomates verdes fritos 4.0 | La canción del mar 4.4 | Un niño grande 3.5 | Tres avellanas para Cenicienta 4.0 | Definitivamente, quizás 3.1 | El hombre tranquilo 3.6 | Jatuh Cinta Seperti di Film-Film 4.3 | Un amor contra viento y marea 4.1 | El cartero (y Pablo Neruda) 3.8
+
+## Llorar a gusto  lista 150, disponibles 76
+  actual  Sonata de otoño 4.6 | Yi Yi 4.6 | Nadie sabe 4.5 | Cuentos de Tokio 4.5 | Cómo hacerse millonario antes de que muera la abuela 4.5 | Still walking 4.4 | Breve encuentro 4.3 | Fanny y Alexander 4.2 | El clan de hierro 4.2 | Nuestra hermana pequeña 4.1
+  50/50   Cómo hacerse millonario antes de que muera la abuela 4.5 | Still walking 4.4 | Nadie sabe 4.5 | Nuestra hermana pequeña 4.1 | Sonata de otoño 4.6 | The Farewell 4.0 | Cría cuervos 4.1 | Memorias de un caracol 4.1 | Alabama Monroe 4.0 | Tokyo Sonata 4.1
+  65/35   Cómo hacerse millonario antes de que muera la abuela 4.5 | Still walking 4.4 | Nuestra hermana pequeña 4.1 | The Farewell 4.0 | Nadie sabe 4.5 | Sonata de otoño 4.6 | Cría cuervos 4.1 | La habitación del hijo 3.7 | Alabama Monroe 4.0 | Magnolia 3.9
+  80/20   Cómo hacerse millonario antes de que muera la abuela 4.5 | The Farewell 4.0 | Still walking 4.4 | Nuestra hermana pequeña 4.1 | Nadie sabe 4.5 | Mi vida sin mí 3.6 | La habitación del hijo 3.7 | Vortex 3.7 | La gata sobre el tejado de zinc 3.7 | Sonata de otoño 4.6
+
+## Con el corazón en un puño  lista 150, disponibles 42
+  actual  El infierno del odio 4.4 | El secreto de sus ojos 4.0 | M, el vampiro de Düsseldorf 4.0 | El silencio de un hombre 4.0 | Con la muerte en los talones 4.0 | Sed de mal 3.9 | V de Vendetta 3.9 | Retorno al pasado 3.7 | Ascensor para el cadalso 3.7 | Argo 3.6
+  50/50   Sed de mal 3.9 | M, el vampiro de Düsseldorf 4.0 | Con la muerte en los talones 4.0 | El culpable 3.5 | Los espías 3.4 | Plan oculto 3.3 | Vivir y morir en Los Ángeles 3.6 | Los tres días del Cóndor 3.3 | El silencio de un hombre 4.0 | Chacal 3.5
+  65/35   Sed de mal 3.9 | Plan oculto 3.3 | Los espías 3.4 | M, el vampiro de Düsseldorf 4.0 | El culpable 3.5 | Los tres días del Cóndor 3.3 | Con la muerte en los talones 4.0 | La habitación del pánico 3.1 | Vivir y morir en Los Ángeles 3.6 | Chacal 3.5
+  80/20   Plan oculto 3.3 | Los tres días del Cóndor 3.3 | Los espías 3.4 | La habitación del pánico 3.1 | El culpable 3.5 | Sed de mal 3.9 | M, el vampiro de Düsseldorf 4.0 | Con la muerte en los talones 4.0 | Frenesí 3.3 | Déjà Vu 3.1
+
+## Que nos vuele la cabeza  lista 110, disponibles 29
+  actual  Blade Runner 4.1 | Hijos de los hombres 4.1 | Solaris 4.0 | Los sueños de Akira Kurosawa 4.0 | El espíritu de la colmena 3.8 | Plan diabólico 3.8 | Desafío total 3.7 | La invasión de los ultracuerpos 3.6 | Al filo del mañana 3.6 | Moon 3.5
+  50/50   Solaris 4.0 | Desafío total 3.7 | Blow-Up 3.4 | Un viaje alucinante al fondo de la mente 3.3 | Plan diabólico 3.8 | El efecto mariposa 3.2 | A Scanner Darkly (Una mirada en la oscuridad) 3.3 | Los cronocrímenes 3.3 | eXistenZ 3.2 | Hijos de los hombres 4.1
+  65/35   Solaris 4.0 | Desafío total 3.7 | Blow-Up 3.4 | Un viaje alucinante al fondo de la mente 3.3 | El efecto mariposa 3.2 | A Scanner Darkly (Una mirada en la oscuridad) 3.3 | Plan diabólico 3.8 | eXistenZ 3.2 | Los cronocrímenes 3.3 | Videodrome 3.4
+  80/20   Solaris 4.0 | El efecto mariposa 3.2 | Blow-Up 3.4 | Un viaje alucinante al fondo de la mente 3.3 | Desafío total 3.7 | eXistenZ 3.2 | A Scanner Darkly (Una mirada en la oscuridad) 3.3 | Los cronocrímenes 3.3 | Plan diabólico 3.8 | La fuga de Logan 3.0
+
+## Una comedia romántica  lista 150, disponibles 50
+  actual  El apartamento 4.6 | Las señoritas de Rochefort 4.4 | Jatuh Cinta Seperti di Film-Film 4.3 | El bazar de las sorpresas 4.2 | Un amor contra viento y marea 4.1 | Sucedió una noche 4.0 | El graduado 4.0 | La rosa púrpura de El Cairo 3.9 | Dos en la carretera 3.9 | Las hojas muertas 3.9
+  50/50   El bazar de las sorpresas 4.2 | Jatuh Cinta Seperti di Film-Film 4.3 | El apartamento 4.6 | Pretty Woman 3.7 | Kal Ho Naa Ho 3.8 | Tienes un e-mail 3.6 | Desayuno con diamantes 3.8 | Cómo perder a un chico en 10 días 3.7 | La gran enfermedad del amor 3.7 | Sucedió una noche 4.0
+  65/35   El bazar de las sorpresas 4.2 | Jatuh Cinta Seperti di Film-Film 4.3 | Pretty Woman 3.7 | Tienes un e-mail 3.6 | Kal Ho Naa Ho 3.8 | Mensajes de voz para Isabelle 3.4 | Cómo perder a un chico en 10 días 3.7 | Ardid femenino 3.5 | Notting Hill 3.6 | Desayuno con diamantes 3.8
+  80/20   El bazar de las sorpresas 4.2 | Pretty Woman 3.7 | Tienes un e-mail 3.6 | Mensajes de voz para Isabelle 3.4 | Jatuh Cinta Seperti di Film-Film 4.3 | Ardid femenino 3.5 | Notting Hill 3.6 | Kal Ho Naa Ho 3.8 | Cómo perder a un chico en 10 días 3.7 | La gran enfermedad del amor 3.7
+
+Resumen de las 10 primeras, media de los 33 ánimos
+  actual: nota media 4.04, percentil de encaje 0.53, comunes con el actual 10.0/10, comunes con escala lineal 10.0/10, por ánimo distinto 252
+  50/50: nota media 3.90, percentil de encaje 0.80, comunes con el actual 5.6/10, comunes con escala lineal 8.2/10, por ánimo distinto 283
+  65/35: nota media 3.80, percentil de encaje 0.85, comunes con el actual 4.3/10, comunes con escala lineal 8.6/10, por ánimo distinto 292
+  80/20: nota media 3.72, percentil de encaje 0.88, comunes con el actual 3.5/10, comunes con escala lineal 9.5/10, por ánimo distinto 300
+
+===== 2. SIN TEMÁTICAS
+mediana de notas LB: con 64572.5 sin 3875.0 | disponibles 1713 292
+entradas sin temáticas (suma de ánimos): actual 241 (disponibles 55) -> regla 910 (disponibles 151)
+contraste ocultando temáticas: actual precisión 0.97 recuperadas 0.20 | regla precisión 0.77 recuperadas 0.50
+## Algo ligero para reír: sin temáticas 3 -> 41; disponibles 48 -> 54
+   nuevas disponibles: Adam Sandler: Love You (2024) 3.5 | Bo Burnham: Inside (2021) 4.0 | Oscar: una maleta, dos maletas, tres maletas (1967) 3.6 | Plácido (1961) 3.6 | Bo Burnham: The Inside Outtakes (2022) 4.0 | Zazie en el metro (1960) 3.4 | Las novias perdidas (2023) 4.0
+   al azar: El cuarto prohibido (2015) | Bo Burnham: The Inside Outtakes (2022) | DRIB (2017) | Reality (2012) | 転校生 (1982) | El loco mundo de Jerry (1983) | ラヂオの時間 (1997) | Bo Burnham: Inside (2021) | Sebastian Maniscalco: It Ain't Right (2025) | Dante's Inferno (2007) | Llama a mi agente: La Pelicula (2026) | Help Me I'm Dying (2019)
+## Que nos dé un abrazo: sin temáticas 4 -> 105; disponibles 45 -> 60
+   nuevas disponibles: மெய்யழகன் (2024) 4.3 | Yo no moriré de amor (2026) 3.2 | Milagro en Milán (1951) 3.8 | The Unspeakable Act (2012) 3.2 | No se admiten perros ni italianos (2022) 3.7 | Las vidas de Marona (2019) 4.0 | Virus tropical (2017) 3.4 | This Is Martin Bonner (2013) 3.4 | La prima Angélica (1974) 3.5 | El bosque del luto (2007) 3.5 | Tormento (1964) 4.1 | Manolito Gafotas (1999) 3.5 | Las niñas (2020) 3.2 | Toni (1935) 3.6 | La hamaca paraguaya (2006) 3.6
+   al azar: La prima Angélica (1974) | Una fuente para el sediento (1965) | Los exiliados (1961) | Las vidas de Marona (2019) | Una vida no tan simple (2023) | After (2009) | La nueva tierra (1972) | 冬冬的假期 (1984) | El niño (2026) | Primavera en un pequeño pueblo (1948) | Flores de otro mundo (1999) | Hula Girls (2006)
+## Llorar a gusto: sin temáticas 2 -> 16; disponibles 76 -> 79
+   nuevas disponibles: La boca abierta (1974) 3.8 | Last Child (2017) 3.3 | Había una vez un hombre (1917) 3.7 | Magical Girl (2014) 3.7
+   al azar: A Hometown in Heart (1949) | Distance (2001) | Había una vez un hombre (1917) | Hanım (1988) | Magical Girl (2014) | Bao giờ cho đến tháng Mười (1984) | Una mujer dulce (1969) | El niño (2026) | La boca abierta (1974) | Bye Bye Braverman (1968) | 아버지는 개다 (2010) | Love 911 (2012)
+## Con el corazón en un puño: sin temáticas 0 -> 12; disponibles 42 -> 45
+   nuevas disponibles: Transpecos (2016) 3.1 | Que Dios nos perdone (2016) 3.4 | En nombre de otro (2026) 3.3
+   al azar: Abruptio (2023) | Sin Rastro (2012) | En nombre de otro (2026) | Zeta (2026) | Genocidal Organ (2017) | Transpecos (2016) | 蛇の道 (2024) | Hunted (1952) | Un fantasma en la batalla (2025) | Naked Killer (1992) | Commitment (2013) | Que Dios nos perdone (2016)
+## Que nos vuele la cabeza: sin temáticas 0 -> 39; disponibles 29 -> 31
+   nuevas disponibles: Jesus Shows You the Way to the Highway (2019) 3.1 | Iti Mapukpukaw (2023) 3.7
+   al azar: Absolute Denial (2021) | Mátalo y abandona esta ciudad (2020) | 草迷宮 (1979) | Un día (2017) | Jesus Shows You the Way to the Highway (2019) | Wax, or The Discovery of Television Among the Bees (1991) | La telenovela errante (2017) | Labyrinth Of Cinema (2019) | Κλέφτης ή η πραγματικότητα: Τρεις εκδοχές (2001) | Señor, señor, ¿Por qué me has abandonado? (2005) | Dirty Computer (2018) | Leonor Will Never Die (2022)
+## Una comedia romántica: sin temáticas 0 -> 21; disponibles 50 -> 50
+   nuevas disponibles: 
+   al azar: Like for Likes (2016) | Hot Young Bloods (2014) | 그날의 분위기 (2016) | Go Fish (1994) | Blume enamorado (1973) | Niewinni czarodzieje (1960) | Cherry and Virgin (2026) | నువ్వు నాకు నచ్చావ్ (2001) | La luna es azul (1953) | Feliz Año Nuevo (2021) | Our Times (2015) | Surviving Desire (1992)
+
+===== 2b. Orden 50/50 y 65/35 con la regla sin temáticas
+
+## Algo ligero para reír  lista 188, disponibles 54
+  50/50   El apartamento 4.6 | Loquilandia 3.9 | Annie Hall 3.8 | Bo Burnham: Inside 4.0 | Sucedió una noche 4.0 | Cómo perder a un chico en 10 días 3.7 | El experto 3.6 | Se armó la gorda 3.6 | El club de las luchadoras 3.6 | La vida de Brian 3.9
+  65/35   Loquilandia 3.9 | El apartamento 4.6 | Annie Hall 3.8 | Bo Burnham: Inside 4.0 | Cómo perder a un chico en 10 días 3.7 | El experto 3.6 | Sucedió una noche 4.0 | El club de las luchadoras 3.6 | Se armó la gorda 3.6 | Adam Sandler: Love You 3.5
+
+## Que nos dé un abrazo  lista 251, disponibles 60
+  50/50   Intocable 4.3 | La canción del mar 4.4 | மெய்யழகன் 4.3 | Tomates verdes fritos 4.0 | Tres avellanas para Cenicienta 4.0 | Las vidas de Marona 4.0 | Jatuh Cinta Seperti di Film-Film 4.3 | Nicky, la aprendiz de bruja 4.3 | Milagro en Milán 3.8 | Un amor contra viento y marea 4.1
+  65/35   Intocable 4.3 | மெய்யழகன் 4.3 | La canción del mar 4.4 | Tomates verdes fritos 4.0 | Tres avellanas para Cenicienta 4.0 | Un niño grande 3.5 | El hombre tranquilo 3.6 | Las vidas de Marona 4.0 | Milagro en Milán 3.8 | Jatuh Cinta Seperti di Film-Film 4.3
+
+## Llorar a gusto  lista 164, disponibles 79
+  50/50   Cómo hacerse millonario antes de que muera la abuela 4.5 | Still walking 4.4 | Nadie sabe 4.5 | Nuestra hermana pequeña 4.1 | Sonata de otoño 4.6 | The Farewell 4.0 | Cría cuervos 4.1 | Memorias de un caracol 4.1 | Alabama Monroe 4.0 | Gente corriente 4.1
+  65/35   Cómo hacerse millonario antes de que muera la abuela 4.5 | Still walking 4.4 | Nuestra hermana pequeña 4.1 | The Farewell 4.0 | Nadie sabe 4.5 | La boca abierta 3.8 | Sonata de otoño 4.6 | Cría cuervos 4.1 | La habitación del hijo 3.7 | Magnolia 3.9
+
+## Con el corazón en un puño  lista 162, disponibles 45
+  50/50   Sed de mal 3.9 | M, el vampiro de Düsseldorf 4.0 | Con la muerte en los talones 4.0 | El culpable 3.5 | Los espías 3.4 | Plan oculto 3.3 | Los tres días del Cóndor 3.3 | Vivir y morir en Los Ángeles 3.6 | Chacal 3.5 | El silencio de un hombre 4.0
+  65/35   Plan oculto 3.3 | Sed de mal 3.9 | M, el vampiro de Düsseldorf 4.0 | Los espías 3.4 | El culpable 3.5 | Los tres días del Cóndor 3.3 | Con la muerte en los talones 4.0 | La habitación del pánico 3.1 | Transpecos 3.1 | Vivir y morir en Los Ángeles 3.6
+
+## Que nos vuele la cabeza  lista 149, disponibles 31
+  50/50   Solaris 4.0 | Desafío total 3.7 | Blow-Up 3.4 | Un viaje alucinante al fondo de la mente 3.3 | El efecto mariposa 3.2 | Plan diabólico 3.8 | Jesus Shows You the Way to the Highway 3.1 | A Scanner Darkly (Una mirada en la oscuridad) 3.3 | Los cronocrímenes 3.3 | eXistenZ 3.2
+  65/35   Solaris 4.0 | Desafío total 3.7 | Blow-Up 3.4 | Un viaje alucinante al fondo de la mente 3.3 | El efecto mariposa 3.2 | Jesus Shows You the Way to the Highway 3.1 | A Scanner Darkly (Una mirada en la oscuridad) 3.3 | eXistenZ 3.2 | Los cronocrímenes 3.3 | Plan diabólico 3.8
+
+## Una comedia romántica  lista 171, disponibles 50
+  50/50   El bazar de las sorpresas 4.2 | Jatuh Cinta Seperti di Film-Film 4.3 | Pretty Woman 3.7 | El apartamento 4.6 | Kal Ho Naa Ho 3.8 | Cómo perder a un chico en 10 días 3.7 | Tienes un e-mail 3.6 | Desayuno con diamantes 3.8 | La gran enfermedad del amor 3.7 | Notting Hill 3.6
+  65/35   El bazar de las sorpresas 4.2 | Jatuh Cinta Seperti di Film-Film 4.3 | Pretty Woman 3.7 | Tienes un e-mail 3.6 | Kal Ho Naa Ho 3.8 | Mensajes de voz para Isabelle 3.4 | Cómo perder a un chico en 10 días 3.7 | Ardid femenino 3.5 | Notting Hill 3.6 | La gran enfermedad del amor 3.7
+
+===== 3. COMEDIA LIGERA
+
+S0 actual: lista 150, dramas 28, con temática triste 5, disponibles 48; puesto de encaje: apartment 19, toni 113, king 13
+   salen: 
+   entran: 
+   top10 None: El apartamento 4.6 | El moderno Sherlock Holmes 4.3 | Playtime 4.1 | Los caballeros de la mesa cuadrada y sus locos seguidores 4.1 | Toni Erdmann 4.1 | Sucedió una noche 4.0 | Shrek 2 4.0 | La vida de Brian 3.9 | La LEGO película 3.9 | Las hojas muertas 3.9
+   top10 0.5: El apartamento 4.6 | Loquilandia 3.9 | Annie Hall 3.8 | Sucedió una noche 4.0 | Cómo perder a un chico en 10 días 3.7 | La vida de Brian 3.9 | El experto 3.6 | Se armó la gorda 3.6 | El club de las luchadoras 3.6 | El moderno Sherlock Holmes 4.3
+   top10 0.65: Loquilandia 3.9 | Annie Hall 3.8 | El apartamento 4.6 | Cómo perder a un chico en 10 días 3.7 | El experto 3.6 | Sucedió una noche 4.0 | El club de las luchadoras 3.6 | Se armó la gorda 3.6 | La vida de Brian 3.9 | El terror de las chicas 3.3
+
+S1 tristes: lista 150, dramas 27, con temática triste 4, disponibles 47; puesto de encaje: apartment 19, toni None, king 13
+   salen: Toni Erdmann*
+   entran: El gran Pee-wee
+   top10 None: El apartamento 4.6 | El moderno Sherlock Holmes 4.3 | Playtime 4.1 | Los caballeros de la mesa cuadrada y sus locos seguidores 4.1 | Sucedió una noche 4.0 | Shrek 2 4.0 | La vida de Brian 3.9 | La LEGO película 3.9 | Las hojas muertas 3.9 | Loquilandia 3.9
+   top10 0.5: El apartamento 4.6 | Loquilandia 3.9 | Annie Hall 3.8 | Sucedió una noche 4.0 | Cómo perder a un chico en 10 días 3.7 | La vida de Brian 3.9 | El experto 3.6 | Se armó la gorda 3.6 | El club de las luchadoras 3.6 | El moderno Sherlock Holmes 4.3
+   top10 0.65: Loquilandia 3.9 | Annie Hall 3.8 | El apartamento 4.6 | Cómo perder a un chico en 10 días 3.7 | El experto 3.6 | Sucedió una noche 4.0 | El club de las luchadoras 3.6 | Se armó la gorda 3.6 | La vida de Brian 3.9 | El terror de las chicas 3.3
+
+S2 +drama .75: lista 150, dramas 7, con temática triste 1, disponibles 49; puesto de encaje: apartment 65, toni None, king 48
+   salen: Toni Erdmann* | Hababam Sınıfı | El circo | No esperes demasiado del fin del mundo | Las hojas muertas* | Withnail y yo* | P.K. (Peekay) | La muerte de Stalin* | Un hombre de suerte | Modern Romance | Bob, Carol, Ted y Alice* | Una paloma se posó en una rama a reflexionar sobre la existencia | Ruth, una chica sorprendente | El drama | Brian y Charles | El diario de Bridget Jones | Quemar después de leer* | Rosalina | Spice World: La película | Esfúmate Fred | Lío embarazoso
+   entran: Cantando bajo la lluvia* | Cientos de castores* | Kamikaze girls | Batman: La LEGO película | El discreto encanto de la burguesía* | Wallace y Gromit: La maldición de las verduras | La fiera de mi niña* | Zelig* | Vivir rodando | Ámame esta noche | Supersalidos | Help Me I'm Dying | Chicken Run: Evasión en la granja* | Compañeros de juerga | Vip, mi hermano superhombre | Boudu salvado de las aguas | El reportero: La leyenda de Ron Burgundy* | Elf | La boda de mi mejor amiga | Mike y Nick y Nick y Alice | El gran Pee-wee
+   top10 None: El apartamento 4.6 | Cantando bajo la lluvia 4.4 | El moderno Sherlock Holmes 4.3 | Cientos de castores 4.1 | Playtime 4.1 | Los caballeros de la mesa cuadrada y sus locos seguidores 4.1 | Sucedió una noche 4.0 | Shrek 2 4.0 | La vida de Brian 3.9 | La LEGO película 3.9
+   top10 0.5: Loquilandia 3.9 | Sucedió una noche 4.0 | Annie Hall 3.8 | Cómo perder a un chico en 10 días 3.7 | La vida de Brian 3.9 | El experto 3.6 | El apartamento 4.6 | Se armó la gorda 3.6 | El club de las luchadoras 3.6 | El moderno Sherlock Holmes 4.3
+   top10 0.65: Loquilandia 3.9 | Cómo perder a un chico en 10 días 3.7 | Sucedió una noche 4.0 | El experto 3.6 | El club de las luchadoras 3.6 | Annie Hall 3.8 | Se armó la gorda 3.6 | La vida de Brian 3.9 | El terror de las chicas 3.3 | Así es Spinal Tap 3.7
+
+S3 +drama 1.5: lista 150, dramas 1, con temática triste 1, disponibles 50; puesto de encaje: apartment None, toni None, king 144
+   salen: El apartamento* | Tiempos modernos | Toni Erdmann* | 3 Idiots | Hababam Sınıfı | El circo | No esperes demasiado del fin del mundo | Las hojas muertas* | Withnail y yo* | La comedia de la vida | P.K. (Peekay) | La muerte de Stalin* | Man on the Moon | Un hombre de suerte | Modern Romance | Bob, Carol, Ted y Alice* | Una paloma se posó en una rama a reflexionar sobre la existencia | Ruth, una chica sorprendente | El drama | Brian y Charles | El diario de Bridget Jones | Quemar después de leer* | Shampoo* | Rosalina | Spice World: La película | Esfúmate Fred | Lío embarazoso
+   entran: Cantando bajo la lluvia* | Cientos de castores* | Kamikaze girls | Batman: La LEGO película | El discreto encanto de la burguesía* | Wallace y Gromit: La maldición de las verduras | La fiera de mi niña* | Zelig* | Vivir rodando | Ámame esta noche | Supersalidos | Help Me I'm Dying | Palm Springs* | Full Monty | Chicken Run: Evasión en la granja* | Compañeros de juerga | Vip, mi hermano superhombre | La casa más divertida de Texas* | El navegante* | Boudu salvado de las aguas | El reportero: La leyenda de Ron Burgundy* | Elf | La boda de mi mejor amiga | Chicken Run: Amanecer de los nuggets | Mike y Nick y Nick y Alice | Evolution | El gran Pee-wee
+   top10 None: Cantando bajo la lluvia 4.4 | El moderno Sherlock Holmes 4.3 | Cientos de castores 4.1 | Playtime 4.1 | Los caballeros de la mesa cuadrada y sus locos seguidores 4.1 | Sucedió una noche 4.0 | Shrek 2 4.0 | La vida de Brian 3.9 | La LEGO película 3.9 | Loquilandia 3.9
+   top10 0.5: Loquilandia 3.9 | Sucedió una noche 4.0 | Cómo perder a un chico en 10 días 3.7 | La vida de Brian 3.9 | El experto 3.6 | El club de las luchadoras 3.6 | Se armó la gorda 3.6 | El moderno Sherlock Holmes 4.3 | Shrek 2 4.0 | Así es Spinal Tap 3.7
+   top10 0.65: Loquilandia 3.9 | Cómo perder a un chico en 10 días 3.7 | Sucedió una noche 4.0 | El experto 3.6 | El club de las luchadoras 3.6 | Se armó la gorda 3.6 | La vida de Brian 3.9 | Así es Spinal Tap 3.7 | El terror de las chicas 3.3 | Un marido rico 3.6
+
+===== 4. REFERENCIAS
+## Algo ligero para reír: etiquetadas 24+27, no encontradas ['Ocho apellidos vascos (2014)', 'Spanish Affair (2014)', "Wayne's World (1992)", 'Hitch (2005)', 'The Savages (2007)']
+   AUC medio: frases 0.72 | referencias 0.87 | frases+ref 0.85 | frases+temáticas (actual) 0.84 | todo 0.88; todo−actual +0.031, repartos p10–p90 +0.01..+0.05
+   salen: Ponte en mi lugar | Una hora contigo | Las hojas muertas | Amor en Rye Lane | El circo | No esperes demasiado del fin del mundo | El rompecorazones | Quemar después de leer | Bob, Carol, Ted y Alice | Brian y Charles | El especialista | Fuera de juego | Modern Romance | Playtime
+   entran: Ámame esta noche | La casa más divertida de Texas | Pistoleros de agua dulce | Sombrero de copa | ¡Piratas! | Cientos de castores | Chicken Run: Amanecer de los nuggets | Dungeons & Dragons: Honor entre ladrones | Chicken Run: Evasión en la granja | Wallace y Gromit: La maldición de las verduras | Zootrópolis | La zona prohibida | Mike y Nick y Nick y Alice | Ella es el chico
+## Que nos dé un abrazo: etiquetadas 27+25, no encontradas ['Enchanted April (1991)', 'We Need to Talk About Kevin (2011)', 'Carnage (2011)', 'August: Osage County (2013)']
+   AUC medio: frases 0.71 | referencias 0.86 | frases+ref 0.91 | frases+temáticas (actual) 0.88 | todo 0.94; todo−actual +0.057, repartos p10–p90 +0.02..+0.10
+   salen: Joy | Juego sucio | Stranger Things | Bob, Carol, Ted y Alice | Las hojas muertas | My First Summer | Mi gran boda griega | Cuento de invierno | Mirai, mi hermana pequeña | La prueba | La tropa del arcoíris | Clueless (Fuera de onda) | Comrades: Almost a Love Story | El fantasma y la señora Muir
+   entran: Toy Story 4 | Historias de Navidad | Carlitos y Snoopy: La película de Peanuts | El relevo | El Grinch | Buscando a Dory | Toy Story 2: Los juguetes vuelven a la carga | Campanilla: El secreto de las hadas | Snoopy, vuelve a casa | Brian y Charles | Buscando a Nemo | Pompoko | Toy Story 5 | Paddington 2
+## Que nos vuele la cabeza: etiquetadas 27+27, no encontradas ['Triangle (2009)', 'Gravity (2013)']
+   AUC medio: frases 0.95 | referencias 0.96 | frases+ref 0.98 | frases+temáticas (actual) 0.99 | todo 1.00; todo−actual +0.003, repartos p10–p90 +0.00..+0.01
+   salen: Moon | El espíritu de la colmena | Al filo del mañana | La llegada | Alita: Ángel de combate | Wristcutters: A Love Story | Rompenieves | Blade Runner | Brazil | Los sudarios | Sobre el globo de plata | Más allá de los dos minutos infinitos | Déjà Vu | Hijos de los hombres
+   entran: Acoso en la noche | El hombre sin edad | 2 hermanas | En la piel del asesino | Memories | Mahou Shoujo Madoka Magica Movie 3: Hangyaku no Monogatari | Beau tiene miedo | Inland Empire | Possessor | The Nines | Melancolía | Akira | Pinocho raíz de 964 | Valerie y su Semana de las Maravillas
+
+===== 5. POSTERIOR: umbral más exigente y ligera con etiquetas
+  umbral p50: precisión 0.77 (mín 0.28), entradas 910, disponibles 151; {'ligera': (0.64, 41, 7), 'abrazo': (0.28, 105, 15), 'llorar': (0.91, 16, 4), 'tension': (0.51, 12, 3), 'cabeza': (0.74, 39, 2), 'romcom': (0.91, 21, 0)}
+  umbral p75: precisión 0.89 (mín 0.34), entradas 360, disponibles 57; {'ligera': (0.77, 18, 2), 'abrazo': (0.34, 39, 6), 'llorar': (0.93, 8, 3), 'tension': (0.78, 3, 1), 'cabeza': (0.97, 10, 1), 'romcom': (0.95, 10, 0)}
+   peores [('abrazo', (0.34, 39, 6)), ('tierna', (0.63, 14, 1)), ('desamor', (0.76, 11, 1)), ('ligera', (0.77, 18, 2)), ('pensar', (0.77, 23, 2)), ('tension', (0.78, 3, 1))]
+    ligera Bo Burnham: Inside (2021) | Adam Sandler: Love You (2024)
+    abrazo மெய்யழகன் (2024) | Las vidas de Marona (2019) | Milagro en Milán (1951) | No se admiten perros ni italianos (2022) | The Unspeakable Act (2012) | Yo no moriré de amor (2026)
+    llorar La boca abierta (1974) | Había una vez un hombre (1917) | Last Child (2017)
+    tension Transpecos (2016)
+    cabeza Jesus Shows You the Way to the Highway (2019)
+    romcom 
+  umbral p90: precisión 0.93 (mín 0.38), entradas 135, disponibles 29; {'ligera': (0.88, 7, 1), 'abrazo': (0.38, 10, 1), 'llorar': (0.94, 3, 1), 'tension': (0.75, 3, 1), 'cabeza': (0.92, 5, 1), 'romcom': (1.0, 2, 0)}
+  S0 actual: AUC 0.86; dentro 4/19 ligeras y 1/21 no ligeras ['El rey de la comedia']
+  S1 tristes: AUC 0.90; dentro 4/19 ligeras y 1/21 no ligeras ['El rey de la comedia']
+  S2 +drama .75: AUC 0.92; dentro 8/19 ligeras y 1/21 no ligeras ['El rey de la comedia']
+  S3 +drama 1.5: AUC 0.95; dentro 8/19 ligeras y 1/21 no ligeras ['El rey de la comedia']

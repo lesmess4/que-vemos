@@ -1,0 +1,321 @@
+{
+ "_ayuda": ["Ánimos de «Según el ánimo» (lo lee semantica/animos.py). Editable a mano: el siguiente semanal o diario lo aplica.", "id: fijo, sin espacios · texto: lo que se ve en la app · consultas: descripciones de argumento/tono en español que harrier compara con las sinopsis", "generos: tiene que tener al menos uno · todos: tiene que tenerlos todos · sin: ninguno · temas: temáticas de Letterboxd que suman · sin_temas: que restan", "suma_contrarias: resta por cada temática contraria (máx. 3) en vez de una sola vez · resta_generos: puntos que quita un género sin prohibirlo", "n: máximo de películas (150 por defecto) · fuera: slugs de Letterboxd vetados a mano en ese ánimo"],
+ "grupos": [
+  {
+   "grupo": "Para reír",
+   "animos": [
+    {
+     "id": "ligera",
+     "texto": "Algo ligero para reír",
+     "consultas": ["una comedia ligera y divertida para pasar un buen rato", "enredos y situaciones cómicas sin complicaciones"],
+     "generos": ["comedy"],
+     "sin": ["horror", "war", "documentary", "thriller", "crime"],
+     "temas": ["gag-chuckles-slapstick-amusing-jokes", "humor-satire-jokes-amusing-humorous", "jokes-humor-chuckles-crude-gag", "charming-witty-delightful-lovely-charm", "quirky-humor-relationships-endearing-humorous", "relationship-comedy"],
+     "sin_temas": ["sad-depressing-illness-heartbreaking-touching", "family-moving-heartbreaking-sadness-sad", "touching-cry-family-sad-tear-jerker", "moving-sadness-beauty-tragic-heartbreaking", "powerful-complexity-intellectual-poetic-emotional"],
+     "suma_contrarias": true,
+     "resta_generos": {"drama": 0.75},
+     "fuera": ["the-king-of-comedy"]
+    },
+    {
+     "id": "negro",
+     "texto": "Humor negro, del que duele",
+     "consultas": ["comedia negra sobre la muerte, el crimen y la crueldad", "sátira macabra y absurda"],
+     "generos": ["comedy"],
+     "sin": ["family", "documentary"],
+     "temas": ["crude-humor-and-satire", "ruthless-underworld-gritty-stylish-violence", "weird-surreal-dream-bizarre-confusing", "sexuality-sex-disturbed-unconventional-or-challenging", "horror-spooky-scary-comical-creepy"]
+    },
+    {
+     "id": "tierna",
+     "texto": "Una comedia con corazón",
+     "consultas": [
+      "una comedia tierna y entrañable sobre personas que se ayudan",
+      "amistad inesperada, humor amable y optimismo"
+     ],
+     "generos": ["comedy"],
+     "sin": ["horror", "war", "crime", "thriller", "documentary"],
+     "temas": ["quirky-humor-relationships-endearing-humorous", "charming-witty-delightful-lovely-charm", "moving-relationship-stories", "dog-animals-adorable-heartwarming-family"]
+    },
+    {
+     "id": "gamberra",
+     "texto": "Una gamberrada sin complejos",
+     "consultas": ["comedia gamberra de amigos, fiestas, borracheras y desmadre", "humor grosero y situaciones escandalosas"],
+     "generos": ["comedy"],
+     "sin": ["family", "documentary", "war"],
+     "temas": ["jokes-humor-chuckles-crude-gag", "funny-nerds-girls-comedy-dork"],
+     "sin_temas": ["charming-witty-delightful-lovely-charm", "powerful-complexity-intellectual-poetic-emotional", "quirky-humor-relationships-endearing-humorous", "sad-depressing-illness-heartbreaking-touching"],
+     "n": 110,
+     "fuera": ["the-king-of-comedy", "sherlock-jr", "toni-erdmann", "jour-de-fete", "monsieur-hulots-holiday"]
+    }
+   ]
+  },
+  {
+   "grupo": "Para emocionarse",
+   "animos": [
+    {
+     "id": "llorar",
+     "texto": "Llorar a gusto",
+     "consultas": ["un drama desgarrador sobre la pérdida de un ser querido", "enfermedad, despedida y duelo en una familia"],
+     "generos": ["drama"],
+     "sin": ["horror", "action", "documentary"],
+     "temas": ["touching-cry-family-sad-tear-jerker", "family-touching-kids-cry-tear-jerker", "sad-depressing-illness-heartbreaking-touching", "family-moving-heartbreaking-sadness-sad", "moving-sadness-beauty-tragic-heartbreaking"]
+    },
+    {
+     "id": "abrazo",
+     "texto": "Que nos dé un abrazo",
+     "consultas": ["una historia cálida y reconfortante sobre la bondad y la comunidad", "alguien solitario encuentra una familia y vuelve a ilusionarse"],
+     "generos": ["drama", "comedy", "family", "animation"],
+     "sin": ["horror", "crime", "thriller", "war", "action", "documentary"],
+     "temas": ["dog-animals-adorable-heartwarming-family", "charming-witty-delightful-lovely-charm", "quirky-humor-relationships-endearing-humorous", "christmas-holiday-heartwarming-family-adorable", "moving-relationship-stories"],
+     "sin_temas": ["sad-depressing-illness-heartbreaking-touching"],
+     "fuera": ["memoir-of-a-snail"]
+    },
+    {
+     "id": "superacion",
+     "texto": "Venirse arriba",
+     "consultas": ["una historia inspiradora de superación contra todo pronóstico", "un perdedor entrena, lucha por su sueño y triunfa"],
+     "sin": ["horror", "documentary"],
+     "temas": ["underdogs-and-coming-of-age", "team-coach-sports-football-athlete", "boxing-fighting-champion-fighter-underdog", "biography-artists-musician-songs-emotional", "teacher-student-classroom-kids-classmates"],
+     "n": 120
+    },
+    {
+     "id": "familia",
+     "texto": "Un drama de familia",
+     "consultas": ["conflictos entre padres e hijos y secretos familiares que salen a la luz", "una familia se reúne y afloran viejas heridas"],
+     "generos": ["drama"],
+     "sin": ["horror", "action", "documentary", "science-fiction"],
+     "temas": ["marriage-drama-family-dramas-melodrama", "family-moving-heartbreaking-sadness-sad", "moving-relationship-stories"]
+    }
+   ]
+  },
+  {
+   "grupo": "De amor",
+   "animos": [
+    {
+     "id": "romcom",
+     "texto": "Una comedia romántica",
+     "consultas": ["comedia romántica en la que dos personas opuestas se enamoran", "malentendidos amorosos con final feliz"],
+     "todos": ["comedy", "romance"],
+     "sin": ["horror", "war", "crime", "documentary"],
+     "temas": ["chemistry-hilarious-romantic-comedy-sweet-or-humorous", "relationship-comedy", "charming-witty-delightful-lovely-charm"]
+    },
+    {
+     "id": "imposible",
+     "texto": "Un amor imposible",
+     "consultas": ["dos amantes separados por las circunstancias, un amor prohibido", "romance trágico que no puede ser"],
+     "todos": ["romance", "drama"],
+     "sin": ["horror", "documentary", "action"],
+     "temas": ["romance-captivating-loves-lover-beauty", "marriage-romance-affair-passionate-passion", "moving-sadness-beauty-tragic-heartbreaking"]
+    },
+    {
+     "id": "desamor",
+     "texto": "Para corazones rotos",
+     "consultas": ["una pareja se separa y aprende a vivir después de la ruptura", "divorcio, desamor y nostalgia de una relación que se acaba"],
+     "generos": ["romance", "drama"],
+     "sin": ["horror", "action", "crime", "documentary", "war"],
+     "temas": ["marriage-romance-affair-passionate-passion", "moving-relationship-stories", "romance-captivating-loves-lover-beauty"]
+    },
+    {
+     "id": "sensual",
+     "texto": "Algo sensual",
+     "consultas": ["deseo, seducción y una relación erótica", "una aventura pasional y obsesión sexual"],
+     "sin": ["family", "horror", "documentary", "animation"],
+     "temas": ["sex-sexuality-erotic-sensual-desire", "marriage-romance-affair-passionate-passion", "sexuality-sex-disturbed-unconventional-or-challenging"]
+    }
+   ]
+  },
+  {
+   "grupo": "Para pasarlo mal",
+   "animos": [
+    {
+     "id": "miedo",
+     "texto": "Pasar miedo de verdad",
+     "consultas": ["una presencia maligna aterroriza a una familia en su casa", "terror sobrenatural, posesión y espíritus"],
+     "generos": ["horror"],
+     "sin": ["comedy", "family", "documentary"],
+     "temas": ["supernatural-chilling-eerie-terrifying-dread", "chilling-eerie-terrifying-terror-frighten"]
+    },
+    {
+     "id": "sangre",
+     "texto": "Sangre y sustos",
+     "consultas": ["un asesino en serie mata uno a uno a un grupo de jóvenes", "matanza sangrienta, zombis y vísceras"],
+     "generos": ["horror"],
+     "sin": ["family", "documentary"],
+     "temas": ["killing-slasher-gruesome-gory-bloody", "cannibals-gruesome-graphic-shock-gory", "zombies-undead-flesh-blood-infected"],
+     "n": 200
+    },
+    {
+     "id": "tension",
+     "texto": "Con el corazón en un puño",
+     "consultas": ["un thriller de máxima tensión contra el reloj", "secuestro, persecución y supervivencia minuto a minuto"],
+     "generos": ["thriller"],
+     "sin": ["comedy", "documentary", "family"],
+     "temas": ["thriller-suspense-twist-psychological-intriguing", "thriller-cops-suspense-killer-twist", "robbery-heist-cops-twist-thriller", "terrorism-thriller-gripping-intense-political"]
+    },
+    {
+     "id": "malcuerpo",
+     "texto": "Que nos deje mal cuerpo",
+     "consultas": ["una historia perturbadora de abuso, violencia y degradación", "la crueldad humana llevada al extremo, sin esperanza"],
+     "sin": ["comedy", "family", "documentary", "adventure"],
+     "temas": ["sexuality-sex-disturbed-unconventional-or-challenging", "intense-violence-and-sexual-transgression", "cannibals-gruesome-graphic-shock-gory", "brutal-graphic-brutality-revenge-violence"]
+    }
+   ]
+  },
+  {
+   "grupo": "Para darle vueltas",
+   "animos": [
+    {
+     "id": "pensar",
+     "texto": "Una que nos deje pensando",
+     "consultas": ["reflexión filosófica sobre el sentido de la vida, la muerte y la identidad", "dilema moral sin respuesta fácil"],
+     "generos": ["drama", "science-fiction", "mystery"],
+     "sin": ["family", "documentary", "action"],
+     "temas": ["death-symbolism-philosophical-thought-provoking-surreal", "powerful-complexity-intellectual-poetic-emotional", "humanity-and-the-world-around-us"]
+    },
+    {
+     "id": "cabeza",
+     "texto": "Que nos vuele la cabeza",
+     "consultas": ["realidades alternativas, bucles temporales y memoria borrada", "nada es lo que parece: la realidad se desmorona"],
+     "generos": ["science-fiction", "mystery", "thriller", "fantasy"],
+     "sin": ["family", "documentary"],
+     "temas": ["weird-surreal-dream-bizarre-confusing", "thriller-suspense-twist-psychological-intriguing", "future-action-technology-technological-humanity", "death-symbolism-philosophical-thought-provoking-surreal"],
+     "n": 110
+    },
+    {
+     "id": "misterio",
+     "texto": "Un misterio que resolver",
+     "consultas": ["un detective investiga un asesinato con varios sospechosos", "una desaparición y pistas que no encajan"],
+     "generos": ["mystery", "crime"],
+     "sin": ["documentary", "family"],
+     "temas": ["murderer-clues-suspects-suspense-intriguing", "thrillers-and-murder-mysteries", "thriller-cops-suspense-killer-twist"]
+    },
+    {
+     "id": "rara",
+     "texto": "Una rareza",
+     "consultas": ["experiencia surrealista, onírica e inclasificable", "personajes extraños en un mundo absurdo sin lógica"],
+     "sin": ["family", "documentary"],
+     "temas": ["weird-surreal-dream-bizarre-confusing", "death-symbolism-philosophical-thought-provoking-surreal", "eerie-blood-gothic-mysterious-bizarre"]
+    },
+    {
+     "id": "injusticia",
+     "texto": "Indignarse con el mundo",
+     "consultas": ["denuncia social: desigualdad, explotación y abuso de poder", "lucha contra un sistema injusto, corrupción y represión política"],
+     "sin": ["horror", "family", "fantasy", "documentary"],
+     "temas": ["politics-and-human-rights", "racism-african-american-powerful-hatred-or-slavery", "politician-assassination-democracy-president-compelling"]
+    }
+   ]
+  },
+  {
+   "grupo": "Para escaparse",
+   "animos": [
+    {
+     "id": "aventura",
+     "texto": "Aventura y evasión",
+     "consultas": ["una gran aventura en busca de un tesoro en tierras lejanas", "viaje lleno de peligros, exploradores y mundos por descubrir"],
+     "generos": ["adventure"],
+     "sin": ["horror", "documentary"],
+     "temas": ["epic-heroes", "swords-battle-fantasy-epic-magic", "epic-exciting-breathtaking-spectacle-excitement", "monsters-aliens-sci-fi-and-the-apocalypse", "action-villain-silly-cool-hero"]
+    },
+    {
+     "id": "accion",
+     "texto": "Acción a lo loco",
+     "consultas": ["tiroteos, persecuciones y explosiones sin parar", "un agente letal se enfrenta a un ejército de criminales"],
+     "generos": ["action"],
+     "sin": ["documentary", "family"],
+     "temas": ["high-speed-and-special-ops", "guns-action-violence-cops-killing", "action-packed-villain-hero-adrenaline-explosives", "martial-arts-intense-combat", "car-cars-racing-speed-adrenaline"]
+    },
+    {
+     "id": "fantasia",
+     "texto": "Magia y otros mundos",
+     "consultas": ["un mundo mágico con criaturas fantásticas y hechizos", "un cuento de hadas en un reino encantado"],
+     "generos": ["fantasy"],
+     "sin": ["horror", "documentary"],
+     "temas": ["fantasy-imaginative-magic-fairy-tale-or-enchanted", "swords-battle-fantasy-epic-magic", "anime-graphics-storytelling-emotion-breathtaking"]
+    },
+    {
+     "id": "espacio",
+     "texto": "Irse al espacio",
+     "consultas": ["una misión espacial, astronautas y planetas desconocidos", "una nave perdida en el espacio y vida extraterrestre"],
+     "generos": ["science-fiction"],
+     "sin": ["documentary"],
+     "temas": ["spaceship-space-technology-future-destruction", "space-spaceship-earth-mankind-scientific"],
+     "n": 90
+    },
+    {
+     "id": "viaje",
+     "texto": "Echarse a la carretera",
+     "consultas": ["un viaje por carretera que cambia a los protagonistas", "dos compañeros recorren el país en coche"],
+     "sin": ["horror", "documentary", "science-fiction"],
+     "temas": [],
+     "n": 110
+    },
+    {
+     "id": "epoca",
+     "texto": "Vivir en otra época",
+     "consultas": ["drama de época con vestidos, palacios e intrigas de la corte", "la vida de la aristocracia en siglos pasados"],
+     "generos": ["history", "drama", "romance"],
+     "sin": ["horror", "science-fiction", "documentary", "animation"],
+     "temas": ["royalty-sumptuous-lavish-drama-kings", "epic-history-and-literature", "shakespearean-breathtaking-kings-captivating-tragic"],
+     "n": 120
+    }
+   ]
+  },
+  {
+   "grupo": "Otros antojos",
+   "animos": [
+    {
+     "id": "verano",
+     "texto": "Sabor a verano",
+     "consultas": ["un verano inolvidable en la playa, primeros amores y vacaciones", "calor, piscina, pueblo y amigos en vacaciones de verano"],
+     "sin": ["horror", "war", "documentary", "crime"],
+     "temas": ["teenager-friendship-sad-adolescents-or-coming-of-age", "underdogs-and-coming-of-age"],
+     "n": 100
+    },
+    {
+     "id": "calma",
+     "texto": "Algo tranquilo, sin prisas",
+     "consultas": ["vida cotidiana contemplativa, silencios y pequeños gestos", "rutina sencilla en el campo y el paso del tiempo"],
+     "generos": ["drama"],
+     "sin": ["horror", "action", "thriller", "crime", "war", "documentary", "history", "romance"],
+     "temas": ["humanity-and-the-world-around-us"],
+     "sin_temas": ["intense-violence-and-sexual-transgression", "sad-depressing-illness-heartbreaking-touching"],
+     "n": 90,
+     "fuera": ["amour", "the-white-ribbon", "the-white-ribbon-2009", "i-am-cuba"]
+    },
+    {
+     "id": "musica",
+     "texto": "Con mucha música",
+     "consultas": ["músicos, canciones y una banda que busca el éxito", "un musical con números de baile y canciones"],
+     "generos": ["music"],
+     "sin": ["documentary", "horror"],
+     "temas": ["song-and-dance", "musical-lyrics-broadway-tune-vocals", "dancing-choreography-catchy-tune-lyrics", "band-songs-concert-musician-lyrics", "comedy-funny-hilarious-broadway-musical", "biography-artists-musician-songs-emotional"]
+    },
+    {
+     "id": "golpe",
+     "texto": "Un buen golpe",
+     "consultas": ["una banda planea el atraco perfecto", "ladrones, estafa y un golpe a un casino o banco"],
+     "generos": ["crime", "thriller", "comedy"],
+     "sin": ["horror", "documentary"],
+     "temas": ["robbery-heist-cops-twist-thriller"],
+     "n": 120,
+     "fuera": ["the-goonies"]
+    },
+    {
+     "id": "mafia",
+     "texto": "Gánsteres y bajos fondos",
+     "consultas": ["ascenso y caída de un gánster en el crimen organizado", "mafia, traición y venganza entre clanes"],
+     "generos": ["crime"],
+     "sin": ["documentary", "family"],
+     "temas": ["crime-drugs-and-gangsters", "ruthless-underworld-gritty-stylish-violence", "drugs-gritty-cops-violence-powerful"]
+    },
+    {
+     "id": "infancia",
+     "texto": "Volver a ser niños",
+     "consultas": ["una aventura infantil llena de imaginación para toda la familia", "juguetes, animales que hablan y amistad"],
+     "generos": ["family", "animation"],
+     "sin": ["horror", "documentary", "crime", "war"],
+     "temas": ["humor-cartoon-funny-jokes-lovable", "dog-animals-adorable-heartwarming-family", "fantasy-imaginative-magic-fairy-tale-or-enchanted", "family-touching-kids-cry-tear-jerker"]
+    }
+   ]
+  }
+ ]
+}
