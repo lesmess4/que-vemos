@@ -50,10 +50,21 @@ nav.sub .sep{margin-left:auto}
 .anb{display:flex;width:100%;align-items:baseline;justify-content:space-between;gap:14px;padding:15px 0 3px}
 .anb span{font:italic 27px/1.05 var(--ser);min-width:0;overflow-wrap:anywhere}
 .anb small{flex-shrink:0;text-decoration:underline;text-underline-offset:3px}
-.anp .lab{display:block;font:11px var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);margin:22px 0 10px}
-.anp .ms{display:flex;flex-wrap:wrap;gap:8px}
-.anp .ms button{font:20px/1.1 var(--ser);border:1px solid #564e44;border-radius:24px;padding:10px 15px 11px}
-.anp .ms button:active{background:var(--ink);color:#171410}
+.anp details{margin-bottom:12px}
+.anp .lab,.anp .ms button{position:relative;display:flex;align-items:flex-end;isolation:isolate;width:100%;overflow:hidden;border-radius:4px;padding:14px;background:#302720;color:#fffaf0;cursor:pointer;text-shadow:0 1px 5px #000;line-height:1.04}
+.anp .lab{min-height:clamp(116px,32vw,245px);font:clamp(30px,8.5vw,43px)/1.04 var(--ser);list-style:none}
+.anp .lab::-webkit-details-marker{display:none}
+.anp .lab::after{content:'+';margin-left:auto;font:24px/1 var(--sans)}
+.anp details[open] .lab::after{content:'–'}
+.anp .ms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:10px}
+.anp .ms button{min-height:clamp(140px,38vw,240px);font:clamp(21px,6.35vw,31px)/1.04 var(--ser);padding:10px;overflow-wrap:anywhere}
+.anp .ms button:last-child:nth-child(odd){grid-column:1/-1}
+.anp .lab img,.anp .ms img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;z-index:-2}
+.anp .ms img{object-position:50% 44%}
+.anp .lab::before,.anp .ms button::before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(0deg,#090502ed,transparent 83%);z-index:-1}
+/* a lo ancho la portada es una franja: se sube el encuadre donde cortaba cabezas */
+@media(min-width:900px){.anp .lab img{object-position:50% var(--py,38%)}}
+.anp summary:focus-visible,.anp button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .tools{display:flex;gap:8px;margin:12px 0 14px}
 .tools>*{flex:1;min-width:0;border:1px solid #504841;min-height:42px;padding:8px 4px;text-align:center;font:13px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:365px){.tools{gap:6px}.tools>*{padding:8px 2px;letter-spacing:-.2px}}
@@ -477,6 +488,66 @@ function encaje(m){
  const pn=new Map();for(let i=0;i<N.length;){let j=i;while(j<N.length&&N[j]===N[i])j++;pn.set(N[i],(i+j-1)/2/n);i=j}
  return new Map(L.map((r,i)=>[r.u,.5*(1-i/n)+.5*pn.get(score(r))]))}
 /* true = la portada enseña la carta de ánimos (o está cargando) en lugar de películas */
+// fotograma de cada categoría y ánimo (web/animos/*.webp; origen en pruebas/animos/fotogramas.json)
+let MG='';   // categoría desplegada: se conserva al redibujar y al volver con «Cambiar»
+const moodImages={
+ "Para reír": "shrek",
+ "Para emocionarse": "inside-out-2015",
+ "De amor": "la-la-land",
+ "Para pasarlo mal": "get-out-2017",
+ "Para darle vueltas": "the-truman-show",
+ "Para escaparse": "spider-man-across-the-spider-verse",
+ "Otros antojos": "fantastic-mr-fox",
+ "ligera": "legally-blonde",
+ "negro": "fargo",
+ "tierna": "little-miss-sunshine",
+ "gamberra": "the-wolf-of-wall-street",
+ "llorar": "life-is-beautiful",
+ "abrazo": "ratatouille",
+ "superacion": "dead-poets-society",
+ "familia": "little-women-2019",
+ "romcom": "when-harry-met-sally",
+ "imposible": "past-lives",
+ "desamor": "eternal-sunshine-of-the-spotless-mind",
+ "sensual": "the-handmaiden",
+ "miedo": "hereditary",
+ "sangre": "train-to-busan",
+ "tension": "prisoners",
+ "malcuerpo": "requiem-for-a-dream",
+ "pensar": "arrival-2016",
+ "cabeza": "inception",
+ "misterio": "memories-of-murder",
+ "rara": "mulholland-drive",
+ "injusticia": "la-haine",
+ "aventura": "how-to-train-your-dragon",
+ "accion": "monkey-man",
+ "fantasia": "wildwood-2026",
+ "espacio": "interstellar",
+ "viaje": "wild-at-heart",
+ "epoca": "pride-prejudice",
+ "verano": "aftersun",
+ "calma": "walle",
+ "musica": "whiplash-2014",
+ "golpe": "oceans-eleven-2001",
+ "mafia": "the-godfather",
+ "infancia": "monsters-inc"
+};
+const wideY={'De amor':'17%','Para darle vueltas':'14%','Para escaparse':'22%','Otros antojos':'10%'};
+function moodImage(id){
+ const slug=moodImages[id];
+ return typeof slug==='string'?`<img alt="" loading="lazy" decoding="async"${wideY[id]?` style="--py:${wideY[id]}"`:''} src="animos/${slug}.webp">`:''}
+function moodCards(){
+ return AN.g.map(([g,L])=>`<details name="moods" data-g="${esc(g)}"${g===MG?' open':''}><summary class="lab">${moodImage(g)}${esc(g)}</summary><div class="ms" role="group" aria-label="${esc(g)}">${L.map(a=>`<button type="button" data-an="${esc(a[0])}">${moodImage(a[0])}${esc(mtx(a))}</button>`).join('')}</div></details>`).join('')}
+$('anp').addEventListener('toggle',e=>{
+ const d=e.target;
+ if(d.tagName!=='DETAILS'||!d.isConnected)return;
+ if(!d.open){if(MG===d.dataset.g)MG='';return}
+ if(MG===d.dataset.g)return;   // redibujada ya abierta: no mover la página
+ MG=d.dataset.g;
+ for(const other of $('anp').querySelectorAll('details[open]'))if(other!==d)other.open=false;   // navegadores sin <details name>
+ if(d.getBoundingClientRect().top<0)d.scrollIntoView()   // al cerrarse la de arriba, la recién abierta podía quedar fuera de la pantalla
+},true);
+$('anp').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
 function moods(){
  const an=sec==='casa'&&LENS==='an',m=an&&moodOf(ANI),carta=an&&!m;
  if(m)AS=encaje(m);
@@ -484,7 +555,7 @@ function moods(){
  $('anp').hidden=!carta;$('tools').hidden=carta;
  if(!carta)return false;
  ['feat','gh','more','empty','act'].forEach(k=>$(k).hidden=true);$('grid').innerHTML='';LR=[];
- if(AN){ANI='';$('anp').innerHTML=`<h2 class="t">${mode==='p'?'¿Qué os apetece?':'¿Qué te apetece?'}</h2>`+AN.g.map(([g,L])=>`<span class="lab">${esc(g)}</span><div class="ms" role="group" aria-label="${esc(g)}">${L.map(a=>`<button type="button" data-an="${esc(a[0])}">${esc(mtx(a))}</button>`).join('')}</div>`).join('')}
+ if(AN){ANI='';$('anp').innerHTML=`<h2 class="t">${mode==='p'?'¿Qué os apetece?':'¿Qué te apetece?'}</h2>`+moodCards()}
  else{$('anp').innerHTML='<p class="note" style="margin-top:22px">Cargando…</p>';
   loadAN().then(()=>{if(LENS==='an')render()}).catch(()=>{if(LENS!=='an')return;LENS='';syncL();render();toast('No se pudieron cargar los ánimos')})}
  return true}
@@ -692,9 +763,9 @@ function buildN(){if($('npl').dataset.ok)return;$('npl').dataset.ok=1;const c={}
 const reset=()=>{['q','y0','y1','mx'].forEach(k=>$(k).value='');$('s').value='f';$('w').value='30';$('wl').checked=false;$('disc').checked=$('na').checked=$('cc').checked=false;$('doc').checked=$('seq').checked=$('hate').checked=true;P=new Set(PDEF[mode]);X.clear();G.clear();paintChips();shown=50;render()};
 document.querySelectorAll('.who button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
 document.querySelectorAll('.sec button').forEach(b=>b.addEventListener('click',()=>setSec(b.dataset.s)));
-$('lens').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;LENS=b.dataset.l;if(LENS==='an')ANI='';syncL();shown=50;render()});
+$('lens').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;LENS=b.dataset.l;if(LENS==='an')ANI=MG='';syncL();shown=50;render()});
 $('anp').addEventListener('click',e=>{const b=e.target.closest('[data-an]');if(!b)return;ANI=b.dataset.an;shown=50;render();scrollTo(0,0);$('anb').focus({preventScroll:true})});
-$('anb').addEventListener('click',()=>{ANI='';shown=50;render();scrollTo(0,0)});
+$('anb').addEventListener('click',()=>{const id=ANI;ANI='';shown=50;render();scrollTo(0,0);const b=$('anp').querySelector(`[data-an="${id}"]`);if(b&&MG){b.focus({preventScroll:true});b.scrollIntoView({block:'center'})}});
 $('f').addEventListener('input',()=>{shown=50;render()});
 $('dur').addEventListener('change',()=>{$('mx').value=$('dur').value;shown=50;render()});
 $('spin').addEventListener('click',spin);$('again').addEventListener('click',spin);

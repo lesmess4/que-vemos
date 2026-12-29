@@ -1,0 +1,402 @@
+[
+  {
+    "group": 0,
+    "name": "Para reír",
+    "film": "Shrek (2001)",
+    "slug": "shrek",
+    "tm": 808,
+    "url": "https://image.tmdb.org/t/p/original/2l5UHZBcp9cx1PwKLdisJ0gV9jB.jpg",
+    "choice": "A",
+    "id": "Para reír"
+  },
+  {
+    "group": 0,
+    "name": "Para emocionarse",
+    "film": "Del revés (Inside Out) (2015)",
+    "slug": "inside-out-2015",
+    "tm": 150540,
+    "url": "https://image.tmdb.org/t/p/original/2IwDbObOTG0Qc2YIK6lXa1wQ4xe.jpg",
+    "choice": "A",
+    "id": "Para emocionarse"
+  },
+  {
+    "group": 0,
+    "name": "De amor",
+    "film": "La ciudad de las estrellas (La La Land) (2016)",
+    "slug": "la-la-land",
+    "tm": 313369,
+    "url": "https://image.tmdb.org/t/p/original/2wmDyHz4gvF6m51IQZJnJzlLsnz.jpg",
+    "choice": "A",
+    "id": "De amor"
+  },
+  {
+    "group": 0,
+    "name": "Para pasarlo mal",
+    "film": "Déjame salir (2017)",
+    "slug": "get-out-2017",
+    "tm": 419430,
+    "url": "https://image.tmdb.org/t/p/original/bBQHALHRAaaORlPNXv7fNcRXYdx.jpg",
+    "choice": "A",
+    "id": "Para pasarlo mal"
+  },
+  {
+    "group": 0,
+    "name": "Para darle vueltas",
+    "film": "El show de Truman (1998)",
+    "slug": "the-truman-show",
+    "tm": 37165,
+    "url": "https://image.tmdb.org/t/p/original/bRRxELS8dK3cpqFhaTQcIENAPOI.jpg",
+    "choice": "A",
+    "id": "Para darle vueltas"
+  },
+  {
+    "group": 0,
+    "name": "Para escaparse",
+    "film": "Spider-Man: Cruzando el Multiverso (2023)",
+    "slug": "spider-man-across-the-spider-verse",
+    "tm": 569094,
+    "url": "https://image.tmdb.org/t/p/original/kVd3a9YeLGkoeR50jGEXM6EqseS.jpg",
+    "choice": "A",
+    "id": "Para escaparse"
+  },
+  {
+    "group": 0,
+    "name": "Otros antojos",
+    "film": "Fantástico Sr. Fox (2009)",
+    "slug": "fantastic-mr-fox",
+    "tm": 10315,
+    "url": "https://image.tmdb.org/t/p/original/3DiMsjOhdybyStKcCyEnfeGTCwQ.jpg",
+    "choice": "A",
+    "id": "Otros antojos"
+  },
+  {
+    "group": 1,
+    "name": "Algo ligero para reír",
+    "film": "Una rubia muy legal (2001)",
+    "slug": "legally-blonde",
+    "tm": 8835,
+    "url": "https://image.tmdb.org/t/p/original/shTxmoxGE6PMQQjnpgK49hZXLX.jpg",
+    "choice": "A",
+    "id": "ligera"
+  },
+  {
+    "group": 1,
+    "name": "Humor negro, del que duele",
+    "film": "Fargo (1996)",
+    "slug": "fargo",
+    "tm": 275,
+    "url": "https://image.tmdb.org/t/p/original/iQbnudkJYO6idijMSoatSPmfjek.jpg",
+    "choice": "A",
+    "id": "negro"
+  },
+  {
+    "group": 1,
+    "name": "Una comedia con corazón",
+    "film": "Pequeña Miss Sunshine (2006)",
+    "slug": "little-miss-sunshine",
+    "tm": 773,
+    "url": "https://image.tmdb.org/t/p/original/fs6p6TfZgblhmTk0hCeEINdeCAl.jpg",
+    "choice": "A",
+    "id": "tierna"
+  },
+  {
+    "group": 1,
+    "name": "Una gamberrada sin complejos",
+    "film": "El lobo de Wall Street (2013)",
+    "slug": "the-wolf-of-wall-street",
+    "tm": 106646,
+    "url": "https://image.tmdb.org/t/p/original/74pgiTEwbgKdPBkhR000wQd1ywI.jpg",
+    "choice": "B",
+    "id": "gamberra"
+  },
+  {
+    "group": 2,
+    "name": "Llorar a gusto",
+    "film": "La vida es bella (1997)",
+    "slug": "life-is-beautiful",
+    "tm": 637,
+    "url": "https://image.tmdb.org/t/p/original/6aNKD81RHR1DqUUa8kOZ1TBY1Lp.jpg",
+    "choice": "A",
+    "id": "llorar"
+  },
+  {
+    "group": 2,
+    "name": "Que nos dé un abrazo",
+    "film": "Ratatouille (2007)",
+    "slug": "ratatouille",
+    "tm": 2062,
+    "url": "https://image.tmdb.org/t/p/original/zeoaHdXRDd5IoUiMVsNhwTZm78B.jpg",
+    "choice": "A",
+    "id": "abrazo"
+  },
+  {
+    "group": 2,
+    "name": "Venirse arriba",
+    "film": "El club de los poetas muertos (1989)",
+    "slug": "dead-poets-society",
+    "tm": 207,
+    "url": "https://image.tmdb.org/t/p/original/rSzDfniDjqh2TIP9uH7rwi2iRy3.jpg",
+    "choice": "A",
+    "id": "superacion"
+  },
+  {
+    "group": 2,
+    "name": "Un drama de familia",
+    "film": "Mujercitas (2019)",
+    "slug": "little-women-2019",
+    "tm": 331482,
+    "url": "https://image.tmdb.org/t/p/original/lqxxwTRk0l7CubY6JkJdhnwJEkn.jpg",
+    "choice": "A",
+    "id": "familia"
+  },
+  {
+    "group": 3,
+    "name": "Una comedia romántica",
+    "film": "Cuando Harry encontró a Sally (1989)",
+    "slug": "when-harry-met-sally",
+    "tm": 639,
+    "url": "https://image.tmdb.org/t/p/original/dbdegCWeD4iK5LXxSBjGdIRsVXS.jpg",
+    "choice": "A",
+    "id": "romcom"
+  },
+  {
+    "group": 3,
+    "name": "Un amor imposible",
+    "film": "Vidas pasadas (2023)",
+    "slug": "past-lives",
+    "tm": 666277,
+    "url": "https://image.tmdb.org/t/p/original/iJONcj9JxINueHtfvuXmQ4ddPnD.jpg",
+    "choice": "A",
+    "id": "imposible"
+  },
+  {
+    "group": 3,
+    "name": "Para corazones rotos",
+    "film": "¡Olvídate de mí! (2004)",
+    "slug": "eternal-sunshine-of-the-spotless-mind",
+    "tm": 38,
+    "url": "https://image.tmdb.org/t/p/original/jz9Kep0xWjiA6QDHSsd43ASxNfj.jpg",
+    "choice": "A",
+    "id": "desamor"
+  },
+  {
+    "group": 3,
+    "name": "Algo sensual",
+    "film": "La doncella (2016)",
+    "slug": "the-handmaiden",
+    "tm": 290098,
+    "url": "https://image.tmdb.org/t/p/original/3upEZ0ltY7WwOSFVXrtiP34D48p.jpg",
+    "choice": "A",
+    "id": "sensual"
+  },
+  {
+    "group": 4,
+    "name": "Pasar miedo de verdad",
+    "film": "Hereditary (2018)",
+    "slug": "hereditary",
+    "tm": 493922,
+    "url": "https://image.tmdb.org/t/p/original/ky463yRTYTEOUl9f6R8eNDaKCRg.jpg",
+    "choice": "A",
+    "id": "miedo"
+  },
+  {
+    "group": 4,
+    "name": "Sangre y sustos",
+    "film": "Train to Busan (2016)",
+    "slug": "train-to-busan",
+    "tm": 396535,
+    "url": "https://image.tmdb.org/t/p/original/ngDsPRp1iLQHvmBrOgMzGXepQ1k.jpg",
+    "choice": "A",
+    "id": "sangre"
+  },
+  {
+    "group": 4,
+    "name": "Con el corazón en un puño",
+    "film": "Prisioneros (2013)",
+    "slug": "prisoners",
+    "tm": 146233,
+    "url": "https://image.tmdb.org/t/p/original/8egR0rKcqR9J0jAlRlJxM4EjrXb.jpg",
+    "choice": "A",
+    "id": "tension"
+  },
+  {
+    "group": 4,
+    "name": "Que nos deje mal cuerpo",
+    "film": "Réquiem por un sueño (2000)",
+    "slug": "requiem-for-a-dream",
+    "tm": 641,
+    "url": "https://image.tmdb.org/t/p/original/7tZt3PA948fvSTFx0699YF44Tdt.jpg",
+    "choice": "A",
+    "id": "malcuerpo"
+  },
+  {
+    "group": 5,
+    "name": "Una que nos deje pensando",
+    "film": "La llegada (2016)",
+    "slug": "arrival-2016",
+    "tm": 329865,
+    "url": "https://image.tmdb.org/t/p/original/iJVkLpu0BhwhcwEMGV5vPh1pWA.jpg",
+    "choice": "A",
+    "id": "pensar"
+  },
+  {
+    "group": 5,
+    "name": "Que nos vuele la cabeza",
+    "film": "Origen (2010)",
+    "slug": "inception",
+    "tm": 27205,
+    "url": "https://image.tmdb.org/t/p/original/gqby0RhyehP3uRrzmdyUZ0CgPPe.jpg",
+    "choice": "A",
+    "id": "cabeza"
+  },
+  {
+    "group": 5,
+    "name": "Un misterio que resolver",
+    "film": "Memories of Murder (Crónica de un asesino en serie) (2003)",
+    "slug": "memories-of-murder",
+    "tm": 11423,
+    "url": "https://image.tmdb.org/t/p/original/nJEswspdYdRJllWGfBYHW7sKqpz.jpg",
+    "choice": "A",
+    "id": "misterio"
+  },
+  {
+    "group": 5,
+    "name": "Una rareza",
+    "film": "Mulholland Drive (2001)",
+    "slug": "mulholland-drive",
+    "tm": 1018,
+    "url": "https://image.tmdb.org/t/p/original/1P4vCGTvJc13VxejbRLbHA1dT6f.jpg",
+    "choice": "A",
+    "id": "rara"
+  },
+  {
+    "group": 5,
+    "name": "Indignarse con el mundo",
+    "film": "El odio (1995)",
+    "slug": "la-haine",
+    "tm": 406,
+    "url": "https://image.tmdb.org/t/p/original/cClyotANXQwB65cvqS18bRL6qq8.jpg",
+    "choice": "A",
+    "id": "injusticia"
+  },
+  {
+    "group": 6,
+    "name": "Aventura y evasión",
+    "film": "Cómo entrenar a tu dragón (2010)",
+    "slug": "how-to-train-your-dragon",
+    "tm": 10191,
+    "url": "https://image.tmdb.org/t/p/original/kxklJL1v8MYEU5xdU6W5VvmBwVz.jpg",
+    "choice": "A",
+    "id": "aventura"
+  },
+  {
+    "group": 6,
+    "name": "Acción a lo loco",
+    "film": "Monkey Man (2024)",
+    "slug": "monkey-man",
+    "tm": 560016,
+    "url": "https://image.tmdb.org/t/p/original/wzkQZ0WbfOfpsq7EhNyLbKOCiPJ.jpg",
+    "choice": "A",
+    "id": "accion"
+  },
+  {
+    "group": 6,
+    "name": "Magia y otros mundos",
+    "film": "Wildwood: El Bosque Salvaje (2026)",
+    "slug": "wildwood-2026",
+    "tm": 791523,
+    "url": "https://image.tmdb.org/t/p/original/pJJQLHK1aOBdf7UcW6e7VBouc8p.jpg",
+    "choice": "A",
+    "id": "fantasia"
+  },
+  {
+    "group": 6,
+    "name": "Irse al espacio",
+    "film": "Interstellar (2014)",
+    "slug": "interstellar",
+    "tm": 157336,
+    "url": "https://image.tmdb.org/t/p/original/pbrkL804c8yAv3zBZR4QPEafpAR.jpg",
+    "choice": "A",
+    "id": "espacio"
+  },
+  {
+    "group": 6,
+    "name": "Echarse a la carretera",
+    "film": "Corazón salvaje (1990)",
+    "slug": "wild-at-heart",
+    "tm": 483,
+    "url": "https://image.tmdb.org/t/p/original/xMNIgIA3BzmkT2q7NtXCWDr5Gsn.jpg",
+    "choice": "A",
+    "id": "viaje"
+  },
+  {
+    "group": 6,
+    "name": "Vivir en otra época",
+    "film": "Orgullo y prejuicio (2005)",
+    "slug": "pride-prejudice",
+    "tm": 4348,
+    "url": "https://image.tmdb.org/t/p/original/2OZ2pTZNjso16ZnXEgyBW6ocENz.jpg",
+    "choice": "A",
+    "id": "epoca"
+  },
+  {
+    "group": 7,
+    "name": "Sabor a verano",
+    "film": "Aftersun (2022)",
+    "slug": "aftersun",
+    "tm": 965150,
+    "url": "https://image.tmdb.org/t/p/original/hhICjHximfBciqxX09d91GgghV8.jpg",
+    "choice": "A",
+    "id": "verano"
+  },
+  {
+    "group": 7,
+    "name": "Algo tranquilo, sin prisas",
+    "film": "WALL·E: Batallón de limpieza (2008)",
+    "slug": "walle",
+    "tm": 10681,
+    "url": "https://image.tmdb.org/t/p/original/nYs4ZwnJBK4AgljhvzwNz7fpr3E.jpg",
+    "choice": "A",
+    "id": "calma"
+  },
+  {
+    "group": 7,
+    "name": "Con mucha música",
+    "film": "Whiplash (2014)",
+    "slug": "whiplash-2014",
+    "tm": 244786,
+    "url": "https://image.tmdb.org/t/p/original/irBF4hm0NxgvK1KcG0cOio20EiO.jpg",
+    "choice": "A",
+    "id": "musica"
+  },
+  {
+    "group": 7,
+    "name": "Un buen golpe",
+    "film": "Ocean's Eleven. Hagan juego (2001)",
+    "slug": "oceans-eleven-2001",
+    "tm": 161,
+    "url": "https://image.tmdb.org/t/p/original/1RlbyjHnR3Brbp33VDQtQqjg7LN.jpg",
+    "choice": "A",
+    "id": "golpe"
+  },
+  {
+    "group": 7,
+    "name": "Gánsteres y bajos fondos",
+    "film": "El padrino (1972)",
+    "slug": "the-godfather",
+    "tm": 238,
+    "url": "https://image.tmdb.org/t/p/original/rSPw7tgCH9c6NqICZef4kZjFOQ5.jpg",
+    "choice": "A",
+    "id": "mafia"
+  },
+  {
+    "group": 7,
+    "name": "Volver a ser niños",
+    "film": "Monstruos, S.A. (2001)",
+    "slug": "monsters-inc",
+    "tm": 585,
+    "url": "https://image.tmdb.org/t/p/original/sDTnMOJ3H5wI38OxObmCtK7wfd5.jpg",
+    "choice": "A",
+    "id": "infancia"
+  }
+]
