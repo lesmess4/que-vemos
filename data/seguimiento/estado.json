@@ -984,7 +984,7 @@
   },
   {
    "foto": "2026-12-29-diaria",
-   "fecha": "2026-12-29T15:58",
+   "fecha": "2026-12-29T22:23",
    "modo": "diaria",
    "version": {
     "lesmess4": "v2-knn20+sc",
@@ -999,8 +999,8 @@
     "raquelalonso22": 286
    },
    "n_pred": {
-    "lesmess4": 3,
-    "raquelalonso22": 3
+    "lesmess4": 5,
+    "raquelalonso22": 5
    },
    "sombras": {
     "raquelalonso22": [
