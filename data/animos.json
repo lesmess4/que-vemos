@@ -1,5 +1,5 @@
 {
- "_ayuda": ["Ánimos de «Según el ánimo» (lo lee semantica/animos.py). Editable a mano: el siguiente semanal o diario lo aplica.", "id: fijo, sin espacios · texto: lo que se ve en la app · consultas: descripciones de argumento/tono en español que harrier compara con las sinopsis", "generos: tiene que tener al menos uno · todos: tiene que tenerlos todos · sin: ninguno · temas: temáticas de Letterboxd que suman · sin_temas: que restan", "n: máximo de películas (150 por defecto) · fuera: slugs de Letterboxd vetados a mano en ese ánimo"],
+ "_ayuda": ["Ánimos de «Según el ánimo» (lo lee semantica/animos.py). Editable a mano: el siguiente semanal o diario lo aplica.", "id: fijo, sin espacios · texto: lo que se ve en la app · consultas: descripciones de argumento/tono en español que harrier compara con las sinopsis", "generos: tiene que tener al menos uno · todos: tiene que tenerlos todos · sin: ninguno · temas: temáticas de Letterboxd que suman · sin_temas: que restan", "suma_contrarias: resta por cada temática contraria (máx. 3) en vez de una sola vez · resta_generos: puntos que quita un género sin prohibirlo", "n: máximo de películas (150 por defecto) · fuera: slugs de Letterboxd vetados a mano en ese ánimo"],
  "grupos": [
   {
    "grupo": "Para reír",
@@ -12,6 +12,8 @@
      "sin": ["horror", "war", "documentary", "thriller", "crime"],
      "temas": ["gag-chuckles-slapstick-amusing-jokes", "humor-satire-jokes-amusing-humorous", "jokes-humor-chuckles-crude-gag", "charming-witty-delightful-lovely-charm", "quirky-humor-relationships-endearing-humorous", "relationship-comedy"],
      "sin_temas": ["sad-depressing-illness-heartbreaking-touching", "family-moving-heartbreaking-sadness-sad", "touching-cry-family-sad-tear-jerker", "moving-sadness-beauty-tragic-heartbreaking", "powerful-complexity-intellectual-poetic-emotional"],
+     "suma_contrarias": true,
+     "resta_generos": {"drama": 0.75},
      "fuera": ["the-king-of-comedy"]
     },
     {

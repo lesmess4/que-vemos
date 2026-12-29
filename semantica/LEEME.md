@@ -33,12 +33,15 @@
 
 ## «Según el ánimo» (fase 3 de las mejoras)
 
-**Qué hace.** Una pestaña en «En casa» con 33 ánimos. Al elegir uno salen las películas que encajan, por nota prevista y con los filtros de siempre. Las notas previstas **no cambian**.
+**Qué hace.** Una pestaña en «En casa» con 33 ánimos. Al elegir uno salen las películas que encajan, con los filtros de siempre. Las notas previstas **no cambian**.
 
+- **Orden:** 50 % encaje y 50 % nota prevista del perfil activo, cada uno como percentil dentro de la lista completa del ánimo (antes de filtrar). El encaje va implícito en la posición dentro de `animos.json`; la nota la pone la web. La nota visible no cambia.
+- **Comedia ligera (S2):** solo en `ligera`, cada temática triste resta 1,5 (máx. 3) y el drama 0,75 (`suma_contrarias`, `resta_generos`).
+- **Investigación:** `investigacion/animos/` (alternativas de orden, películas sin temáticas y piloto con películas de referencia, este último NO incorporado). Cerrada el 29-dic. `estudio.py` describe la selección anterior: reproduce sus cifras en el commit 6bd02da.
 - **Lista de ánimos:** `data/animos.json`, editable a mano (instrucciones en `_ayuda`). `fuera` veta una película concreta en un ánimo. El siguiente diario o semanal lo aplica.
 - **Interruptor:** `"animos": true` en `data/funciones.json`. Con `false`, el siguiente diario publica la web sin la pestaña ni `animos.json`.
 - **Cálculo** (`semantica/animos.py`, tras `enrich_web.py`): requisito de géneros; parecido semántico de harrier (consultas del ánimo frente a sinopsis + keywords, sin títulos) y temáticas de Letterboxd que suman o restan. Solo harrier daba listas malas: las sinopsis dicen de qué va una película, no qué tono tiene.
 - **Vectores:** `data/vectores/harrierC/` (13 MB). El semanal codifica las películas nuevas y revisa 1/4 del catálogo; el diario solo recalcula las listas (< 1 s, sin modelo). El modelo (ONNX fp16, 553 MB, sin torch) se descarga solo si hay algo que codificar. Los textos de TMDB no se guardan.
 - **Fallos:** si fallan los vectores se usan los anteriores; si falla `animos.py`, la web sale sin la pestaña.
 - **Peso en el móvil:** `animos.json` ≈ 37 KB comprimido, y solo al abrir la pestaña.
-- **Pruebas:** `pruebas/animos/tests.js` (10).
+- **Pruebas:** `pruebas/animos/tests.js` (13).

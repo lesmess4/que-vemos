@@ -1,19 +1,21 @@
 """Ánimos («Según el ánimo»): qué películas encajan en cada ánimo de data/animos.json. NO interviene en la nota prevista:
-el ánimo solo decide qué entra; la web las ordena por la nota prevista de siempre.
+el ánimo decide qué entra y la web ordena con 50 % encaje y 50 % nota prevista (percentiles en la lista completa, sin filtros).
   python3 -I semantica/animos.py          (tras enrich_web.py; necesita web/recs.json)
   python3 -I semantica/animos.py activo   -> 0 si la función está activada en data/funciones.json
-Escribe web/animos.json {v, u: [slugs], g: [[grupo, [[id, texto, [índices en u]], …]], …]} y web/funciones.json {"animos": true|false},
+Escribe web/animos.json {v: 2, u: [slugs], g: [[grupo, [[id, texto, [índices en u]], …]], …]}
+(los índices van de MÁS a MENOS encaje: de esa posición saca la web el percentil de encaje) y web/funciones.json {"animos": true|false},
 que es lo que mira la web para enseñar la pestaña. Con "animos": false en data/funciones.json (o si algo falla) no hay pestaña.
 Puntuación de una película en un ánimo = parecido semántico (harrier: consultas del ánimo frente a sinopsis + keywords, en
 desviaciones típicas y descontando lo que se parece a TODOS los ánimos) + 1 por temática de Letterboxd que cuadra (máx. 2)
-− 1,5 si tiene alguna contraria. Los géneros son requisito. Entran las n mejores con puntuación > 1,5.
+− 1,5 si tiene alguna contraria. Con "suma_contrarias" resta 1,5 por CADA contraria (máx. 3) y "resta_generos" quita puntos por
+género sin prohibirlo (ambos solo en «ligera»: variante S2 de investigacion/animos). Los géneros son requisito. Entran las n mejores con puntuación > 1,5.
 Los vectores de las consultas se guardan en data/vectores/harrierC/consultas.json: harrier solo se descarga si cambian."""
 import os, sys, json, hashlib
 import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
 import vectores, harrier
-N, MINIMO, P_TEMA, MAX_TEMAS, P_CONTRA = 150, 1.5, 1.0, 2, 1.5
+N, MINIMO, P_TEMA, MAX_TEMAS, P_CONTRA, MAX_CONTRA = 150, 1.5, 1.0, 2, 1.5, 3.0
 WEB = os.path.join(BASE, 'web')
 
 def activo():
@@ -43,7 +45,9 @@ def puntuar(animos, Q, X, generos, temas):
     for j, a in enumerate(animos):
         si, todos, no = set(a.get('generos', [])), set(a.get('todos', [])), set(a.get('sin', []))
         mas, menos = set(a.get('temas', [])), set(a.get('sin_temas', []))
-        S[:, j] += [P_TEMA * min(len(t & mas), MAX_TEMAS) - P_CONTRA * bool(t & menos) for t in temas]
+        contra = (lambda n: min(P_CONTRA * n, MAX_CONTRA)) if a.get('suma_contrarias') else (lambda n: P_CONTRA * bool(n))
+        S[:, j] += [P_TEMA * min(len(t & mas), MAX_TEMAS) - contra(len(t & menos)) for t in temas]
+        for g0, r in a.get('resta_generos', {}).items(): S[:, j] -= [r * (g0 in g) for g in generos]
         S[[i for i, g in enumerate(generos) if (si and not g & si) or not todos <= g or g & no], j] = -np.inf
     return S
 
@@ -66,7 +70,7 @@ def construir():
     S = puntuar(animos, Q, X[[pos[f['tmdb']] for f in F]], [set(f.get('genres') or []) for f in F], [set(f.get('themes') or []) for f in F])
     sel = {a['id']: elegir(a, S[:, j], R) for j, a in enumerate(animos)}
     usados = sorted({i for s in sel.values() for i in s}); ix = {i: k for k, i in enumerate(usados)}
-    sal = {'v': 1, 'u': [R[i] for i in usados], 'g': [[g['grupo'], [[a['id'], a['texto'], [ix[i] for i in sel[a['id']]]] for a in g['animos']]] for g in grupos]}
+    sal = {'v': 2, 'u': [R[i] for i in usados], 'g': [[g['grupo'], [[a['id'], a['texto'], [ix[i] for i in sel[a['id']]]] for a in g['animos']]] for g in grupos]}
     print(f'ánimos: {len(animos)}, consultas nuevas {nuevas}, candidatas con vector {len(R)} de {len(recs)}, películas distintas {len(usados)}, '
           f'por ánimo {min(map(len, sel.values()))}–{max(map(len, sel.values()))}')
     return sal
