@@ -1,4 +1,4 @@
-== diario 2026-12-30 15:34:46 UTC
+== diario 2026-12-30 23:51:50 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
@@ -6,24 +6,24 @@
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
    200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-30/
-[0;93m2026-12-30 15:35:04.023665103 [W:onnxruntime:Default, device_discovery.cc:132 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename ""5620e0c7-8062-4dce-aeb7-520c7ef76171"" dit not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-vectores e5C: revisadas 2, codificadas 2, sin texto 0, fallos de descarga 0, total con vector 10040, 3 s, RAM pico 528 MB
-33 películas en 7 cines; 33 enlazadas con TMDB; 12 con sesiones en VOSE; 0 sin enlazar: []
-131 en cartelera; 126 enlazadas con Letterboxd
-32 pelis en cartelera; 7 sin media fiable
-pendientes 26
+[0;93m2026-12-30 23:52:05.149738580 [W:onnxruntime:Default, device_discovery.cc:132 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename ""5620e0c7-8062-4dce-aeb7-520c7ef76171"" dit not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+vectores e5C: revisadas 6, codificadas 5, sin texto 1, fallos de descarga 0, total con vector 10045, 2 s, RAM pico 533 MB
+28 películas en 7 cines; 28 enlazadas con TMDB; 12 con sesiones en VOSE; 0 sin enlazar: []
+128 en cartelera; 123 enlazadas con Letterboxd
+27 pelis en cartelera; 6 sin media fiable
+pendientes 20
 10217
-pendientes 6
+pendientes 0
 10217 7772 con tráiler
 recs.json 7635 7561 carteles 7530 fotogramas 6594 tráileres 162 novedades
 lookup.json 10233 9887 carteles 9438 fotogramas 7735 tráileres 236 novedades
-cines.json 32 27 carteles 30 fotogramas 26 tráileres 0 novedades
+cines.json 27 22 carteles 25 fotogramas 21 tráileres 0 novedades
 refs 246 sin ficha 8 huella 4b20b8577f
 sinopsis 9996
 ánimos: 33, consultas nuevas 0, candidatas con vector 7535 de 7635, películas distintas 3265, por ánimo 90–200
 firma marcada en la web {'model_py': 'fedaf1d657', 'activo': {'lesmess4': 'v2-knn20+sc', 'raquelalonso22': 'v2-knn20+e1i182+sc'}, 'sombra': {'raquelalonso22': ['v2-knn20+e1i182', 'v2-knn20']}, 'fecha_referencia': '2026-12-27', 'explicaciones': 'rrf-177f3cfe37'}
-seguimiento/foto: diaria {'lesmess4': 6, 'raquelalonso22': 6}
+seguimiento/foto: diaria {'lesmess4': 0, 'raquelalonso22': 0}
 OK
 site OK
 web publicada
-== fin 15:35:32 código 0
+== fin 23:52:28 código 0
