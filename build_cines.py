@@ -28,7 +28,7 @@ fp = (fa + fb) / 2 - 0.5 * np.abs(fa - fb)
 out = []
 for i, (f, c) in enumerate(zip(fl, meta)):
     out.append({'t': f['name'], 'te': c.get('title_es') or '', 'y': f.get('year'), 'm': f.get('runtime'), 'l': f.get('avg'),
-                'n': f.get('n_ratings') or 0, 'd': ', '.join(f.get('directors') or [])[:60], 'g': ', '.join(f.get('genres') or []),
+                'n': f.get('n_ratings') or 0, 'd': ', '.join(f.get('directors') or [])[:60], 'g': ', '.join(f.get('genres') or []), 'c': ', '.join(f.get('countries') or []),
                 'u': f['slug'], 'pi': post.get(str(f.get('tmdb'))), 'fecha': c.get('date'),
                 'a': round(float(R[A][0][i]), 2), 'b': round(float(R[B][0][i]), 2), 'p': round(float(pp[i]), 2),
                 'fa': round(float(fa[i]), 2), 'fb': round(float(fb[i]), 2), 'fp': round(float(fp[i]), 2),
