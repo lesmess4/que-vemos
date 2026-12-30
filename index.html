@@ -191,6 +191,18 @@ body:has(dialog[open]){overflow:hidden}
 .sheet h2{font:italic 34px var(--ser);margin:0}
 .sheet .lab,.sheet label>span{display:block;font:11px var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);margin:20px 0 9px}
 .sheet input[type=search],.sheet input[type=number],.sheet select{width:100%;border:1px solid #4a433c;padding:11px 12px;font:16px var(--mono);background:#14110f}
+/* país de producción: un campo como los demás que despliega buscador y lista */
+.sheet .psel{display:block;width:100%;border:1px solid #4a433c;padding:11px 34px 11px 12px;font:16px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#14110f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23b5ada4' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 13px center}
+#pa{scroll-margin:14px 0 92px}
+.pap{border:1px solid #4a433c;border-top:0;background:#14110f}
+.sheet .pap input{display:block;border-width:0 0 1px;outline-offset:-2px}
+.pli{max-height:225px;overflow-y:auto;overscroll-behavior:contain}
+.pli button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:45px;align-items:center;padding:8px 14px 8px 12px;font:14px/1.3 var(--mono);color:var(--dim);border-bottom:1px solid #2c2723;outline-offset:-2px}
+.pli button[aria-pressed=true]{color:var(--ink)}
+.pli button[aria-pressed=true]:after{content:'✓'}
+.pli p{margin:0;padding:13px 12px;font:12px/1.55 var(--mono);color:var(--dim)}
+/* con el teclado del móvil abierto, deja sitio para subir el campo y que la lista no quede tapada */
+@media(pointer:coarse){#f.kb{padding-bottom:45vh}}
 .sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sheet input[type=range]{width:100%;accent-color:var(--red)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -307,6 +319,8 @@ footer summary{cursor:pointer;text-align:center;text-transform:uppercase;letter-
   <div data-ctx="casa"><span class="lab" id="lg">Vuestras plataformas</span><div class="chips" id="pl"></div><label class="sw" id="nal">Incluir no disponibles<input type="checkbox" id="na"></label></div>
   <div><span class="lab">Géneros</span><p class="note">Toca una vez para incluir (✓), otra para excluir (−) y otra para quitarlo.</p><div class="chips" id="gg"></div></div>
   <div data-ctx="casa"><label><span>Director o actor</span><input type="search" id="q" list="dl" autocomplete="off" placeholder="Lynch, Varda, Tilda Swinton…"></label><datalist id="dl"></datalist><button type="button" class="lnk" id="dirsbtn">Directores por descubrir ↗</button></div>
+  <div id="pa"><span class="lab" id="pat">País de producción</span><button type="button" class="psel" id="pab" aria-expanded="false" aria-controls="pap" aria-labelledby="pat pab">Cualquier país</button>
+   <div class="pap" id="pap" hidden><input type="search" id="paq" autocomplete="off" placeholder="Buscar país…" aria-label="Buscar país"><div class="pli" id="pli" role="group" aria-labelledby="pat"></div></div></div>
   <label><span>Duración máxima (min)</span><input type="number" id="mx" min="40" max="240" step="5" inputmode="numeric" placeholder="Sin límite"></label>
   <details class="mf" id="mf"><summary>Más filtros</summary>
    <div data-ctx="casa">
@@ -348,6 +362,10 @@ const nf=(x,d=1)=>x==null||isNaN(x)?'—':Number(x).toFixed(d).replace('.',',');
 const sg=(x,d=2)=>(x>0?'+':x<0?'−':'')+nf(Math.abs(x),d);
 const norm=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const ES={action:'acción',adventure:'aventura',animation:'animación',comedy:'comedia',crime:'crimen',documentary:'documental',drama:'drama',family:'familiar',fantasy:'fantasía',history:'historia',horror:'terror',music:'música',mystery:'misterio',romance:'romance','science-fiction':'ciencia ficción',thriller:'thriller',war:'bélica',western:'western','tv-movie':'telefilme'};
+/* Países de producción: slug de Letterboxd → español (los que faltan se escriben igual en ambos idiomas) */
+const PAIS={mali:'Malí',afghanistan:'Afganistán',algeria:'Argelia','american-samoa':'Samoa Americana',anguilla:'Anguila',antarctica:'Antártida','antigua-barbuda':'Antigua y Barbuda',azerbaijan:'Azerbaiyán','bahamas-the':'Bahamas',bahrain:'Baréin',bangladesh:'Bangladés',belarus:'Bielorrusia',belgium:'Bélgica',belize:'Belice',benin:'Benín',bermuda:'Bermudas',bhutan:'Bután','bolivarian-republic-of-venezuela':'Venezuela','bosnia-and-herzegovina':'Bosnia y Herzegovina',botswana:'Botsuana',brazil:'Brasil','british-virgin-islands':'Islas Vírgenes Británicas',brunei:'Brunéi',burma:'Birmania',cambodia:'Camboya',cameroon:'Camerún',canada:'Canadá','cape-verde':'Cabo Verde','cayman-islands':'Islas Caimán','central-african-republic':'República Centroafricana','christmas-island':'Isla Christmas','cocos-keeling-islands':'Islas Cocos',comoros:'Comoras','cook-islands':'Islas Cook','cote-divoire':'Costa de Marfil',croatia:'Croacia',cyprus:'Chipre',czechia:'República Checa',czechoslovakia:'Checoslovaquia','democratic-republic-of-congo':'República Democrática del Congo',denmark:'Dinamarca',djibouti:'Yibuti','dominican-republic':'República Dominicana','east-germany':'Alemania Oriental','east-timor':'Timor Oriental',egypt:'Egipto','equatorial-guinea':'Guinea Ecuatorial',eswatini:'Esuatini',ethiopia:'Etiopía','falkland-islands':'Islas Malvinas','faroe-islands':'Islas Feroe',fiji:'Fiyi',finland:'Finlandia',france:'Francia','french-guiana':'Guayana Francesa','french-polynesia':'Polinesia Francesa',gabon:'Gabón',germany:'Alemania',greece:'Grecia',greenland:'Groenlandia',grenada:'Granada',guadeloupe:'Guadalupe','guinea-bissau':'Guinea-Bisáu',haiti:'Haití',hungary:'Hungría',iceland:'Islandia',iran:'Irán',iraq:'Irak',ireland:'Irlanda',italy:'Italia',japan:'Japón',jordan:'Jordania',kazakhstan:'Kazajistán',kenya:'Kenia',kyrgyzstan:'Kirguistán',latvia:'Letonia',lebanon:'Líbano',lesotho:'Lesoto',libya:'Libia',lithuania:'Lituania',luxembourg:'Luxemburgo','macau-sar-china':'Macao',macedonia:'Macedonia del Norte',malawi:'Malaui',malaysia:'Malasia',maldives:'Maldivas','marshall-islands':'Islas Marshall',martinique:'Martinica',mauritius:'Mauricio',mexico:'México',moldova:'Moldavia',monaco:'Mónaco',morocco:'Marruecos',myanmar:'Birmania (Myanmar)',netherlands:'Países Bajos','netherlands-antilles':'Antillas Neerlandesas','new-caledonia':'Nueva Caledonia','new-zealand':'Nueva Zelanda',niger:'Níger','norfolk-island':'Isla Norfolk','north-korea':'Corea del Norte','northern-mariana-islands':'Islas Marianas del Norte',norway:'Noruega',oman:'Omán',pakistan:'Pakistán',palau:'Palaos',panama:'Panamá','papua-new-guinea':'Papúa Nueva Guinea',peru:'Perú',philippines:'Filipinas','pitcairn-islands':'Islas Pitcairn',poland:'Polonia',qatar:'Catar','republic-of-the-congo-brazzaville':'República del Congo',reunion:'Reunión',romania:'Rumanía',russia:'Rusia',rwanda:'Ruanda','sao-tome-principe':'Santo Tomé y Príncipe','saudi-arabia':'Arabia Saudí','serbia-and-montenegro':'Serbia y Montenegro','sierra-leone':'Sierra Leona',singapore:'Singapur',slovakia:'Eslovaquia',slovenia:'Eslovenia','solomon-islands':'Islas Salomón','south-africa':'Sudáfrica','south-korea':'Corea del Sur','south-sudan':'Sudán del Sur',spain:'España','st-helena':'Santa Elena','st-kitts-nevis':'San Cristóbal y Nieves','st-lucia':'Santa Lucía','st-pierre-miquelon':'San Pedro y Miquelón','st-vincent-grenadines':'San Vicente y las Granadinas','state-of-palestine':'Palestina',sudan:'Sudán',suriname:'Surinam','svalbard-jan-mayen':'Svalbard y Jan Mayen',sweden:'Suecia',switzerland:'Suiza',syria:'Siria',taiwan:'Taiwán',tajikistan:'Tayikistán',thailand:'Tailandia','timor-leste':'Timor Oriental','trinidad-tobago':'Trinidad y Tobago',tunisia:'Túnez',turkey:'Turquía',turkmenistan:'Turkmenistán','turks-caicos-islands':'Islas Turcas y Caicos','u-s-virgin-islands':'Islas Vírgenes de EE. UU.',uk:'Reino Unido',ukraine:'Ucrania','united-arab-emirates':'Emiratos Árabes Unidos',usa:'Estados Unidos',ussr:'Unión Soviética',uzbekistan:'Uzbekistán','vatican-city':'Ciudad del Vaticano','wallis-futuna':'Wallis y Futuna','western-sahara':'Sáhara Occidental',zimbabwe:'Zimbabue'};
+const PAL={usa:'eeuu ee uu eua america norteamerica',uk:'inglaterra gran bretana escocia gales',netherlands:'holanda',ussr:'urss rusia',czechia:'chequia','east-germany':'rda','south-korea':'republica de corea',myanmar:'burma'};   // otras formas de buscarlos
+const pais=x=>PAIS[x]||x.split('-').map(cap).join(' ');
 const SHORT={'Amazon Prime Video':'Prime Video','Movistar Plus+':'Movistar+','Disney Plus':'Disney+','rtve':'RTVE'};
 const pn=x=>SHORT[x]||x;
 const PC={'Netflix':'#ff585e','Prime Video':'#45c5ff','Filmin':'#39e6ab','Movistar+':'#b8e76c','Disney+':'#66dfed','HBO Max':'#bc98ff','SkyShowtime':'#ff905c','FlixOlé':'#f5c518','RTVE':'#ffa54e','MUBI':'#f0ede6','Rakuten TV':'#ff6a7c'};
@@ -355,7 +373,7 @@ const pcol=x=>PC[pn(x)]||'#b5ada4';
 const prov=x=>`<span class="prov" style="--pc:${pcol(x)}">${esc(pn(x))}</span>`;
 const pip=x=>`<span class="pip" style="--pc:${pcol(x)}" role="img" aria-label="${esc(pn(x))}" title="${esc(pn(x))}"></span>`;
 const NAME={p:'Los dos',a:'Adrián',b:'Raquel'};
-let EXT=false,sec='casa',DC=[],Z=new Set(),LR=[],lastSpin=-1,D=[],mode='p',shown=50,P=new Set(),X=new Set(),G=new Set(),cur=null,SIN=null,REFS=null,RID=null,LK=null,LKP=null;
+let EXT=false,sec='casa',DC=[],Z=new Set(),LR=[],lastSpin=-1,D=[],mode='p',shown=50,P=new Set(),X=new Set(),G=new Set(),PA=new Set(),cur=null,SIN=null,REFS=null,RID=null,LK=null,LKP=null;
 const st=(()=>{try{return JSON.parse(localStorage.getItem('qvn')||'{}')}catch(e){return{}}})();
 const V=st.v||{};
 const VALS=['q','y0','y1','mx','s','w'],CHK=['wl','doc','hate','seq','disc','cc','na'],OFF=['wl','disc','cc','na'];
@@ -369,9 +387,9 @@ let CS=new Set(CDEF.p),VO=false,NP=new Set(),LENS='';
 /* Según el ánimo: AON = pestaña activada (funciones.json); ANI = ánimo elegido; AS = slug → puntos de orden (0–1): 50 % encaje + 50 % nota prevista */
 let AON=false,AN=null,ANP=null,ANI='',AS=new Map();
 const hoy=()=>new Date().toLocaleDateString('sv');
-const grab=()=>{const o={pv:1,P:[...P],X:[...X],G:[...G],Z:[...Z],CS:[...CS],VO,NP:[...NP],LENS,ANI:ANI?[ANI,hoy()]:null};VALS.forEach(k=>o[k]=$(k).value);CHK.forEach(k=>o[k]=$(k).checked);V[mode]=o};
+const grab=()=>{const o={pv:1,P:[...P],X:[...X],G:[...G],PA:[...PA],Z:[...Z],CS:[...CS],VO,NP:[...NP],LENS,ANI:ANI?[ANI,hoy()]:null};VALS.forEach(k=>o[k]=$(k).value);CHK.forEach(k=>o[k]=$(k).checked);V[mode]=o};
 const load=m=>{const o=V[m]||{};VALS.forEach(k=>$(k).value=o[k]??(k==='s'?'f':k==='w'?'30':''));CHK.forEach(k=>$(k).checked=o[k]??!OFF.includes(k));Z=new Set(o.Z||[]);
- P=platsOf(o,m);X=new Set(o.X||[]);G=new Set(o.G||(o.g?[o.g]:[]));X.forEach(x=>G.delete(x));
+ P=platsOf(o,m);X=new Set(o.X||[]);G=new Set(o.G||(o.g?[o.g]:[]));X.forEach(x=>G.delete(x));PA=new Set(o.PA||[]);
  CS=new Set((o.CS||CDEF[m]).slice(0,1));VO=!!o.VO;NP=new Set(o.NP||[]);LENS=o.LENS==='wl'||(o.LENS==='an'&&AON)?o.LENS:'';ANI=o.ANI&&o.ANI[1]===hoy()?o.ANI[0]:'';syncL();syncC();syncN();paintChips()};
 const save=()=>{grab();try{localStorage.setItem('qvn',JSON.stringify({mode,sec,v:V}))}catch(e){}};
 const score=r=>mode==='p'?r.p:mode==='a'?r.a:r.b;
@@ -450,10 +468,11 @@ function filtered(na=$('na').checked){
  const seenOk=r=>mode==='a'?r.va==null:mode==='b'?r.vb==null:(r.va==null&&r.vb==null);
  const dz=r=>$('disc').checked?Z.has(r.u):!Z.has(r.u);
  const gx=r=>{const gs=(r.g||'').split(', ');return (!X.size||!gs.some(x=>X.has(x)))&&(!G.size||gs.some(x=>G.has(x)))};
+ const paOk=r=>!PA.size||(r.c||'').split(', ').some(x=>PA.has(x));   // coproducciones: basta con uno de sus países
  const docOk=r=>!$('doc').checked||r.cc||!(r.g||'').includes('documentary');
  const ccOk=r=>!r.cc||$('cc').checked||sec==='cine'||(sec==='casa'&&LENS==='wl');
- let R=sec==='nov'?D.filter(r=>isNew(r)&&seenOk(r)&&dz(r)&&gx(r)&&docOk(r)&&ccOk(r)&&(!mx||(r.m&&r.m<=mx))&&(!NP.size||r.nv[1].some(x=>NP.has(x)))):sec==='cine'?DC.filter(r=>seenOk(r)&&(!r.ss||sesOk(r).length)&&dz(r)&&gx(r)&&docOk(r)&&ccOk(r)&&(!mx||(r.m&&r.m<=mx))):D.filter(r=>dz(r)&&(!q||norm((r.d||'')+'|'+(r.ac||'')).includes(q))&&(!y0||r.y>=y0)&&(!y1||r.y<=y1)&&(!mx||(r.m&&r.m<=mx))
-  &&seenOk(r)&&(LENS!=='an'||AS.has(r.u))&&(LENS!=='wl'||(mode==='a'?r.w==='wA':mode==='b'?r.w==='wB':r.w))&&(!$('seq').checked||!pre(r))&&(LENS==='wl'||na||$('disc').checked||onP(r))&&gx(r)&&docOk(r)&&ccOk(r)
+ let R=sec==='nov'?D.filter(r=>isNew(r)&&seenOk(r)&&dz(r)&&gx(r)&&paOk(r)&&docOk(r)&&ccOk(r)&&(!mx||(r.m&&r.m<=mx))&&(!NP.size||r.nv[1].some(x=>NP.has(x)))):sec==='cine'?DC.filter(r=>seenOk(r)&&(!r.ss||sesOk(r).length)&&dz(r)&&gx(r)&&paOk(r)&&docOk(r)&&ccOk(r)&&(!mx||(r.m&&r.m<=mx))):D.filter(r=>dz(r)&&(!q||norm((r.d||'')+'|'+(r.ac||'')).includes(q))&&(!y0||r.y>=y0)&&(!y1||r.y<=y1)&&(!mx||(r.m&&r.m<=mx))
+  &&seenOk(r)&&(LENS!=='an'||AS.has(r.u))&&(LENS!=='wl'||(mode==='a'?r.w==='wA':mode==='b'?r.w==='wB':r.w))&&(!$('seq').checked||!pre(r))&&(LENS==='wl'||na||$('disc').checked||onP(r))&&gx(r)&&paOk(r)&&docOk(r)&&ccOk(r)
   &&(!$('hate').checked||(mode==='p'?Math.min(r.a,r.b)>=3:score(r)>=3)));
  const wt=(+$('w').value)/100;
  const k=sec==='casa'&&LENS==='an'?(r=>AS.get(r.u)):sec!=='casa'||LENS?score:s==='f'?(r=>aff(r)+wt*(base(r)-3.5)):s==='l'?(r=>r.l||0):score;
@@ -465,7 +484,7 @@ function syncDur(){const mx=$('mx').value,o=[...DURS];if(mx&&!o.includes(mx))o.p
  $('dur').innerHTML=o.map(v=>`<option value="${v}"${v===mx?' selected':''}>${v?'≤ '+mins(+v):'Duración'}</option>`).join('');$('durt').textContent=mx?'≤ '+mins(+mx):'Duración'}
 /* filtros activos en la vista actual; la duración no cuenta porque ya se ve en su propio botón */
 function nActive(){
- const casa=sec==='casa',rec=casa&&LENS!=='wl',on=[...G,...X,!$('doc').checked,$('disc').checked,$('cc').checked&&(rec||sec==='nov')];
+ const casa=sec==='casa',rec=casa&&LENS!=='wl',on=[...G,...X,PA.size,!$('doc').checked,$('disc').checked,$('cc').checked&&(rec||sec==='nov')];
  if(casa)on.push(platsChanged(),$('q').value,$('y0').value,$('y1').value,!$('seq').checked,!$('hate').checked);
  if(rec)on.push($('na').checked);
  if(rec&&!LENS)on.push($('s').value!=='f',$('s').value==='f'&&$('w').value!=='30');
@@ -751,6 +770,24 @@ let GS=[];
 function paintChips(){
  $('gg').innerHTML=GS.map(g=>{const s=X.has(g)?2:G.has(g)?1:0;return `<button type="button" data-g="${esc(g)}" class="${['','in','ex'][s]}" aria-label="${esc(ES[g]||g)}: ${['sin filtrar','incluido','excluido'][s]}">${['','✓ ','− '][s]}${esc(cap(ES[g]||g.replace(/-/g,' ')))}</button>`}).join('');
  document.querySelectorAll('#pl button').forEach(b=>b.setAttribute('aria-pressed',P.has(b.dataset.p)));
+ paintPais();
+}
+/* ---------- país de producción ---------- */
+const paisOrd=()=>[...new Set([...PA,...[...D,...DC].flatMap(r=>r.c?r.c.split(', '):[])])].map(x=>[x,pais(x)]).sort((a,b)=>a[1].localeCompare(b[1],'es'));
+function paintPais(){
+ $('pab').textContent=PA.size?[...PA].map(pais).sort((a,b)=>a.localeCompare(b,'es')).join(', '):'Cualquier país';
+ if($('pap').hidden)return;
+ const q=norm($('paq').value),L=paisOrd().filter(([x,n])=>!q||norm(n+' '+x+' '+(PAL[x]||'')).includes(q)),y=$('pli').scrollTop;
+ $('pli').innerHTML=(q?'':`<button type="button" data-pa="" aria-pressed="${!PA.size}">Cualquier país</button>`)+(L.map(([x,n])=>`<button type="button" data-pa="${esc(x)}" aria-pressed="${PA.has(x)}">${esc(n)}</button>`).join('')||'<p>Ningún país coincide.</p>');
+ $('pli').scrollTop=y;
+}
+function openPais(v){
+ if(v===!$('pap').hidden)return;
+ $('pap').hidden=!v;$('pab').setAttribute('aria-expanded',v);$('paq').value='';
+ if(!v){$('f').classList.remove('kb');return}
+ paintPais();$('pli').scrollTop=0;
+ if(matchMedia('(pointer:fine)').matches)$('paq').focus();   // en el móvil no: el teclado taparía la lista sin haberlo pedido
+ $('pa').scrollIntoView({block:'nearest'});
 }
 /* ---------- eventos ---------- */
 function setMode(m,first){if(!first)grab();mode=m;load(m);$('of').textContent=m==='p'?'Vuestros gustos':'Tus gustos';$('lg').textContent=m==='p'?'Vuestras plataformas':'Tus plataformas';$('hatet').textContent=m==='p'?'Ocultar si alguno le daría menos de 3':'Ocultar si le darías menos de 3';document.querySelectorAll('.who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));shown=50;render()}
@@ -760,7 +797,7 @@ function buildN(){if($('npl').dataset.ok)return;$('npl').dataset.ok=1;const c={}
  const ks=Object.keys(c).sort((a,b)=>c[b]-c[a]);
  $('npl').innerHTML=`<button type="button" data-p="">Todas</button>`+ks.map(x=>`<button type="button" class="p" data-p="${esc(x)}" style="--pc:${pcol(x)};--tint:${pcol(x)}22"><span class="prov" style="--pc:${pcol(x)};color:inherit">${esc(pn(x))}</span><small>${c[x]}</small></button>`).join('');
  $('ninfo').textContent=ks.length?`Lo que llegó a las plataformas en la actualización del ${fd(NOV0)}. Se renueva cada domingo.`:'Aún no hay novedades esta semana. Se renueva cada domingo.';syncN()}
-const reset=()=>{['q','y0','y1','mx'].forEach(k=>$(k).value='');$('s').value='f';$('w').value='30';$('wl').checked=false;$('disc').checked=$('na').checked=$('cc').checked=false;$('doc').checked=$('seq').checked=$('hate').checked=true;P=new Set(PDEF[mode]);X.clear();G.clear();paintChips();shown=50;render()};
+const reset=()=>{['q','y0','y1','mx'].forEach(k=>$(k).value='');$('s').value='f';$('w').value='30';$('wl').checked=false;$('disc').checked=$('na').checked=$('cc').checked=false;$('doc').checked=$('seq').checked=$('hate').checked=true;P=new Set(PDEF[mode]);X.clear();G.clear();PA.clear();paintChips();shown=50;render()};
 document.querySelectorAll('.who button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
 document.querySelectorAll('.sec button').forEach(b=>b.addEventListener('click',()=>setSec(b.dataset.s)));
 $('lens').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;LENS=b.dataset.l;if(LENS==='an')ANI=MG='';syncL();shown=50;render()});
@@ -777,6 +814,15 @@ $('sbtn').addEventListener('click',()=>go('search'));
 $('logo').addEventListener('click',()=>{if(sec!=='casa')setSec('casa');scrollTo({top:0,behavior:'smooth'})});
 $('dirsbtn').addEventListener('click',()=>{if(NOH){$('fd').close();go('dirs');return}afterPop.push(()=>go('dirs'));$('fd').close()});
 $('gg').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;if(X.has(g))X.delete(g);else if(G.has(g)){G.delete(g);X.add(g)}else G.add(g);paintChips();shown=50;render()});
+$('pab').addEventListener('click',()=>openPais($('pap').hidden));
+$('pli').addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b)return;const x=b.dataset.pa;if(!x)PA.clear();else PA.has(x)?PA.delete(x):PA.add(x);
+ const kb=document.activeElement===$('paq');paintPais();if(kb)$('paq').select();else $('pli').querySelector(`[data-pa="${x}"]`)?.focus({preventScroll:true});shown=50;render()});
+$('paq').addEventListener('input',e=>{e.stopPropagation();paintPais();$('pli').scrollTop=0});   // buscar en la lista no es filtrar
+$('paq').addEventListener('focus',()=>{if(matchMedia('(pointer:coarse)').matches)setTimeout(()=>{if($('pap').hidden)return;$('f').classList.add('kb');$('pa').scrollIntoView({block:'start'})},250)});   // tras el toque: si el campo se mueve a mitad, el clic cae fuera y cierra la lista
+$('pa').addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pap').hidden){e.preventDefault();e.stopPropagation();openPais(false);$('pab').focus()}});
+let paDown=false;$('fd').addEventListener('pointerdown',e=>{paDown=!!e.target.closest('#pa')});
+$('fd').addEventListener('click',e=>{if(!paDown&&!e.target.closest('#pa')&&e.target.isConnected)openPais(false)});
+$('fd').addEventListener('close',()=>openPais(false));
 $('pl').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;P.has(p)?P.delete(p):P.add(p);paintChips();shown=50;render()});
 $('act').addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;const k=b.dataset.clear;if(k==='q')$('q').value='';else $(k).checked=false;shown=50;render()});
 document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{CS=new Set([b.dataset.c]);syncC();shown=50;save();render()}));
