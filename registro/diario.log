@@ -1,14 +1,13 @@
-== diario 2026-12-30 23:51:50 UTC
+== diario 2026-12-31 15:45:38 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
    200 https://letterboxd.com/film/parasite-2019/
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
-   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-30/
-[0;93m2026-12-30 23:52:05.149738580 [W:onnxruntime:Default, device_discovery.cc:132 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename ""5620e0c7-8062-4dce-aeb7-520c7ef76171"" dit not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-vectores e5C: revisadas 6, codificadas 5, sin texto 1, fallos de descarga 0, total con vector 10045, 2 s, RAM pico 533 MB
-28 películas en 7 cines; 28 enlazadas con TMDB; 12 con sesiones en VOSE; 0 sin enlazar: []
+   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-31/
+vectores e5C: revisadas 0, codificadas 0, sin texto 0, fallos de descarga 0, total con vector 10045, 0 s, RAM pico 94 MB
+28 películas en 7 cines; 28 enlazadas con TMDB; 13 con sesiones en VOSE; 0 sin enlazar: []
 128 en cartelera; 123 enlazadas con Letterboxd
 27 pelis en cartelera; 6 sin media fiable
 pendientes 20
@@ -26,4 +25,4 @@ seguimiento/foto: diaria {'lesmess4': 0, 'raquelalonso22': 0}
 OK
 site OK
 web publicada
-== fin 23:52:28 código 0
+== fin 15:46:09 código 0
