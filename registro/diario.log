@@ -1,22 +1,22 @@
-== diario 2026-12-31 15:45:38 UTC
+== diario 2027-01-01 16:05:04 UTC
 -- acceso desde este servidor:
    200 https://letterboxd.com/official/list/top-100-spanish-films/
    403 https://letterboxd.com/director/bong-joon-ho/
    200 https://letterboxd.com/film/parasite-2019/
    200 https://letterboxd.com/lesmess4/rss/
    403 https://letterboxd.com/lesmess4/films/
-   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2026-12-31/
-vectores e5C: revisadas 0, codificadas 0, sin texto 0, fallos de descarga 0, total con vector 10045, 0 s, RAM pico 94 MB
-28 películas en 7 cines; 28 enlazadas con TMDB; 13 con sesiones en VOSE; 0 sin enlazar: []
-128 en cartelera; 123 enlazadas con Letterboxd
-27 pelis en cartelera; 6 sin media fiable
+   200 https://www.sensacine.com/_/showtimes/theater-E0606/d-2027-01-01/
+vectores e5C: revisadas 0, codificadas 0, sin texto 0, fallos de descarga 0, total con vector 10045, 0 s, RAM pico 93 MB
+26 películas en 7 cines; 26 enlazadas con TMDB; 12 con sesiones en VOSE; 0 sin enlazar: []
+129 en cartelera; 124 enlazadas con Letterboxd
+25 pelis en cartelera; 6 sin media fiable
 pendientes 20
 10217
 pendientes 0
 10217 7772 con tráiler
 recs.json 7635 7561 carteles 7530 fotogramas 6594 tráileres 162 novedades
 lookup.json 10233 9887 carteles 9438 fotogramas 7735 tráileres 236 novedades
-cines.json 27 22 carteles 25 fotogramas 21 tráileres 0 novedades
+cines.json 25 20 carteles 23 fotogramas 20 tráileres 0 novedades
 refs 246 sin ficha 8 huella 4b20b8577f
 sinopsis 9996
 ánimos: 33, consultas nuevas 0, candidatas con vector 7535 de 7635, películas distintas 3265, por ánimo 90–200
@@ -25,4 +25,4 @@ seguimiento/foto: diaria {'lesmess4': 0, 'raquelalonso22': 0}
 OK
 site OK
 web publicada
-== fin 15:46:09 código 0
+== fin 16:05:42 código 0
