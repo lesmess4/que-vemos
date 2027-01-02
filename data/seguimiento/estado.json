@@ -1035,6 +1035,33 @@
      "v2-knn20"
     ]
    }
+  },
+  {
+   "foto": "2027-01-02-diaria",
+   "fecha": "2027-01-02T14:50",
+   "modo": "diaria",
+   "version": {
+    "lesmess4": "v2-knn20+sc",
+    "raquelalonso22": "v2-knn20+e1i182+sc"
+   },
+   "hash_modelo": {
+    "lesmess4": "9fd93951c4",
+    "raquelalonso22": "8050350011"
+   },
+   "n_entreno": {
+    "lesmess4": 385,
+    "raquelalonso22": 286
+   },
+   "n_pred": {
+    "lesmess4": 1,
+    "raquelalonso22": 1
+   },
+   "sombras": {
+    "raquelalonso22": [
+     "v2-knn20+e1i182",
+     "v2-knn20"
+    ]
+   }
   }
  ]
 }
